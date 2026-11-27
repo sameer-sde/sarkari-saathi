@@ -134,6 +134,7 @@ function evaluateHandler(body) {
       source: s.source,
       checkedOn: s.checkedOn,
       level: s.level,
+      letter: s.letter !== false,
     };
   });
   const ask = asked.length < maxQuestions && nextQuestion ? { field: nextQuestion, text: pick(QUESTIONS[nextQuestion], lang) } : null;

@@ -78,6 +78,8 @@ const schemes = [
       { field: 'bpl', op: 'eq', value: true, why: 'household below poverty line' },
     ],
     note: { en: 'Requires 80% or more disability on the certificate.', hi: 'प्रमाणपत्र पर 80% या अधिक दिव्यांगता आवश्यक है।', te: 'సర్టిఫికెట్‌పై 80% లేదా అంతకంటే ఎక్కువ వైకల్యం ఉండాలి.' },
+    // The percentage on the certificate can't be confirmed by voice, so never more than "maybe".
+    capStatus: 'maybe',
     ruleText: 'Persons aged 18–79 years with severe or multiple disabilities (80% and above), belonging to a household below the poverty line.',
     documents: ['Aadhaar card', 'Disability certificate (SADAREM)', 'White ration card / BPL proof', 'Bank passbook'],
     whereToApply: { en: 'Gram Panchayat / Municipal office or MeeSeva centre', hi: 'ग्राम पंचायत / नगरपालिका कार्यालय या MeeSeva केंद्र', te: 'గ్రామ పంచాయతీ / మున్సిపల్ కార్యాలయం లేదా మీసేవ కేంద్రం' },
@@ -246,6 +248,7 @@ const schemes = [
     documents: ['Food security (ration) card', 'Aadhaar card (for fingerprint verification)'],
     whereToApply: { en: 'Your fair price (ration) shop', hi: 'आपकी उचित मूल्य (राशन) दुकान', te: 'మీ రేషన్ (చౌక ధరల) దుకాణం' },
     source: 'https://dfpd.gov.in/',
+    letter: false, // collected at the ration shop; there is nothing to apply for
     checkedOn: CHECKED_ON,
   },
   {

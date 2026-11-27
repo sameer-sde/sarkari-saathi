@@ -19,7 +19,7 @@
       privacyShort: 'మీరు చెప్పినది ఏదీ సేవ్ కాదు', typeInstead: 'టైప్ చేయండి', send: 'పంపండి',
       seeConversation: 'సంభాషణ చూడండి', confirmQ: 'నేను సరిగ్గా అర్థం చేసుకున్నానా?', chipHint: 'తప్పుగా ఉన్న వివరాన్ని నొక్కితే తీసివేయబడుతుంది.',
       yes: 'అవును, సరైనదే', no: 'కాదు, మళ్ళీ చెబుతాను', dontKnow: 'తెలియదు', yesShort: 'అవును', noShort: 'లేదు', ageRanges: 'మీ వయస్సు ఎంచుకోండి',
-      answerLikely: (n) => `మీకు ${n} పథకం${n > 1 ? 'లు' : ''} రావచ్చు`, answerMaybeOnly: 'కొన్ని పథకాల గురించి కార్యాలయంలో అడగాలి', answerNone: 'స్పష్టంగా సరిపోయే పథకం కనిపించలేదు',
+      answerLikely: (n) => `మీకు ${n} ${n > 1 ? 'పథకాలు' : 'పథకం'} రావచ్చు`, answerMaybeOnly: 'కొన్ని పథకాల గురించి కార్యాలయంలో అడగాలి', answerNone: 'స్పష్టంగా సరిపోయే పథకం కనిపించలేదు',
       because: 'ఎందుకంటే', hearAgain: '🔊 మళ్ళీ వినండి', hearAgainShort: '🔊 మళ్ళీ వినండి', share: '📤 కుటుంబానికి WhatsApp లో పంపండి',
       nextTitle: 'ఇప్పుడు ఏం చేయాలి', nextDocs: 'ఈ పత్రాలు తీసుకెళ్ళండి', nextGo: 'ఇక్కడికి వెళ్ళండి', nextLetter: 'ఈ లేఖ చూపించండి', openLetter: '📝 లేఖ తెరవండి', readSteps: '🔊 అడుగులు వినండి',
       likelyTitle: 'మీకు రావచ్చు', checkToo: (n) => `ఇవి కూడా అడగండి (${n})`, whyNot: (n) => `ఇతర పథకాలు ఎందుకు కాదు (${n})`,
@@ -457,7 +457,7 @@
     ].filter(Boolean).join('\n');
     els.share.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
-    renderNextSteps(likely[0]);
+    renderNextSteps(likely.find((x) => x.letter !== false) || likely[0]);
 
     els.likelyTitle.textContent = t('likelyTitle');
     show(els.likelyTitle, likely.length > 0);
@@ -496,14 +496,17 @@
     const step = (title, detail) => { const li = el('li'); const d = el('div'); d.append(el('strong', '', title), el('span', '', detail)); li.append(d); ol.append(li); };
     step(`📄 ${t('nextDocs')}`, top.documents.join(', '));
     step(`🏢 ${t('nextGo')}`, top.whereToApply);
-    step(`✉️ ${t('nextLetter')}`, top.name);
+    if (top.letter !== false) step(`✉️ ${t('nextLetter')}`, top.name);
     box.append(ol);
     const row = el('div', 'stack');
     const read = el('button', 'btn', t('readSteps'));
     read.onclick = () => speak([...ol.children].map((li) => li.textContent).join('. '));
-    const draft = el('button', 'btn primary', t('openLetter'));
-    draft.onclick = () => openDraft(top.id);
-    row.append(read, draft);
+    row.append(read);
+    if (top.letter !== false) {
+      const draft = el('button', 'btn primary', t('openLetter'));
+      draft.onclick = () => openDraft(top.id);
+      row.append(draft);
+    }
     box.append(row);
     show(box, true);
   }
@@ -538,9 +541,12 @@
       const actions = el('div', 'card-actions');
       const listen = el('button', 'btn', t('listen'));
       listen.onclick = () => speak(`${s.name}. ${pillText.replace(/^[✓?–]\s*/, '')}. ${s.benefit} ${s.note || ''}`);
-      const draft = el('button', 'btn', t('draft'));
-      draft.onclick = () => openDraft(s.id);
-      actions.append(listen, draft);
+      actions.append(listen);
+      if (s.letter !== false) {
+        const draft = el('button', 'btn', t('draft'));
+        draft.onclick = () => openDraft(s.id);
+        actions.append(draft);
+      }
       c.append(actions);
     }
     return c;

@@ -83,6 +83,11 @@ test('Cheyutha old age is never more than "maybe" (enrolment caveat)', () => {
   assert.equal(statusOf({ age: 65, bpl: true }, 'cheyutha-oldage'), 'maybe');
 });
 
+test('NSAP disability pension is at most "maybe" (80% can\'t be confirmed by voice)', () => {
+  assert.equal(statusOf({ disability: true, age: 52, bpl: true }, 'nsap-disability'), 'maybe');
+  assert.equal(statusOf({ disability: true, age: 52, bpl: true }, 'cheyutha-disability'), 'likely');
+});
+
 test('PM-JAY: age 70+ qualifies regardless of income', () => {
   assert.equal(statusOf({ age: 72, bpl: false }, 'pmjay'), 'likely');
   assert.equal(statusOf({ age: 40, bpl: false }, 'pmjay'), 'no');
