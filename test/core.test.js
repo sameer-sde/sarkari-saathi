@@ -233,6 +233,17 @@ test('API returns depth for each scheme: steps, grievance route and linked schem
   assert.ok(w.linked.some((l) => l.id === 'aarogyasri' && l.status === 'likely'));
 });
 
+test('no ration card: card-based schemes say "no" (apply for the card first), pensions stay open', () => {
+  const p = { age: 40, rationCard: 'none' };
+  for (const id of ['nfsa-ration', 'aarogyasri', 'gruha-jyothi', 'mahalakshmi-gas', 'indiramma-indlu']) assert.equal(statusOf(p, id), 'no', id);
+  assert.equal(statusOf(p, 'ts-food-security-card'), 'maybe');
+  assert.equal(statusOf({ ...p, maritalStatus: 'widow' }, 'cheyutha-widow'), 'maybe');
+});
+
+test('widow pension is never offered to a man', () => {
+  assert.equal(statusOf({ gender: 'male', age: 40, bpl: true }, 'cheyutha-widow'), 'no');
+});
+
 // ---- drafting and LLM validation ----
 
 test('draft leaves unknown details blank instead of inventing them', () => {

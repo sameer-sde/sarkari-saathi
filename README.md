@@ -29,6 +29,7 @@ Built for the **Scaler × Wispr Flow hackathon, "India Runs on Voice"** · Theme
 - [Quick start](#quick-start)
 - [How it works](#how-it-works)
 - [Schemes covered](#schemes-covered)
+- [Try it yourself](#try-it-yourself)
 - [Built for real Indian speech](#built-for-real-indian-speech)
 - [Trust, safety and privacy](#trust-safety-and-privacy)
 - [Testing](#testing)
@@ -162,6 +163,27 @@ Prototype data compiled from public sources and checked on **28 Nov 2026**. Each
 
 > ⚠️ Scheme rules change by government order. Verify on the official portals before relying on any result.
 
+## Try it yourself
+
+Open the app and press **Try an example** (each press shows a different person), or type or say any of these. Expected results were checked against the rules engine; answer **No** to follow-up questions unless noted.
+
+| Say or type | Expected *likely* schemes |
+|---|---|
+| `My husband died last year, I am 52, white ration card, no land` | Cheyutha widow pension, Aarogyasri, free ration, free bus |
+| `I am 70 years old, white ration card, no land` | PM-JAY (everyone 70+), Aarogyasri, free ration; old-age pension as *check* (enrolment caveat) |
+| `I am 45, I am a farmer, I have 3 acres of land` | PM-KISAN (₹6,000/yr), Rythu Bharosa (₹12,000/acre/yr) |
+| `I am 45, farmer, 2 acres land, I pay income tax` | Rythu Bharosa only; PM-KISAN excluded (income-tax payer) |
+| `I am 35, I have a disability certificate, white ration card` | Cheyutha disability pension, Aarogyasri, free ration |
+| `I do not have a ration card, I am 40, daily wage work` | None yet: *apply for a food security card* is suggested; card-based schemes are ruled out until then |
+| `My daughter wedding is next month, we are SC, white ration card` | Aarogyasri, free ration; Kalyana Lakshmi (₹1,00,116) as *check* |
+| `I am a man, 40 years, white card, we live in a rented house` | Aarogyasri, free ration; no widow pension or free bus; Indiramma Indlu as *check* |
+| `I have no land, I work under MGNREGA, white ration card, 38 years` | Aarogyasri, free ration; Indiramma Atmiya Bharosa as *check* |
+| `My son is 30 and I am 58, white ration card` | Age is read as **58**, not 30 |
+| `నా భర్త గత సంవత్సరం చనిపోయారు, నా వయస్సు 52, తెల్ల రేషన్ కార్డు ఉంది` | Same as the first row, in Telugu |
+| `मेरी बेटी की शादी अगले महीने है, हम SC हैं, सफेद राशन कार्ड है` | Kalyana Lakshmi as *check*, in Hindi |
+
+More test sentences, with expected facts, are in [`test/utterances.json`](test/utterances.json) (52) and [`test/heldout.json`](test/heldout.json) (20).
+
 ## Built for real Indian speech
 
 The rule-based extractor ([`server/extract.js`](server/extract.js)) understands how people actually talk:
@@ -208,7 +230,7 @@ npm run accuracy
 npm test     # Node's built-in test runner, no dependencies
 ```
 
-**42 tests** cover:
+**44 tests** cover:
 
 - extraction in five language styles (Telugu script, Hindi script, English, Telugu-English mix, Hinglish)
 - native digits, number words and number traps

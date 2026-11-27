@@ -91,6 +91,7 @@ const schemes = [
     rules: [
       { field: 'state', op: 'eq', value: 'telangana', why: 'resident of Telangana' },
       { field: 'maritalStatus', op: 'eq', value: 'widow', why: 'must be a widow' },
+      { field: 'gender', op: 'neq', value: 'male', why: 'for women whose husband has died' },
       { field: 'age', op: 'gte', value: 18, why: 'age 18 or above' },
       { field: 'bpl', op: 'eq', value: true, why: 'BPL household (white ration card / within income limit)' },
     ],
@@ -391,6 +392,7 @@ const schemes = [
       te: 'నెట్‌వర్క్ ఆసుపత్రుల్లో తీవ్ర వ్యాధులు, శస్త్రచికిత్సలకు నగదు లేని చికిత్స.',
     },
     rules: [
+      { field: 'rationCard', op: 'neq', value: 'none', why: 'has a white ration card (apply for one first if you have none)' },
       { field: 'state', op: 'eq', value: 'telangana', why: 'resident of Telangana' },
       { field: 'bpl', op: 'eq', value: true, why: 'family holds a white ration card' },
     ],
@@ -517,6 +519,7 @@ const schemes = [
       te: 'రేషన్ షాపులో ప్రతి నెలా ఉచిత బియ్యం.',
     },
     rules: [
+      { field: 'rationCard', op: 'neq', value: 'none', why: 'has a white ration card (apply for one first if you have none)' },
       { field: 'bpl', op: 'eq', value: true, why: 'family holds a food security (white / Antyodaya) ration card' },
     ],
     ruleText: 'Under the National Food Security Act, Antyodaya (AAY) households receive 35 kg of foodgrains per month and priority households 5 kg per person per month, free of cost since January 2023 under PMGKAY. In Telangana, priority households receive 5 kg rice from the Centre plus 1 kg from the State.',
@@ -635,6 +638,7 @@ const schemes = [
       te: 'పక్కా ఇల్లు లేని పేద కుటుంబాలకు ఇల్లు కట్టుకునేందుకు డబ్బు.',
     },
     rules: [
+      { field: 'rationCard', op: 'neq', value: 'none', why: 'has a white ration card (apply for one first if you have none)' },
       { field: 'state', op: 'eq', value: 'telangana', why: 'resident of Telangana' },
       { field: 'bpl', op: 'eq', value: true, why: 'BPL household (white ration card)' },
       { field: 'ownsHouse', op: 'eq', value: false, why: 'family does not own a pucca house' },
@@ -773,6 +777,7 @@ const schemes = [
       te: 'నెలకు 200 యూనిట్ల వరకు వాడే ఇళ్లకు సున్నా కరెంటు బిల్లు.',
     },
     rules: [
+      { field: 'rationCard', op: 'neq', value: 'none', why: 'has a white ration card (apply for one first if you have none)' },
       { field: 'state', op: 'eq', value: 'telangana', why: 'resident of Telangana' },
       { field: 'bpl', op: 'eq', value: true, why: 'family holds a white ration card' },
     ],
@@ -836,6 +841,7 @@ const schemes = [
       te: 'వంట గ్యాస్ రీఫిల్ నికరంగా ₹500కే.',
     },
     rules: [
+      { field: 'rationCard', op: 'neq', value: 'none', why: 'has a white ration card (apply for one first if you have none)' },
       { field: 'state', op: 'eq', value: 'telangana', why: 'resident of Telangana' },
       { field: 'bpl', op: 'eq', value: true, why: 'family holds a white ration card' },
     ],

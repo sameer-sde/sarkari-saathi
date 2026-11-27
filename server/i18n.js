@@ -171,6 +171,8 @@ const WHY = {
   'person with a disability (severe / multiple, 80% or more)': { hi: 'दिव्यांग व्यक्ति (गंभीर / बहु, 80% या अधिक)', te: 'వికలాంగులు (తీవ్ర / బహుళ, 80% లేదా అంతకంటే ఎక్కువ)' },
   'poor household – name must be on the official beneficiary list': { hi: 'गरीब परिवार – नाम आधिकारिक लाभार्थी सूची में होना चाहिए', te: 'పేద కుటుంబం – పేరు అధికారిక లబ్ధిదారుల జాబితాలో ఉండాలి' },
   'resident of Telangana': { hi: 'तेलंगाना के निवासी', te: 'తెలంగాణ నివాసి' },
+  'has a white ration card (apply for one first if you have none)': { hi: 'सफेद राशन कार्ड है (नहीं है तो पहले उसका आवेदन करें)', te: 'తెల్ల రేషన్ కార్డు ఉంది (లేకపోతే ముందు దానికి దరఖాస్తు చేయండి)' },
+  'for women whose husband has died': { hi: 'उन महिलाओं के लिए जिनके पति का देहांत हो गया', te: 'భర్త చనిపోయిన మహిళల కోసం' },
   'family holds a white ration card': { hi: 'परिवार के पास सफेद राशन कार्ड है', te: 'కుటుంబానికి తెల్ల రేషన్ కార్డు ఉంది' },
   'family owns no farm land': { hi: 'परिवार के पास खेती की ज़मीन नहीं', te: 'కుటుంబానికి పొలం లేదు' },
   'a family member worked under MGNREGA (job card)': { hi: 'परिवार के किसी सदस्य ने मनरेगा में काम किया (जॉब कार्ड)', te: 'కుటుంబంలో ఒకరు ఉపాధి హామీ పని చేశారు (జాబ్ కార్డు)' },
