@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1E2A5A" />
+  <title>Sarkari Saathi – ask about government schemes by voice</title>
+  <meta name="description" content="Voice assistant that helps people in Telangana find government welfare schemes in Telugu, Hindi or English." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Baloo for headings only. If it can't load (offline), system fonts are used. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Baloo+Tammudu+2:wght@600;700&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23F2A81D'/><rect x='38' y='20' width='24' height='40' rx='12' fill='%231E2A5A'/><path d='M28 50a22 22 0 0 0 44 0' stroke='%231E2A5A' stroke-width='7' fill='none'/><rect x='46' y='70' width='8' height='12' fill='%231E2A5A'/></svg>" />
+</head>
+<body>
+  <div class="ikat" aria-hidden="true"></div>
+
+  <div class="topbar"><header class="top">
+    <a class="brand" href="/" aria-label="Sarkari Saathi home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">
+        <span class="brand-name">Sarkari Saathi</span>
+        <span class="brand-tag" data-i18n="tagline">Government schemes, in your language</span>
+      </span>
+    </a>
+    <nav class="langs" aria-label="Language">
+      <button class="lang" data-lang="te" lang="te">తెలుగు</button>
+      <button class="lang" data-lang="hi" lang="hi">हिंदी</button>
+      <button class="lang" data-lang="en" lang="en">EN</button>
+    </nav>
+  </header></div>
+
+  <div class="layout">
+  <aside class="intro" aria-labelledby="introTitle">
+    <h2 id="introTitle" class="intro-title" data-i18n="introTitle">Find the government support you’re owed, just by speaking.</h2>
+    <p class="intro-sub" data-i18n="introSub">Describe your situation in Telugu, Hindi or English. Sarkari Saathi checks the official rules and tells you, out loud, what you can apply for and what to take with you.</p>
+    <ul class="trust">
+      <li><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span data-i18n="trust1">Speak naturally, even mixing languages</span></li>
+      <li><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg></span><span data-i18n="trust2">Every answer shows the official rule behind it</span></li>
+      <li><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><span data-i18n="trust3">Nothing you say is saved</span></li>
+    </ul>
+    <p class="stat"><strong data-i18n="statNum">41 lakh</strong> <span data-i18n="statText">people in Telangana receive Cheyutha pensions. Low awareness still keeps many eligible people from applying.</span></p>
+    <p class="stat-src" data-i18n="statSource">Source: Telangana Today, Aug 2026</p>
+    <p class="covers-label" data-i18n="coversLabel">Rules checked Nov 2026 · 8 schemes · sources shown</p>
+    <ul class="covers">
+      <li>NSAP pensions</li><li>Cheyutha (Aasara)</li><li>PM-KISAN</li><li>Ayushman Bharat</li>
+    </ul>
+  </aside>
+
+  <div class="app">
+
+  <ol class="steps" id="steps" aria-label="Progress">
+    <li data-step="1"><span class="dot"></span><span class="step-label" data-i18n="stepSpeak">Speak</span></li>
+    <li data-step="2"><span class="dot"></span><span class="step-label" data-i18n="stepConfirm">Confirm</span></li>
+    <li data-step="3"><span class="dot"></span><span class="step-label" data-i18n="stepQuestions">Questions</span></li>
+    <li data-step="4"><span class="dot"></span><span class="step-label" data-i18n="stepResults">Results</span></li>
+  </ol>
+
+  <main class="wrap">
+    <section id="home" class="stage">
+      <h1 id="prompt" class="prompt" data-i18n="welcome">Tell me about yourself and your family.</h1>
+      <div class="mic-wrap">
+        <button id="mic" class="mic" aria-label="Tap and speak" aria-pressed="false">
+          <svg class="i-mic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+          <svg class="i-speak" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4ZM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6Z"/></svg>
+          <span class="i-think" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+      <p id="status" class="status" aria-live="polite" data-i18n="tapToSpeak">Tap and speak</p>
+      <div id="live" class="live hidden" aria-live="polite">
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <p id="liveText" class="live-text"></p>
+      </div>
+      <p id="example" class="example" data-i18n="example"></p>
+      <p class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="privacyShort">Nothing you say is saved</span></p>
+      <div class="alt-actions">
+        <button id="tryExample" class="alt" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg><span data-i18n="tryExample">Try an example</span></button>
+        <button id="typeToggle" class="alt" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><span data-i18n="typeInstead">Type instead</span></button>
+      </div>
+      <details class="typebox">
+        <summary class="sr-only">Type</summary>
+        <form id="typeForm">
+          <label class="sr-only" for="typeText" data-i18n="typeInstead">Type instead</label>
+          <textarea id="typeText" rows="3" maxlength="2000"></textarea>
+          <button type="submit" class="btn primary" data-i18n="send">Send</button>
+        </form>
+      </details>
+    </section>
+
+    <details id="chatBox" class="chatbox" open>
+      <summary data-i18n="seeConversation">See conversation</summary>
+      <section id="chat" class="chat" aria-live="polite" aria-label="Conversation"></section>
+    </details>
+
+    <section id="confirm" class="panel hidden" aria-labelledby="confirmText">
+      <p id="confirmText" class="confirm-text"></p>
+      <p class="hint" data-i18n="chipHint">Tap a wrong detail to remove it.</p>
+      <div id="chips" class="chips"></div>
+      <div class="stack">
+        <button id="yesBtn" class="btn big ok" data-i18n="yes">Yes, correct</button>
+        <button id="noBtn" class="btn big" data-i18n="no">No, say again</button>
+      </div>
+    </section>
+
+    <section id="quick" class="panel stack hidden" aria-label="Quick answers"></section>
+
+    <section id="results" class="results hidden" aria-labelledby="answerTitle">
+      <div class="answer">
+        <h2 id="answerTitle"></h2>
+        <p id="answerBecause" class="because"></p>
+        <div class="stack">
+          <button id="hearAgain" class="btn big primary" data-i18n="hearAgain">🔊 Hear again</button>
+          <a id="shareBtn" class="btn big" target="_blank" rel="noopener" data-i18n="share">📤 Send to family on WhatsApp</a>
+        </div>
+      </div>
+
+      <div id="nextSteps" class="next hidden"></div>
+
+      <h3 id="likelyTitle" class="section-title"></h3>
+      <div id="cards" class="cards"></div>
+
+      <details id="maybeBox" class="fold hidden"><summary id="maybeTitle"></summary><div id="maybeCards" class="cards"></div></details>
+      <details id="notMatching" class="fold hidden"><summary id="notMatchingTitle"></summary><div id="noCards" class="cards"></div></details>
+
+      <div class="you-said">
+        <p class="label" data-i18n="youSaid">You said</p>
+        <div id="youSaidChips" class="chips left"></div>
+      </div>
+
+      <p class="disclaimer" data-i18n="disclaimer">This is preliminary guidance based on published scheme rules, not an official eligibility decision or a guarantee of approval.</p>
+    </section>
+  </main>
+  <p class="independent" data-i18n="independent">Independent helper, not a government website. The final decision is made at MeeSeva / Gram Panchayat.</p>
+
+  </div>
+  </div>
+
+  <div id="bar" class="bar hidden">
+    <button id="barHear" class="btn" data-i18n="hearAgainShort">🔊 Hear again</button>
+    <button id="restart" class="btn" data-i18n="startOver">🔁 Start over</button>
+  </div>
+
+  <footer class="foot">
+    <details class="how">
+      <summary data-i18n="howItWorks">ⓘ How this works</summary>
+      <ul id="statusStrip" class="strip" aria-label="System status"></ul>
+      <p data-i18n="privacy">We store nothing you say.</p>
+      <p data-i18n="sample">Sample data, checked 27 Nov 2026.</p>
+    </details>
+    <p class="credit">Built for Scaler × Wispr Flow · India Runs on Voice</p>
+  </footer>
+
+  <dialog id="draftDialog" aria-labelledby="draftTitle">
+    <h3 id="draftTitle" data-i18n="draftTitle">Application draft</h3>
+    <p class="hint" data-i18n="draftHint">Fill in the blanks (____) before you take it to the office.</p>
+    <pre id="draftText"></pre>
+    <div class="stack">
+      <button id="readDraft" class="btn" data-i18n="readAloud">🔊 Read aloud</button>
+      <button id="copyDraft" class="btn" data-i18n="copy">Copy</button>
+      <button id="closeDraft" class="btn" data-i18n="close">Close</button>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,624 @@
+// Sarkari Saathi web client.
+// Flow: speak -> understand -> confirm (numbers read back) -> up to 3 follow-up
+// questions -> one clear answer + next steps, spoken aloud -> optional letter draft.
+// Nothing is stored: state lives in memory and is lost on "Start over" or reload.
+
+(() => {
+  'use strict';
+
+  const UI = {
+    te: {
+      statNum: '41 లక్షలు', statSource: 'మూలం: Telangana Today, ఆగస్టు 2026', coversLabel: 'నియమాలు నవంబర్ 2026లో తనిఖీ · 8 పథకాలు · మూలాలు చూపిస్తాం', independent: 'ఇది స్వతంత్ర సహాయకం, ప్రభుత్వ వెబ్‌సైట్ కాదు. తుది నిర్ణయం మీసేవ / గ్రామ పంచాయతీలో జరుగుతుంది.',
+      tryExample: 'ఉదాహరణ చూడండి', exampleText: 'నా భర్త గత సంవత్సరం చనిపోయారు, నా వయస్సు 52, తెల్ల రేషన్ కార్డు ఉంది, పొలం లేదు', statText: 'మంది తెలంగాణలో చేయూత పెన్షన్ పొందుతున్నారు. అవగాహన లేక అర్హత ఉన్న చాలా మంది ఇంకా దరఖాస్తు చేయడం లేదు.',
+      introTitle: 'మీకు రావాల్సిన ప్రభుత్వ సహాయం, మాట్లాడితే చాలు.', introSub: 'తెలుగు, హిందీ లేదా ఇంగ్లీష్‌లో మీ పరిస్థితి చెప్పండి. సర్కారీ సాథి అధికారిక నియమాలు చూసి, మీరు దేనికి దరఖాస్తు చేయవచ్చో, ఏం తీసుకెళ్ళాలో గట్టిగా చెబుతుంది.',
+      trust1: 'భాషలు కలిపి మాట్లాడినా అర్థం చేసుకుంటుంది', trust2: 'ప్రతి సమాధానం వెనుక అధికారిక నియమం చూపిస్తుంది', trust3: 'మీరు చెప్పినది ఏదీ సేవ్ కాదు', 
+      tagline: 'ప్రభుత్వ పథకాలు, మీ మాటల్లో', stepSpeak: 'మాట్లాడండి', stepConfirm: 'నిర్ధారణ', stepQuestions: 'ప్రశ్నలు', stepResults: 'ఫలితం',
+      welcome: 'మీ గురించి, మీ కుటుంబం గురించి చెప్పండి.',
+      tapToSpeak: 'నొక్కి మాట్లాడండి', listening: 'వింటున్నాను…', thinking: 'ఆలోచిస్తున్నాను…', speaking: 'చెబుతున్నాను – ఆపడానికి నొక్కండి',
+      example: 'ఉదా: "నా భర్త చనిపోయారు, నా వయస్సు 52, తెల్ల రేషన్ కార్డు ఉంది"',
+      privacyShort: 'మీరు చెప్పినది ఏదీ సేవ్ కాదు', typeInstead: 'టైప్ చేయండి', send: 'పంపండి',
+      seeConversation: 'సంభాషణ చూడండి', confirmQ: 'నేను సరిగ్గా అర్థం చేసుకున్నానా?', chipHint: 'తప్పుగా ఉన్న వివరాన్ని నొక్కితే తీసివేయబడుతుంది.',
+      yes: 'అవును, సరైనదే', no: 'కాదు, మళ్ళీ చెబుతాను', dontKnow: 'తెలియదు', yesShort: 'అవును', noShort: 'లేదు', ageRanges: 'మీ వయస్సు ఎంచుకోండి',
+      answerLikely: (n) => `మీకు ${n} పథకం${n > 1 ? 'లు' : ''} రావచ్చు`, answerMaybeOnly: 'కొన్ని పథకాల గురించి కార్యాలయంలో అడగాలి', answerNone: 'స్పష్టంగా సరిపోయే పథకం కనిపించలేదు',
+      because: 'ఎందుకంటే', hearAgain: '🔊 మళ్ళీ వినండి', hearAgainShort: '🔊 మళ్ళీ వినండి', share: '📤 కుటుంబానికి WhatsApp లో పంపండి',
+      nextTitle: 'ఇప్పుడు ఏం చేయాలి', nextDocs: 'ఈ పత్రాలు తీసుకెళ్ళండి', nextGo: 'ఇక్కడికి వెళ్ళండి', nextLetter: 'ఈ లేఖ చూపించండి', openLetter: '📝 లేఖ తెరవండి', readSteps: '🔊 అడుగులు వినండి',
+      likelyTitle: 'మీకు రావచ్చు', checkToo: (n) => `ఇవి కూడా అడగండి (${n})`, whyNot: (n) => `ఇతర పథకాలు ఎందుకు కాదు (${n})`,
+      moreDetails: 'పూర్తి వివరాలు', rule: 'అధికారిక నియమం', docs: 'పత్రాలు', where: 'ఎక్కడ', source: 'మూలం', checked: 'తనిఖీ', listen: '🔊 వినండి', draft: '📝 లేఖ',
+      statusLikely: '✓ రావచ్చు', statusMaybe: '? అడగాలి', statusNo: '– సరిపోలదు', missing: 'ఇంకా తెలియాలి',
+      youSaid: 'మీరు చెప్పింది', startOver: '🔁 మళ్ళీ మొదలు',
+      disclaimer: 'ఇది ప్రచురించిన పథక నియమాల ఆధారంగా ప్రాథమిక సూచన మాత్రమే. అధికారిక అర్హత నిర్ణయం కాదు, మంజూరుకు హామీ కాదు.',
+      howItWorks: 'ⓘ ఇది ఎలా పనిచేస్తుంది',
+      privacy: 'మీరు చెప్పినది మేము ఏదీ నిల్వ చేయము. మాటను వచనంగా మార్చడానికి మీ బ్రౌజర్ స్పీచ్ సేవ (Chrome అయితే Google) వాడబడుతుంది.',
+      sample: 'నమూనా సమాచారం, 27 నవంబర్ 2026న తనిఖీ చేశాం. అధికారిక పోర్టల్‌లో నిర్ధారించుకోండి. తెలంగాణ ప్రభుత్వంతో సంబంధం లేదు.',
+      draftTitle: 'దరఖాస్తు ముసాయిదా', draftHint: 'కార్యాలయానికి తీసుకెళ్ళే ముందు ఖాళీలు (____) నింపండి.', readAloud: '🔊 చదివి వినిపించు', copy: 'కాపీ', copied: 'కాపీ అయింది ✓', close: 'మూసివేయి',
+      noSpeech: 'ఈ బ్రౌజర్‌లో మాట్లాడే సౌకర్యం లేదు. Chrome వాడండి లేదా టైప్ చేయండి.', micBlocked: 'మైక్రోఫోన్ అనుమతి ఇవ్వండి, లేదా టైప్ చేయండి.',
+      you: 'మీరు', saathi: 'సాథి', replay: 'మళ్ళీ వినండి',
+      nothingHeard: 'నాకు ఏమీ వినిపించలేదు. మళ్ళీ నొక్కి మాట్లాడండి.',
+    },
+    hi: {
+      statNum: '41 लाख', statSource: 'स्रोत: Telangana Today, अगस्त 2026', coversLabel: 'नियम नवंबर 2026 में जाँचे · 8 योजनाएँ · स्रोत दिखाए जाते हैं', independent: 'यह एक स्वतंत्र सहायक है, सरकारी वेबसाइट नहीं। अंतिम फ़ैसला MeeSeva / ग्राम पंचायत में होता है।',
+      tryExample: 'उदाहरण देखें', exampleText: 'मेरे पति पिछले साल गुज़र गए, मेरी उम्र 52 साल है, सफेद राशन कार्ड है, ज़मीन नहीं है', statText: 'लोग तेलंगाना में चेयुता पेंशन पाते हैं। जानकारी की कमी से कई पात्र लोग अब भी आवेदन नहीं करते।',
+      introTitle: 'आपको मिलने वाली सरकारी मदद, बस बोलकर जानिए।', introSub: 'तेलुगु, हिंदी या अंग्रेज़ी में अपनी स्थिति बताइए। सरकारी साथी आधिकारिक नियम देखकर बोलकर बताता है कि आप किसके लिए आवेदन कर सकते हैं और क्या साथ ले जाना है।',
+      trust1: 'भाषाएँ मिलाकर बोलें, तब भी समझता है', trust2: 'हर जवाब के पीछे का आधिकारिक नियम दिखाता है', trust3: 'आपकी कोई बात सेव नहीं होती', 
+      tagline: 'सरकारी योजनाएँ, आपकी बोली में', stepSpeak: 'बोलिए', stepConfirm: 'पुष्टि', stepQuestions: 'सवाल', stepResults: 'नतीजा',
+      welcome: 'अपने और अपने परिवार के बारे में बताइए।',
+      tapToSpeak: 'दबाकर बोलिए', listening: 'सुन रहा हूँ…', thinking: 'सोच रहा हूँ…', speaking: 'बोल रहा हूँ – रोकने के लिए दबाएँ',
+      example: 'उदा: "मेरे पति गुज़र गए, मेरी उम्र 52 साल है, सफेद राशन कार्ड है"',
+      privacyShort: 'आपकी कोई बात सेव नहीं होती', typeInstead: 'टाइप करें', send: 'भेजें',
+      seeConversation: 'बातचीत देखें', confirmQ: 'क्या मैंने सही समझा?', chipHint: 'गलत जानकारी पर टैप करें, वह हट जाएगी।',
+      yes: 'हाँ, सही है', no: 'नहीं, फिर से बोलूँगी', dontKnow: 'पता नहीं', yesShort: 'हाँ', noShort: 'नहीं', ageRanges: 'अपनी उम्र चुनें',
+      answerLikely: (n) => `आपको ${n} योजना${n > 1 ? 'एँ' : ''} मिल सकती ${n > 1 ? 'हैं' : 'है'}`, answerMaybeOnly: 'कुछ योजनाओं के बारे में कार्यालय में पूछें', answerNone: 'कोई साफ़ मेल खाने वाली योजना नहीं मिली',
+      because: 'क्योंकि', hearAgain: '🔊 फिर से सुनें', hearAgainShort: '🔊 फिर से सुनें', share: '📤 परिवार को WhatsApp पर भेजें',
+      nextTitle: 'अब क्या करें', nextDocs: 'ये कागज़ साथ ले जाएँ', nextGo: 'यहाँ जाएँ', nextLetter: 'यह पत्र दिखाएँ', openLetter: '📝 पत्र खोलें', readSteps: '🔊 कदम सुनें',
+      likelyTitle: 'आपको मिल सकता है', checkToo: (n) => `इनके बारे में भी पूछें (${n})`, whyNot: (n) => `बाकी योजनाएँ क्यों नहीं (${n})`,
+      moreDetails: 'पूरी जानकारी', rule: 'आधिकारिक नियम', docs: 'दस्तावेज़', where: 'कहाँ', source: 'स्रोत', checked: 'जाँच', listen: '🔊 सुनें', draft: '📝 पत्र',
+      statusLikely: '✓ मिल सकता है', statusMaybe: '? पूछें', statusNo: '– मेल नहीं', missing: 'अभी पता करना है',
+      youSaid: 'आपने बताया', startOver: '🔁 फिर से शुरू',
+      disclaimer: 'यह प्रकाशित योजना नियमों पर आधारित शुरुआती मार्गदर्शन है। यह आधिकारिक पात्रता निर्णय या मंज़ूरी की गारंटी नहीं है।',
+      howItWorks: 'ⓘ यह कैसे काम करता है',
+      privacy: 'आपकी कही कोई बात हम सेव नहीं करते। बोली को टेक्स्ट में बदलने के लिए आपके ब्राउज़र की स्पीच सेवा (Chrome में Google) इस्तेमाल होती है।',
+      sample: 'नमूना डेटा, 27 नवंबर 2026 को जाँचा गया। आधिकारिक पोर्टल पर पुष्टि करें। तेलंगाना सरकार से संबद्ध नहीं।',
+      draftTitle: 'आवेदन का मसौदा', draftHint: 'कार्यालय ले जाने से पहले खाली जगहें (____) भरें।', readAloud: '🔊 पढ़कर सुनाएँ', copy: 'कॉपी', copied: 'कॉपी हो गया ✓', close: 'बंद करें',
+      noSpeech: 'इस ब्राउज़र में बोलने की सुविधा नहीं है। Chrome इस्तेमाल करें या टाइप करें।', micBlocked: 'माइक्रोफ़ोन की अनुमति दें, या टाइप करें।',
+      you: 'आप', saathi: 'साथी', replay: 'फिर से सुनें',
+      nothingHeard: 'मुझे कुछ सुनाई नहीं दिया। कृपया फिर से दबाकर बोलिए।',
+    },
+    en: {
+      statNum: '41 lakh', statSource: 'Source: Telangana Today, Aug 2026', coversLabel: 'Rules checked Nov 2026 · 8 schemes · sources shown', independent: 'Independent helper, not a government website. The final decision is made at MeeSeva / Gram Panchayat.',
+      tryExample: 'Try an example', exampleText: 'My husband died last year, I am 52, we have a white ration card and no land', statText: 'people in Telangana receive Cheyutha pensions. Low awareness still keeps many eligible people from applying.',
+      introTitle: 'Find the government support you’re owed, just by speaking.', introSub: 'Describe your situation in Telugu, Hindi or English. Sarkari Saathi checks the official rules and tells you, out loud, what you can apply for and what to take with you.',
+      trust1: 'Speak naturally, even mixing languages', trust2: 'Every answer shows the official rule behind it', trust3: 'Nothing you say is saved', 
+      tagline: 'Government schemes, in your voice', stepSpeak: 'Speak', stepConfirm: 'Confirm', stepQuestions: 'Questions', stepResults: 'Result',
+      welcome: 'Tell me about yourself and your family.',
+      tapToSpeak: 'Tap and speak', listening: 'Listening…', thinking: 'Thinking…', speaking: 'Speaking – tap to stop',
+      example: 'e.g. "My husband died last year, I am 52, we have a white ration card"',
+      privacyShort: 'Nothing you say is saved', typeInstead: 'Type instead', send: 'Send',
+      seeConversation: 'See conversation', confirmQ: 'Did I get this right?', chipHint: 'Tap a wrong detail to remove it.',
+      yes: 'Yes, correct', no: 'No, say again', dontKnow: "Don't know", yesShort: 'Yes', noShort: 'No', ageRanges: 'Choose your age',
+      answerLikely: (n) => `You can likely get ${n} scheme${n > 1 ? 's' : ''}`, answerMaybeOnly: 'Ask at the office about a few schemes', answerNone: 'No scheme clearly matches',
+      because: 'Because', hearAgain: '🔊 Hear again', hearAgainShort: '🔊 Hear again', share: '📤 Send to family on WhatsApp',
+      nextTitle: 'What to do next', nextDocs: 'Take these papers', nextGo: 'Go to', nextLetter: 'Show this letter', openLetter: '📝 Open letter', readSteps: '🔊 Hear the steps',
+      likelyTitle: 'You can likely get', checkToo: (n) => `Check these too (${n})`, whyNot: (n) => `Why not the others (${n})`,
+      moreDetails: 'Full details', rule: 'Official rule', docs: 'Documents', where: 'Where', source: 'Source', checked: 'Checked', listen: '🔊 Listen', draft: '📝 Letter',
+      statusLikely: '✓ Likely', statusMaybe: '? Check', statusNo: '– Not for you now', missing: 'Still to confirm',
+      youSaid: 'You said', startOver: '🔁 Start over',
+      disclaimer: 'This is preliminary guidance based on published scheme rules, not an official eligibility decision or a guarantee of approval.',
+      howItWorks: 'ⓘ How this works',
+      privacy: 'We store nothing you say. Speech-to-text is done by your browser’s speech service (Chrome uses Google), so audio leaves your device for that step.',
+      sample: 'Sample data, checked 27 Nov 2026. Verify on official portals. Not affiliated with the Government of Telangana.',
+      draftTitle: 'Application draft', draftHint: 'Fill in the blanks (____) before you take it to the office.', readAloud: '🔊 Read aloud', copy: 'Copy', copied: 'Copied ✓', close: 'Close',
+      noSpeech: 'Speech input is not supported in this browser. Use Chrome, or type instead.', micBlocked: 'Please allow microphone access, or type instead.',
+      you: 'You', saathi: 'Saathi', replay: 'Replay',
+      nothingHeard: "I didn't hear anything. Please tap and speak again.",
+    },
+  };
+
+  // Localised values for the "You said" chips and the "Because" line.
+  const VALUE_WORDS = {
+    widow: { te: 'వితంతువు', hi: 'विधवा', en: 'Widow' },
+    'not-widow': { te: 'వితంతువు కాదు', hi: 'विधवा नहीं', en: 'Not a widow' },
+    married: { te: 'వివాహితులు', hi: 'विवाहित', en: 'Married' },
+    white: { te: 'తెల్ల రేషన్ కార్డు', hi: 'सफेद राशन कार्ड', en: 'White ration card' },
+    pink: { te: 'పింక్ కార్డు', hi: 'गुलाबी कार्ड', en: 'Pink card' },
+    none: { te: 'రేషన్ కార్డు లేదు', hi: 'राशन कार्ड नहीं', en: 'No ration card' },
+    farmer: { te: 'రైతు', hi: 'किसान', en: 'Farmer' },
+    'daily-wage': { te: 'కూలి పని', hi: 'मज़दूरी', en: 'Daily-wage work' },
+    weaver: { te: 'చేనేత', hi: 'बुनकर', en: 'Weaver' },
+    landYes: { te: 'పొలం ఉంది', hi: 'ज़मीन है', en: 'Owns land' },
+    landNo: { te: 'పొలం లేదు', hi: 'ज़मीन नहीं', en: 'No land' },
+    disYes: { te: 'వికలాంగుల సర్టిఫికెట్', hi: 'दिव्यांग प्रमाणपत्र', en: 'Disability certificate' },
+    disNo: { te: 'వైకల్యం లేదు', hi: 'दिव्यांगता नहीं', en: 'No disability' },
+    age: { te: (a) => `వయస్సు ${a}`, hi: (a) => `उम्र ${a}`, en: (a) => `Age ${a}` },
+  };
+
+  const SPEECH_LANG = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
+  const SILENCE_MS = 8000;
+  const MAX_QUESTIONS = 3;
+  const MAX_FAILS = 2;
+
+  const $ = (id) => document.getElementById(id);
+  const els = {
+    home: $('home'), mic: $('mic'), status: $('status'), prompt: $('prompt'),
+    chatBox: $('chatBox'), chat: $('chat'), confirm: $('confirm'), confirmText: $('confirmText'), chips: $('chips'),
+    yes: $('yesBtn'), no: $('noBtn'), quick: $('quick'),
+    results: $('results'), answer: document.querySelector('.answer'), answerTitle: $('answerTitle'), answerBecause: $('answerBecause'),
+    hearAgain: $('hearAgain'), share: $('shareBtn'), nextSteps: $('nextSteps'), likelyTitle: $('likelyTitle'), cards: $('cards'),
+    maybeBox: $('maybeBox'), maybeTitle: $('maybeTitle'), maybeCards: $('maybeCards'),
+    notMatching: $('notMatching'), notMatchingTitle: $('notMatchingTitle'), noCards: $('noCards'), youSaidChips: $('youSaidChips'),
+    bar: $('bar'), barHear: $('barHear'), restart: $('restart'), steps: $('steps'), strip: $('statusStrip'),
+    typeForm: $('typeForm'), typeText: $('typeText'), live: $('live'), liveText: $('liveText'), tryExample: $('tryExample'), typeToggle: $('typeToggle'),
+    dialog: $('draftDialog'), draftText: $('draftText'), readDraft: $('readDraft'), copyDraft: $('copyDraft'), closeDraft: $('closeDraft'),
+  };
+
+  // ---- state (in memory only) ----
+  const state = {
+    lang: 'te',
+    profile: {},
+    asked: [],       // follow-up fields already asked
+    field: null,     // field the current answer is for (null = free description)
+    fails: 0,        // consecutive misunderstandings for the current step
+    pending: null,   // understood-but-unconfirmed result
+    listening: false,
+    lastSummary: '',
+  };
+
+  const t = (k, ...args) => {
+    const v = UI[state.lang][k] ?? UI.en[k] ?? k;
+    return typeof v === 'function' ? v(...args) : v;
+  };
+  const word = (key, ...args) => {
+    const w = VALUE_WORDS[key];
+    if (!w) return String(key);
+    const v = w[state.lang] || w.en;
+    return typeof v === 'function' ? v(...args) : v;
+  };
+
+  // ---- API ----
+  async function api(path, body) {
+    const res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!res.ok) throw new Error(`API ${path} failed: ${res.status}`);
+    return res.json();
+  }
+
+  // ---- mic button states: idle / listening / thinking / speaking ----
+  function micState(s) {
+    document.body.classList.toggle('listening', s === 'listening'); // the card's ikat band "weaves" while listening
+    els.mic.classList.toggle('on', s === 'listening');
+    els.mic.classList.toggle('thinking', s === 'thinking');
+    els.mic.classList.toggle('speaking', s === 'speaking');
+    els.mic.setAttribute('aria-pressed', String(s === 'listening'));
+    const label = { idle: t('tapToSpeak'), listening: t('listening'), thinking: t('thinking'), speaking: t('speaking') }[s];
+    els.mic.setAttribute('aria-label', label);
+    setStatus(label);
+  }
+
+  // ---- speech output ----
+  let voices = [];
+  let speakingNow = false;
+  // Voices load asynchronously in Chrome; re-check the status list when they arrive.
+  const loadVoices = (render) => { voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; if (render) renderStrip(); };
+  if (window.speechSynthesis) { loadVoices(false); speechSynthesis.onvoiceschanged = () => loadVoices(true); }
+
+  function pickVoice(lang) {
+    const code = SPEECH_LANG[lang];
+    return voices.find((v) => v.lang === code) || voices.find((v) => v.lang && v.lang.replace('_', '-').startsWith(lang));
+  }
+
+  function speak(text) {
+    if (!window.speechSynthesis || !text) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = SPEECH_LANG[state.lang];
+    const v = pickVoice(state.lang);
+    if (v) u.voice = v;
+    u.rate = 0.9; // a little slower for older listeners
+    u.onstart = () => { speakingNow = true; if (!state.listening) micState('speaking'); };
+    u.onend = u.onerror = () => { speakingNow = false; if (!state.listening) micState('idle'); };
+    speechSynthesis.speak(u);
+  }
+
+  function stopSpeaking() {
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    speakingNow = false;
+    micState('idle');
+  }
+
+  // ---- speech input ----
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  let rec = null;
+  let silenceTimer = null;
+
+  function openTyping() { document.querySelector('.typebox').open = true; els.typeToggle.setAttribute('aria-expanded', 'true'); els.typeText.focus(); }
+
+  function listen() {
+    if (speakingNow) { stopSpeaking(); return; }
+    if (!Recognition) { setStatus(t('noSpeech')); openTyping(); return; }
+    if (state.listening) { rec && rec.stop(); return; }
+    rec = new Recognition();
+    rec.lang = SPEECH_LANG[state.lang];
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.continuous = false;
+    let finalText = '';
+    let confidence = 1;
+    let heardAnything = false;
+    let blocked = false;
+
+    rec.onstart = () => {
+      state.listening = true;
+      micState('listening');
+      els.liveText.textContent = '';
+      show(els.live, true);
+      silenceTimer = setTimeout(() => { if (!heardAnything) rec.stop(); }, SILENCE_MS);
+    };
+    rec.onresult = (e) => {
+      heardAnything = true;
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const r = e.results[i];
+        // Android Chrome can report confidence 0; treat 0 as "unknown", not "misheard".
+        if (r.isFinal) { finalText += r[0].transcript; if (r[0].confidence > 0) confidence = Math.min(confidence, r[0].confidence); }
+        else interim += r[0].transcript;
+      }
+      els.liveText.textContent = (finalText + ' ' + interim).trim();
+    };
+    rec.onerror = (e) => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { blocked = true; setStatus(t('micBlocked')); openTyping(); }
+    };
+    rec.onend = () => {
+      clearTimeout(silenceTimer);
+      state.listening = false;
+      show(els.live, false);
+      if (blocked) return;
+      micState('idle');
+      if (!finalText.trim()) { say(t('nothingHeard')); failed(); return; }
+      handleText(finalText.trim(), confidence);
+    };
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    rec.start();
+  }
+
+  // ---- helpers ----
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function setStatus(text) { els.status.textContent = text; }
+  const show = (node, on) => node.classList.toggle('hidden', !on);
+
+  function bubble(who, text) {
+    const div = el('div', `bubble ${who}`);
+    div.append(el('span', 'who', who === 'user' ? t('you') : t('saathi')), el('p', '', text));
+    if (who === 'bot') {
+      const replay = el('button', 'replay', '🔊');
+      replay.setAttribute('aria-label', t('replay'));
+      replay.onclick = () => speak(text);
+      div.append(replay);
+    }
+    els.chat.append(div);
+    div.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }
+  function say(text) { bubble('bot', text); speak(text); }
+
+  // Progress: 1 speak, 2 confirm, 3 questions, 4 results.
+  function setStep(n) {
+    els.steps.querySelectorAll('li').forEach((li) => {
+      const k = Number(li.dataset.step);
+      li.classList.toggle('done', k < n);
+      li.classList.toggle('current', k === n);
+      if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+  }
+
+  // Honest status of every dependency, so nothing fails silently (inside "How this works").
+  let aiMode = null;
+  function renderStrip() {
+    const items = [];
+    if (!Recognition) items.push(['warn', 'Speech input: not supported in this browser → “Type instead”']);
+    else if (!window.isSecureContext) items.push(['warn', 'Speech input: mic needs localhost or HTTPS → “Type instead”']);
+    else items.push(['ok', 'Speech input: Chrome speech recognition (Google)']);
+    if (!window.speechSynthesis) items.push(['warn', 'Voice output: not supported → text only']);
+    else if (voices.length && !pickVoice(state.lang)) items.push(['warn', `Voice output (${SPEECH_LANG[state.lang]}): no voice installed → text only`]);
+    else if (voices.length) items.push(['ok', `Voice output (${SPEECH_LANG[state.lang]}): ready`]);
+    if (aiMode !== null) items.push(aiMode ? ['ok', 'Understanding: rules + Gemini (validated)'] : ['', 'Understanding: rule-based (no AI key needed)']);
+    items.push(['', 'Eligibility: fixed rules from official scheme text, never decided by AI']);
+    els.strip.replaceChildren(...items.map(([cls, text]) => el('li', cls, text)));
+  }
+
+  // Voice commands to switch language mid-conversation.
+  function maybeSwitchLanguage(text) {
+    const s = text.toLowerCase();
+    if (/telugu lo|తెలుగులో|telugu mein|in telugu/.test(s)) { setLang('te'); return true; }
+    if (/hindi mein|hindi me|हिंदी में|hindi lo|హిందీలో|in hindi/.test(s)) { setLang('hi'); return true; }
+    if (/in english|english lo|english mein|ఇంగ్లీష్‌లో|अंग्रेज़ी में/.test(s)) { setLang('en'); return true; }
+    return false;
+  }
+
+  async function handleText(text, confidence = 1) {
+    bubble('user', text);
+    if (maybeSwitchLanguage(text) && text.split(/\s+/).length <= 4) { say(t('welcome')); return; }
+    micState('thinking');
+    try {
+      const r = await api('/api/understand', { text, lang: state.lang, profile: state.profile, field: state.field });
+      micState('idle');
+      if (!r.understood) { say(r.message); failed(); return; }
+      state.fails = 0;
+      state.pending = r;
+      // Low recognition confidence, any number, or the first description => always confirm.
+      const needsConfirm = confidence < 0.6 || r.ageCheck || !state.field;
+      if (needsConfirm) showConfirm(r);
+      else accept(r.profile);
+    } catch (err) {
+      micState('idle');
+      console.error(err);
+    }
+  }
+
+  function failed() {
+    state.fails += 1;
+    // After repeated failures, offer big tap buttons instead.
+    if (state.field && state.fails >= MAX_FAILS) showQuickAnswers(state.field);
+  }
+
+  function showConfirm(r) {
+    const msg = r.ageCheck && state.field === 'age' ? r.ageCheck : (r.message || r.ageCheck);
+    // The chips show the details; the heading stays short. The full sentence is spoken.
+    els.confirmText.textContent = state.field === 'age' && r.ageCheck ? r.ageCheck : t('confirmQ');
+    setStep(2);
+    show(els.quick, false);
+    renderChips(els.chips, r.profile, true);
+    show(els.confirm, true);
+    say(msg);
+    els.confirm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Human-readable facts, in the user's language.
+  function factList(p) {
+    const out = [];
+    if (p.age !== undefined) out.push(['age', word('age', p.age)]);
+    if (p.maritalStatus) out.push(['maritalStatus', word(p.maritalStatus)]);
+    if (p.rationCard && p.rationCard !== 'unknown') out.push(['rationCard', word(p.rationCard)]);
+    if (p.ownsLand !== undefined) out.push(['ownsLand', word(p.ownsLand ? 'landYes' : 'landNo')]);
+    if (p.occupation && p.occupation !== 'other') out.push(['occupation', word(p.occupation)]);
+    if (p.disability !== undefined) out.push(['disability', word(p.disability ? 'disYes' : 'disNo')]);
+    return out;
+  }
+
+  function renderChips(container, profile, removable) {
+    container.replaceChildren();
+    for (const [field, label] of factList(profile)) {
+      const chip = el(removable ? 'button' : 'span', 'chip', label);
+      if (removable) {
+        chip.onclick = () => {
+          // Tapping a chip removes a wrong value; it will be asked again.
+          delete state.pending.profile[field];
+          if (field === 'rationCard') delete state.pending.profile.bpl;
+          renderChips(container, state.pending.profile, true);
+        };
+      }
+      container.append(chip);
+    }
+  }
+
+  function accept(profile) {
+    state.profile = { ...profile };
+    state.pending = null;
+    show(els.confirm, false);
+    show(els.quick, false);
+    nextStep();
+  }
+
+  async function nextStep() {
+    const r = await api('/api/evaluate', { profile: state.profile, lang: state.lang, asked: state.asked });
+    if (r.nextQuestion && state.asked.length < MAX_QUESTIONS) {
+      state.field = r.nextQuestion.field;
+      state.asked.push(state.field);
+      state.fails = 0;
+      setStep(3);
+      els.prompt.textContent = r.nextQuestion.text;
+      say(r.nextQuestion.text);
+      if (state.field !== 'age') showQuickAnswers(state.field);
+      els.home.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    state.field = null;
+    renderResults(r);
+  }
+
+  // Large tap targets: always offered for yes/no questions, and after repeated mishearing.
+  function showQuickAnswers(field) {
+    els.quick.replaceChildren();
+    const add = (label, patch) => {
+      const b = el('button', 'btn big', label);
+      b.onclick = () => { bubble('user', label); accept({ ...state.profile, ...patch }); };
+      els.quick.append(b);
+    };
+    if (field === 'age') {
+      els.quick.append(el('p', '', t('ageRanges')));
+      [[25, '18–39'], [50, '40–56'], [58, '57–59'], [65, '60–69'], [72, '70–79'], [82, '80+']].forEach(([age, label]) => add(label, { age }));
+    } else {
+      const map = {
+        bpl: [{ bpl: true, rationCard: 'white' }, { bpl: false, rationCard: 'unknown' }],
+        maritalStatus: [{ maritalStatus: 'widow', gender: 'female' }, { maritalStatus: 'not-widow' }],
+        occupation: [{ occupation: 'farmer' }, { occupation: 'other' }],
+      };
+      const [y, n] = map[field] || [{ [field]: true }, { [field]: false }];
+      add(t('yesShort'), y);
+      add(t('noShort'), n);
+    }
+    // "Don't know" leaves the field unknown; affected schemes show as "maybe".
+    add(t('dontKnow'), {});
+    show(els.quick, true);
+  }
+
+  // ---- results ----
+  function renderResults(r) {
+    setStep(4);
+    const likely = r.results.filter((x) => x.status === 'likely');
+    const maybe = r.results.filter((x) => x.status === 'maybe');
+    const no = r.results.filter((x) => x.status === 'no');
+
+    // One clear answer first.
+    els.answer.classList.toggle('none', likely.length === 0);
+    els.answerTitle.textContent = likely.length ? t('answerLikely', likely.length) : (maybe.length ? t('answerMaybeOnly') : t('answerNone'));
+    const facts = factList(state.profile).map(([, label]) => label);
+    els.answerBecause.textContent = facts.length ? `${t('because')}: ${facts.join(' · ')}` : '';
+    state.lastSummary = [els.answerTitle.textContent, r.summary || ''].join('. ');
+
+    const shareText = [
+      `Sarkari Saathi – ${els.answerTitle.textContent}`,
+      ...likely.map((s) => `✓ ${s.name}`),
+      ...maybe.map((s) => `? ${s.name}`),
+      likely[0] ? `${t('nextDocs')}: ${likely[0].documents.join(', ')}` : '',
+      likely[0] ? `${t('nextGo')}: ${likely[0].whereToApply}` : '',
+      t('disclaimer'),
+    ].filter(Boolean).join('\n');
+    els.share.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+    renderNextSteps(likely[0]);
+
+    els.likelyTitle.textContent = t('likelyTitle');
+    show(els.likelyTitle, likely.length > 0);
+    els.cards.replaceChildren(...likely.map(card));
+
+    els.maybeTitle.textContent = t('checkToo', maybe.length);
+    els.maybeCards.replaceChildren(...maybe.map(card));
+    show(els.maybeBox, maybe.length > 0);
+    els.maybeBox.open = likely.length === 0; // if nothing is likely, the maybes are the answer
+
+    els.notMatchingTitle.textContent = t('whyNot', no.length);
+    els.noCards.replaceChildren(...no.map(card));
+    show(els.notMatching, no.length > 0);
+
+    renderChips(els.youSaidChips, state.profile, false);
+
+    // Results replace the mic stage; the conversation folds away but stays available.
+    show(els.home, false);
+    els.chatBox.classList.add('collapsible');
+    els.chatBox.open = false;
+    els.results.parentNode.insertBefore(els.results, els.chatBox);
+    show(els.results, true);
+    show(els.bar, true);
+    document.body.classList.add('has-bar');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    speak(state.lastSummary);
+  }
+
+  // A concrete action for the best match, not just a list of scheme names.
+  function renderNextSteps(top) {
+    const box = els.nextSteps;
+    box.replaceChildren();
+    if (!top) { show(box, false); return; }
+    box.append(el('h3', '', t('nextTitle')));
+    const ol = el('ol');
+    const step = (title, detail) => { const li = el('li'); const d = el('div'); d.append(el('strong', '', title), el('span', '', detail)); li.append(d); ol.append(li); };
+    step(`📄 ${t('nextDocs')}`, top.documents.join(', '));
+    step(`🏢 ${t('nextGo')}`, top.whereToApply);
+    step(`✉️ ${t('nextLetter')}`, top.name);
+    box.append(ol);
+    const row = el('div', 'stack');
+    const read = el('button', 'btn', t('readSteps'));
+    read.onclick = () => speak([...ol.children].map((li) => li.textContent).join('. '));
+    const draft = el('button', 'btn primary', t('openLetter'));
+    draft.onclick = () => openDraft(top.id);
+    row.append(read, draft);
+    box.append(row);
+    show(box, true);
+  }
+
+  function card(s) {
+    const c = el('article', `card ${s.status}`);
+    const head = el('div', 'card-head');
+    const pillText = { likely: t('statusLikely'), maybe: t('statusMaybe'), no: t('statusNo') }[s.status];
+    head.append(el('h4', '', s.name), el('span', `pill ${s.status}`, pillText));
+    c.append(head, el('p', 'benefit', s.benefit));
+    if (s.note) c.append(el('p', 'note', s.note));
+
+    const details = el('details');
+    details.append(el('summary', '', t('moreDetails')));
+    const facts = el('ul', 'facts');
+    s.met.forEach((m) => facts.append(el('li', 'met', m)));
+    s.failed.forEach((m) => facts.append(el('li', 'failed', m)));
+    s.missing.forEach((m) => facts.append(el('li', 'missing', `${t('missing')}: ${m}`)));
+    if (facts.children.length) details.append(facts);
+    details.append(el('p', 'label', t('rule')), el('blockquote', '', s.ruleText));
+    if (s.status !== 'no') {
+      details.append(el('p', '', `📄 ${t('docs')}: ${s.documents.join(', ')}`));
+      details.append(el('p', '', `🏢 ${t('where')}: ${s.whereToApply}`));
+    }
+    const src = el('p', 'source');
+    const a = el('a', '', s.source); a.href = s.source; a.target = '_blank'; a.rel = 'noopener';
+    src.append(`${t('source')}: `, a, ` (${t('checked')}: ${s.checkedOn})`);
+    details.append(src);
+    c.append(details);
+
+    if (s.status !== 'no') {
+      const actions = el('div', 'card-actions');
+      const listen = el('button', 'btn', t('listen'));
+      listen.onclick = () => speak(`${s.name}. ${pillText.replace(/^[✓?–]\s*/, '')}. ${s.benefit} ${s.note || ''}`);
+      const draft = el('button', 'btn', t('draft'));
+      draft.onclick = () => openDraft(s.id);
+      actions.append(listen, draft);
+      c.append(actions);
+    }
+    return c;
+  }
+
+  async function openDraft(schemeId) {
+    const r = await api('/api/draft', { schemeId, profile: state.profile, lang: state.lang });
+    els.draftText.textContent = r.text;
+    els.copyDraft.textContent = t('copy');
+    els.dialog.showModal();
+  }
+
+  // ---- language ----
+  function setLang(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('.lang').forEach((b) => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
+    micState(state.listening ? 'listening' : 'idle');
+    if (!Recognition) setStatus(t('noSpeech'));
+    renderStrip();
+  }
+
+  function restart() {
+    stopSpeaking();
+    if (rec && state.listening) rec.abort();
+    Object.assign(state, { profile: {}, asked: [], field: null, fails: 0, pending: null, listening: false, lastSummary: '' });
+    els.chat.replaceChildren();
+    [els.cards, els.maybeCards, els.noCards, els.youSaidChips, els.nextSteps].forEach((n) => n.replaceChildren());
+    [els.confirm, els.quick, els.results, els.bar].forEach((n) => show(n, false));
+    document.body.classList.remove('has-bar');
+    els.chatBox.classList.remove('collapsible');
+    els.chatBox.open = true;
+    els.chatBox.parentNode.insertBefore(els.chatBox, els.results);
+    show(els.home, true);
+    setStep(1);
+    setLang(state.lang);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---- wiring ----
+  els.mic.addEventListener('click', listen);
+  els.yes.addEventListener('click', () => state.pending && accept(state.pending.profile));
+  els.no.addEventListener('click', () => { show(els.confirm, false); state.pending = null; setStep(state.field ? 3 : 1); listen(); });
+  els.restart.addEventListener('click', restart);
+  els.hearAgain.addEventListener('click', () => speak(state.lastSummary));
+  els.barHear.addEventListener('click', () => speak(state.lastSummary));
+  document.querySelectorAll('.lang').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  els.typeForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = els.typeText.value.trim();
+    if (!text) return;
+    els.typeText.value = '';
+    handleText(text, 1);
+  });
+  els.typeToggle.addEventListener('click', () => {
+    const box = document.querySelector('.typebox');
+    box.open = !box.open;
+    els.typeToggle.setAttribute('aria-expanded', String(box.open));
+    if (box.open) els.typeText.focus();
+  });
+  // For judges without a microphone: runs the same flow with a sample sentence.
+  els.tryExample.addEventListener('click', () => handleText(t('exampleText'), 1));
+  els.readDraft.addEventListener('click', () => speak(els.draftText.textContent));
+  els.copyDraft.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(els.draftText.textContent); els.copyDraft.textContent = t('copied'); } catch { /* clipboard blocked */ }
+  });
+  els.closeDraft.addEventListener('click', () => { stopSpeaking(); els.dialog.close(); });
+
+  fetch('/api/health').then((r) => r.json()).then((h) => {
+    aiMode = h.llm === 'enabled';
+    renderStrip();
+  }).catch(() => {});
+
+  setStep(1);
+  setLang('te');
+})();

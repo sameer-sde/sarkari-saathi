@@ -1,0 +1,490 @@
+/*
+  Sarkari Saathi – visual system
+  A trusted public-service counter, not a chatbot. Pochampally ikat (Telangana handloom)
+  gives the identity, used with restraint: the diamond band appears only at the top of
+  the app and on the answer card ("the slip you take to the office").
+  Each colour has one job: indigo = text and actions, marigold = the mic, green = likely,
+  amber = maybe, grey = not matching. Status is never shown by colour alone.
+*/
+:root {
+  --ink: #1E2A5A;
+  --ink-2: #4A5370;
+  --bg: #F7F8FC;
+  --card: #FFFFFF;
+  --line: #E3E6F0;
+  --marigold: #F2A81D;
+  --marigold-deep: #C98200;
+  --leaf: #2F7D4E;
+  --leaf-bg: #E7F3EC;
+  --amber-text: #8A5A00;
+  --amber-bg: #FFF4DC;
+  --grey-text: #5B6170;
+  --grey-bg: #EEF0F4;
+  --chilli: #C8372D;
+
+  --head: "Baloo Tammudu 2", "Baloo 2", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --body: "Noto Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r: 16px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 19px; line-height: 1.55;
+}
+/* Telugu vowel marks need more room. */
+:lang(te) body, body:lang(te) { font-size: 20px; line-height: 1.75; }
+h1, h2, h3, .brand-name { font-family: var(--head); line-height: 1.25; }
+.hidden { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+a { color: var(--ink); }
+
+/* Ikat band: interlocking diamonds, pure CSS. Used in two places only. */
+.ikat, .answer::before {
+  height: 8px;
+  background:
+    linear-gradient(135deg, var(--marigold) 25%, transparent 25%) -6px 0 / 12px 12px,
+    linear-gradient(225deg, var(--marigold) 25%, transparent 25%) -6px 0 / 12px 12px,
+    linear-gradient(315deg, var(--marigold) 25%, transparent 25%) 0 0 / 12px 12px,
+    linear-gradient(45deg, var(--marigold) 25%, transparent 25%) 0 0 / 12px 12px,
+    var(--ink);
+}
+
+/* ---- header ---- */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  max-width: 560px; margin: 0 auto; padding: 14px 16px 6px;
+}
+.brand { display: flex; flex-direction: column; text-decoration: none; }
+.brand-name { font-size: 24px; font-weight: 700; }
+.brand-tag { font-size: 14px; color: var(--ink-2); line-height: 1.3; }
+.langs { display: flex; gap: 4px; border: 1px solid var(--line); background: var(--card); padding: 4px; border-radius: 999px; }
+.lang {
+  font: 600 16px var(--body); min-height: 40px; padding: 0 12px; border: none; border-radius: 999px;
+  background: transparent; color: var(--ink); cursor: pointer;
+}
+.lang.active { background: var(--ink); color: #fff; }
+
+/* ---- progress: a real 4-step sequence ---- */
+.steps {
+  list-style: none; display: flex; justify-content: center; gap: 22px;
+  max-width: 560px; margin: 8px auto 0; padding: 0 16px; font-size: 13px; color: var(--ink-2);
+}
+.steps li { display: flex; align-items: center; gap: 6px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: #C9CEDF; }
+.steps li.done .dot { background: var(--leaf); }
+.steps li.current .dot { width: 12px; height: 12px; background: var(--ink); }
+.steps li.current { color: var(--ink); font-weight: 600; }
+
+main.wrap { max-width: 560px; margin: 0 auto; padding: 8px 16px 110px; }
+
+/* ---- mic stage ---- */
+.stage { text-align: center; padding: 18px 0 0; }
+.prompt { font-size: 28px; font-weight: 700; margin: 4px auto 24px; max-width: 22ch; }
+.mic-wrap { position: relative; display: inline-grid; place-items: center; }
+.mic {
+  position: relative; z-index: 1; width: 128px; height: 128px; border-radius: 50%; cursor: pointer;
+  border: 5px solid var(--ink); background: var(--marigold); color: var(--ink);
+  display: grid; place-items: center; transition: transform 0.12s ease, background 0.2s ease;
+}
+.mic:active { transform: scale(0.96); }
+.mic svg { width: 56px; height: 56px; fill: currentColor; }
+.mic .i-speak, .mic .i-think { display: none; }
+/* Listening: one soft halo breathing outward. */
+.mic-wrap::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--marigold); opacity: 0;
+}
+.mic.on { background: var(--chilli); border-color: var(--chilli); color: #fff; }
+.mic-wrap:has(.mic.on)::before { animation: halo 1.4s ease-out infinite; background: var(--chilli); }
+@keyframes halo { from { transform: scale(1); opacity: 0.35; } to { transform: scale(1.45); opacity: 0; } }
+/* Thinking: three dots. */
+.mic.thinking .i-mic { display: none; }
+.mic.thinking .i-think { display: flex; gap: 6px; }
+.i-think i { width: 10px; height: 10px; border-radius: 50%; background: var(--ink); animation: blink 1s infinite; }
+.i-think i:nth-child(2) { animation-delay: 0.15s; } .i-think i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink { 50% { opacity: 0.25; } }
+/* Speaking: indigo with a speaker icon; tap to stop. */
+.mic.speaking { background: var(--ink); color: #fff; }
+.mic.speaking .i-mic { display: none; }
+.mic.speaking .i-speak { display: block; }
+
+.status { min-height: 1.6em; margin: 16px 0 0; font-size: 21px; font-weight: 600; }
+.example { font-size: 16px; color: var(--ink-2); margin: 6px auto 0; max-width: 34ch; }
+.lock { font-size: 16px; color: var(--ink-2); margin: 10px 0 0; }
+
+.typebox { margin: 14px auto 0; text-align: left; }
+.typebox summary { cursor: pointer; text-align: center; font-weight: 600; font-size: 17px; text-decoration: underline; list-style: none; }
+.typebox summary::-webkit-details-marker { display: none; }
+.typebox textarea {
+  width: 100%; font: inherit; padding: 12px; border-radius: 12px; border: 1px solid var(--line);
+  margin: 10px 0; background: var(--card); color: var(--ink);
+}
+
+/* ---- conversation ---- */
+.chatbox > summary { display: none; }
+.chatbox.collapsible > summary {
+  display: list-item; cursor: pointer; font-weight: 600; color: var(--ink-2); margin: 20px 0 8px; font-size: 17px;
+}
+.chat { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+.bubble { position: relative; max-width: 90%; padding: 10px 16px; border-radius: var(--r); }
+.bubble p { margin: 0; }
+.bubble .who { display: block; font-size: 13px; font-weight: 600; opacity: 0.75; }
+.bubble.user { align-self: flex-end; background: var(--ink); color: #fff; border-bottom-right-radius: 4px; }
+.bubble.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 4px; padding-right: 56px; }
+.replay {
+  position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--bg); cursor: pointer; font-size: 18px;
+}
+
+/* ---- panels & buttons ---- */
+.panel { background: var(--card); border: 2px solid var(--ink); border-radius: var(--r); padding: 18px 16px; margin: 16px 0; }
+.confirm-text { font-family: var(--head); font-size: 22px; font-weight: 700; margin: 0 0 4px; }
+.hint { font-size: 16px; color: var(--ink-2); margin: 0 0 12px; }
+.label { font-weight: 600; margin: 0 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  font: 600 18px var(--body); min-height: 48px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer;
+}
+button.chip::after { content: "  ✕"; opacity: 0.55; }
+span.chip { display: inline-flex; align-items: center; cursor: default; }
+.stack { display: grid; gap: 12px; }
+.panel.stack > p { margin: 0; font-weight: 600; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+  font: 600 18px var(--body); min-height: 56px; padding: 12px 20px; border-radius: 14px; cursor: pointer;
+  border: 2px solid var(--ink); background: var(--card); color: var(--ink);
+}
+.btn.big { font-size: 20px; min-height: 64px; }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.ok { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+
+/* ---- results ---- */
+.answer { background: var(--leaf-bg); border: 1px solid #CFE6D8; border-radius: var(--r); overflow: hidden; margin: 8px 0 20px; }
+.answer::before { content: ""; display: block; }
+.answer > *:not(.stack) { padding: 0 18px; }
+.answer h2 { font-size: 28px; margin: 18px 0 6px; }
+.answer .stack { padding: 0 18px 18px; }
+.answer.none { background: var(--amber-bg); border-color: #F2DDA9; }
+.because { margin: 0 0 16px; font-size: 18px; }
+
+.next { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; margin-bottom: 24px; }
+.next h3 { font-size: 22px; margin: 0 0 12px; }
+.next ol { list-style: none; counter-reset: s; margin: 0 0 14px; padding: 0; }
+.next li { counter-increment: s; display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.next li:first-child { border-top: none; }
+.next li::before {
+  content: counter(s); width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff;
+  display: grid; place-items: center; font-weight: 700; font-size: 16px;
+}
+.next li strong { display: block; }
+
+.section-title { font-size: 22px; margin: 8px 0 10px; }
+.cards { display: grid; gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; }
+.card-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.card h4 { margin: 0; font-family: var(--head); font-size: 20px; line-height: 1.3; }
+.card .benefit { margin: 6px 0 10px; color: var(--ink-2); font-size: 17px; }
+.pill { flex-shrink: 0; display: inline-flex; gap: 4px; align-items: center; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+.pill.likely { background: var(--leaf-bg); color: var(--leaf); }
+.pill.maybe { background: var(--amber-bg); color: var(--amber-text); }
+.pill.no { background: var(--grey-bg); color: var(--grey-text); }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.card-actions .btn { min-height: 48px; font-size: 16px; padding: 8px 14px; }
+.card details { margin-top: 10px; font-size: 17px; }
+.card details > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.facts { list-style: none; padding: 0; margin: 4px 0 8px; }
+.facts li { padding-left: 1.6em; position: relative; margin: 4px 0; }
+.facts li::before { position: absolute; left: 0; font-weight: 700; }
+.facts .met::before { content: "✓"; color: var(--leaf); }
+.facts .failed::before { content: "✕"; color: var(--chilli); }
+.facts .missing::before { content: "?"; color: var(--amber-text); }
+.note { background: var(--amber-bg); color: var(--amber-text); border-radius: 12px; padding: 10px 12px; margin: 8px 0; font-size: 17px; }
+blockquote { margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--ink); background: var(--bg); font-size: 16px; }
+.source { font-size: 16px; color: var(--ink-2); word-break: break-word; }
+
+.fold { margin-top: 16px; }
+.fold > summary {
+  cursor: pointer; font-weight: 600; font-size: 19px; min-height: 56px; display: flex; align-items: center;
+  border-top: 1px solid var(--line);
+}
+.fold .cards { margin-top: 8px; }
+.you-said { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.chips.left { justify-content: flex-start; }
+.disclaimer { font-size: 16px; color: var(--ink-2); margin-top: 16px; }
+
+/* Sticky bar on results: the two things an older user needs most. */
+.bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line);
+}
+.bar .btn { min-height: 56px; }
+
+/* ---- footer ---- */
+.foot { max-width: 560px; margin: 0 auto; padding: 8px 16px 32px; font-size: 16px; color: var(--ink-2); }
+.how > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.strip { list-style: none; display: grid; gap: 6px; padding: 0; margin: 8px 0; }
+.strip li { padding: 6px 12px; border-radius: 10px; background: var(--grey-bg); color: var(--grey-text); }
+.strip li.ok { background: var(--leaf-bg); color: var(--leaf); }
+.strip li.warn { background: var(--amber-bg); color: var(--amber-text); }
+body.has-bar .foot { padding-bottom: 110px; }
+
+/* ---- dialog ---- */
+dialog { max-width: 560px; width: 94vw; border: none; border-radius: var(--r); padding: 18px; color: var(--ink); font-family: var(--body); }
+dialog::backdrop { background: rgba(30, 42, 90, 0.55); }
+dialog h3 { margin: 0 0 4px; font-size: 22px; }
+dialog pre {
+  white-space: pre-wrap; font-family: inherit; font-size: 17px; background: var(--bg);
+  padding: 14px; border-radius: 12px; max-height: 50vh; overflow: auto;
+}
+
+@media (min-width: 640px) {
+  .stack { grid-auto-flow: column; grid-auto-columns: 1fr; }
+  .panel.stack { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .panel.stack > p { grid-column: 1 / -1; }
+}
+@media (max-width: 420px) {
+  .step-label { display: none; }
+  .steps { gap: 14px; }
+  .prompt { font-size: 25px; }
+  .brand-tag { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* =====================================================================
+   Product layout: indigo intro panel + raised app card
+   ===================================================================== */
+body {
+  background:
+    linear-gradient(var(--ink), var(--ink)) top / 100% 380px no-repeat,
+    var(--bg);
+}
+/* faint ikat diamonds woven into the indigo band */
+body::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 380px; pointer-events: none; opacity: 0.07;
+  background:
+    linear-gradient(135deg, #fff 25%, transparent 25%) -14px 0 / 28px 28px,
+    linear-gradient(225deg, #fff 25%, transparent 25%) -14px 0 / 28px 28px,
+    linear-gradient(315deg, #fff 25%, transparent 25%) 0 0 / 28px 28px,
+    linear-gradient(45deg, #fff 25%, transparent 25%) 0 0 / 28px 28px;
+}
+.ikat { position: relative; z-index: 1; }
+
+.topbar { position: relative; z-index: 1; }
+.top { max-width: 1180px; padding: 18px 24px; color: #fff; }
+.brand { flex-direction: row; align-items: center; gap: 12px; color: #fff; }
+.brand-text { display: flex; flex-direction: column; }
+.brand-name { font-size: 24px; }
+.brand-tag { color: rgba(255, 255, 255, 0.72); }
+.brand-mark {
+  width: 34px; height: 34px; border-radius: 7px; transform: rotate(45deg); flex-shrink: 0;
+  background: linear-gradient(var(--ink), var(--ink)) center / 38% 38% no-repeat, var(--marigold);
+}
+.langs { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.18); }
+.lang { color: #fff; }
+.lang.active { background: var(--marigold); color: var(--ink); }
+
+.layout {
+  position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 8px 24px 0;
+  display: grid; grid-template-columns: 1fr; gap: 20px;
+}
+.intro { color: #fff; padding: 8px 0 4px; }
+.intro-title { font-size: 30px; line-height: 1.2; margin: 0 0 10px; max-width: 18ch; }
+.intro-sub { color: rgba(255, 255, 255, 0.82); margin: 0 0 18px; max-width: 46ch; font-size: 18px; }
+.trust { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 10px; }
+.trust li { display: flex; gap: 12px; align-items: center; font-size: 17px; color: rgba(255, 255, 255, 0.92); }
+.ti {
+  width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; display: grid; place-items: center; font-size: 20px;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.covers-label { font-size: 14px; color: rgba(255, 255, 255, 0.65); margin: 0 0 8px; }
+.covers { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.covers li {
+  font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 999px;
+  border: 1px solid rgba(242, 168, 29, 0.55); color: var(--marigold);
+}
+
+/* The app card */
+.app {
+  background: var(--card); border-radius: 24px; overflow: hidden; align-self: start;
+  box-shadow: 0 24px 60px -20px rgba(30, 42, 90, 0.45), 0 2px 6px rgba(30, 42, 90, 0.08);
+}
+.app::before {
+  content: ""; display: block; height: 8px;
+  background:
+    linear-gradient(135deg, var(--marigold) 25%, transparent 25%) -6px 0 / 12px 12px,
+    linear-gradient(225deg, var(--marigold) 25%, transparent 25%) -6px 0 / 12px 12px,
+    linear-gradient(315deg, var(--marigold) 25%, transparent 25%) 0 0 / 12px 12px,
+    linear-gradient(45deg, var(--marigold) 25%, transparent 25%) 0 0 / 12px 12px,
+    var(--ink);
+}
+.app .steps { margin-top: 18px; }
+.app main.wrap { padding: 4px 22px 28px; max-width: none; }
+.stage { padding-top: 14px; }
+
+/* Richer mic: depth without decoration */
+.mic {
+  background: radial-gradient(circle at 35% 30%, #FFC94D 0%, var(--marigold) 55%, #E39A0E 100%);
+  box-shadow: 0 0 0 10px #FFF4DC, 0 0 0 11px #F1DDAA, 0 14px 28px -8px rgba(201, 130, 0, 0.55);
+}
+.mic.on { background: var(--chilli); box-shadow: 0 0 0 10px #FBE1DE, 0 14px 28px -8px rgba(200, 55, 45, 0.5); }
+.mic.speaking { background: var(--ink); box-shadow: 0 0 0 10px #E3E6F0, 0 14px 28px -8px rgba(30, 42, 90, 0.5); }
+.mic-wrap { margin: 10px 0; }
+.mic-wrap::before { inset: -10px; }
+
+/* Chat & panels inside the card */
+.bubble.bot { background: var(--bg); border-color: var(--line); }
+.panel { border-width: 2px; box-shadow: 0 8px 20px -12px rgba(30, 42, 90, 0.35); }
+.answer { box-shadow: none; }
+.foot { max-width: 1180px; padding: 20px 24px 36px; }
+
+/* Desktop: two columns, intro on the left */
+@media (min-width: 960px) {
+  body { background: linear-gradient(var(--ink), var(--ink)) top / 100% 100% no-repeat; }
+  body::before { height: 100%; position: fixed; }
+  .layout { grid-template-columns: 1fr 540px; gap: 64px; align-items: start; padding-top: 32px; }
+  .intro { position: sticky; top: 48px; padding-top: 40px; }
+  .intro-title { font-size: 48px; }
+  .intro-sub { font-size: 20px; }
+  .foot { color: rgba(255, 255, 255, 0.75); }
+  .foot a, .how > summary { color: #fff; }
+  .strip li { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .strip li.ok { background: rgba(47, 125, 78, 0.35); color: #fff; }
+  .strip li.warn { background: rgba(242, 168, 29, 0.25); color: #fff; }
+  .bar { left: auto; right: max(24px, calc((100vw - 1180px) / 2 + 24px)); width: 540px; border-radius: 18px 18px 0 0; }
+}
+
+@media (max-width: 600px) {
+  .layout { padding: 0 12px; }
+  .top { padding: 14px 14px; }
+  .intro-title { font-size: 24px; }
+  .intro-sub { font-size: 16px; margin-bottom: 12px; }
+  .trust, .covers, .covers-label { display: none; }
+  .app { border-radius: 20px; }
+  .app main.wrap { padding: 4px 16px 24px; }
+}
+
+/* Fixes after visual review */
+.app .answer::before { display: none; }           /* the card already carries the ikat band */
+.brand-name { white-space: nowrap; }
+@media (min-width: 960px) {
+  html { background: var(--ink); min-height: 100%; }
+  body { min-height: 100vh; }
+}
+@media (max-width: 600px) {
+  .brand-name { font-size: 20px; }
+  .brand-mark { width: 26px; height: 26px; }
+  .lang { padding: 0 9px; font-size: 15px; }
+}
+
+/* ---- live captions while listening ---- */
+.live {
+  margin: 14px auto 0; max-width: 420px; display: flex; gap: 12px; align-items: center; text-align: left;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+}
+.wave { display: flex; gap: 3px; align-items: center; height: 28px; flex-shrink: 0; }
+.wave i { width: 4px; height: 8px; border-radius: 2px; background: var(--chilli); animation: wave 0.9s ease-in-out infinite; }
+.wave i:nth-child(2) { animation-delay: 0.1s; } .wave i:nth-child(3) { animation-delay: 0.2s; }
+.wave i:nth-child(4) { animation-delay: 0.3s; } .wave i:nth-child(5) { animation-delay: 0.4s; }
+@keyframes wave { 50% { height: 26px; } }
+.live-text { margin: 0; font-size: 18px; font-weight: 600; min-height: 1.5em; }
+.live-text:empty::before { content: "…"; color: var(--ink-2); }
+
+.try {
+  font: 600 17px var(--body); margin: 14px auto 0; display: block; min-height: 48px; padding: 0 18px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+}
+.try:hover { border-color: var(--ink); }
+
+/* ---- the one orchestrated moment: the answer arrives ---- */
+.results:not(.hidden) .answer { animation: arrive 0.55s cubic-bezier(.2, .8, .2, 1) both; }
+.results:not(.hidden) .next { animation: arrive 0.55s 0.12s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ---- intro statistic + credit ---- */
+.stat { margin: 0 0 18px; max-width: 44ch; font-size: 16px; color: rgba(255, 255, 255, 0.82); }
+.stat strong { display: block; font-family: var(--head); font-size: 34px; line-height: 1.1; color: var(--marigold); }
+.credit { text-align: center; font-size: 14px; margin: 10px 0 0; opacity: 0.75; }
+@media (max-width: 600px) { .stat { display: none; } }
+
+/* =====================================================================
+   Polish pass (from design review)
+   ===================================================================== */
+/* 1. Calm texture, same diamond motif as the band (one pattern only) */
+body::before {
+  opacity: 0.05;
+  background:
+    repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(-45deg, #fff 0 1px, transparent 1px 22px);
+}
+
+/* 2. SVG icons instead of emoji */
+.ti { width: 44px; height: 44px; color: #C9D1F0; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.14); }
+.ti svg, .lock svg, .alt svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.alt svg path[d^="M7 4"] { fill: currentColor; stroke: none; }
+.lock { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); }
+.lock svg { width: 18px; height: 18px; }
+
+/* 3. Headline: balanced, more room for Indic scripts */
+.intro-title { text-wrap: balance; line-height: 1.3; }
+.prompt { text-wrap: balance; }
+html:lang(te) .intro-title, html:lang(hi) .intro-title { line-height: 1.4; }
+html:lang(te) .intro-sub, html:lang(te) .trust li { line-height: 1.7; }
+@media (min-width: 960px) { .intro-title { font-size: clamp(40px, 3.4vw, 52px); max-width: 13em; } }
+
+/* 4. Marigold is for the mic (and logo) only */
+.lang.active { background: #fff; color: var(--ink); }
+.lang { color: #C9D1F0; }
+.stat strong { color: #fff; font-size: 44px; }
+.stat { margin-bottom: 4px; }
+.stat-src { font-size: 14px; color: #AEB6D6; margin: 0 0 22px; }
+.covers li { border: none; background: rgba(255, 255, 255, 0.08); color: #E3E7F5; border-radius: 8px; font-weight: 500; }
+.covers-label { color: #AEB6D6; }
+
+/* 5. Secondary actions: one consistent style, side by side */
+.alt-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+.alt {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 20px; border-radius: 12px; cursor: pointer;
+  font: 600 17px var(--body); color: var(--ink); background: #F1F3FA; border: 1px solid #DDE1EE;
+}
+.alt:hover { border-color: var(--ink); }
+.typebox { margin-top: 8px; }
+.typebox > summary { display: none; }
+.try { display: none; }
+
+/* 6. Lighter conversation: the mic stays the focus */
+.bubble.user { background: #EEF1FA; color: var(--ink); border-left: 4px solid var(--ink); border-radius: 12px; }
+.bubble.bot { background: #fff; border-radius: 12px; }
+.bubble .who { color: var(--ink-2); opacity: 1; }
+
+/* 7. Progress: bigger labels, ✓ when done */
+.steps { font-size: 15px; gap: 20px; }
+.steps li { color: #8A91A8; }
+.steps li.done { color: var(--leaf); }
+.steps li.done .dot { width: 18px; height: 18px; display: grid; place-items: center; background: var(--leaf); }
+.steps li.done .dot::after { content: "✓"; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; }
+.steps li.current { color: var(--ink); font-weight: 700; }
+
+/* 8. Calmer, flat mic with one ring */
+.mic { background: var(--marigold); box-shadow: 0 0 0 8px #FFF3D5, 0 12px 24px -10px rgba(30, 42, 90, 0.35); }
+.mic.on { background: var(--chilli); box-shadow: 0 0 0 8px #FBE1DE, 0 12px 24px -10px rgba(200, 55, 45, 0.4); }
+.mic.speaking { background: var(--ink); box-shadow: 0 0 0 8px #E3E6F0, 0 12px 24px -10px rgba(30, 42, 90, 0.4); }
+
+/* 9. Trust note inside the card */
+.independent {
+  margin: 0; padding: 14px 22px 18px; font-size: 15px; color: var(--ink-2); text-align: center;
+  border-top: 1px solid var(--line); background: #FAFBFE;
+}
+
+/* 10. Delight: the card's ikat band weaves while the app is listening */
+body.listening .app::before { animation: weave 1.2s linear infinite; }
+@keyframes weave { to { background-position: 12px 0, 12px 0, 18px 0, 18px 0, 0 0; } }
+
+:focus-visible { outline: 3px solid var(--marigold-deep); outline-offset: 3px; }
+.example { color: var(--ink-2); font-size: 17px; }
+@media (prefers-reduced-motion: reduce) { body.listening .app::before { animation: none; } }

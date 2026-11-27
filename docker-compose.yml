@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    image: sarkari-saathi
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Optional. The app starts and works fully without any keys.
+      # Copy .env.example to .env and fill these in to enable LLM extraction.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+    restart: unless-stopped

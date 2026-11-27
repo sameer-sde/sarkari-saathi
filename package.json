@@ -1,0 +1,15 @@
+{
+  "name": "sarkari-saathi",
+  "version": "1.0.0",
+  "description": "Voice-first assistant that helps people in Telangana find government welfare schemes in Telugu, Hindi or English.",
+  "main": "server/index.js",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
