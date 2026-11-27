@@ -9,7 +9,7 @@
 const { schemes } = require('./schemes');
 
 // Fields we can ask about, in tie-break order.
-const ASKABLE = ['age', 'bpl', 'maritalStatus', 'ownsLand', 'occupation', 'disability'];
+const ASKABLE = ['age', 'bpl', 'maritalStatus', 'ownsLand', 'occupation', 'disability', 'ownsHouse', 'mgnrega'];
 
 function checkRule(rule, profile) {
   const v = profile[rule.field];
@@ -25,6 +25,7 @@ function checkRule(rule, profile) {
     case 'neq': ok = v !== rule.value; break;
     case 'gte': ok = Number(v) >= rule.value; break;
     case 'between': ok = Number(v) >= rule.value[0] && Number(v) <= rule.value[1]; break;
+    case 'in': ok = rule.value.includes(v); break;
     default: throw new Error(`unknown operator ${rule.op}`);
   }
   return { state: ok ? 'pass' : 'fail', rule };
@@ -63,9 +64,10 @@ function evaluateScheme(scheme, profile) {
     const r = checkAll(scheme.rules, profile);
     result = { status: r.status, checks: r.checks, unknownFields: r.checks.filter((c) => c.state === 'unknown').map((c) => c.rule.field) };
   }
-  // Some entries only make sense when a fact is explicitly known (e.g. "no ration card").
-  if (scheme.unknownMeansNo && result.status === 'maybe' && result.checks.every((c) => c.state !== 'fail')
-      && result.checks.some((c) => c.state === 'unknown')) result.status = 'no';
+  // Some entries only make sense when a fact was actually said (e.g. "no ration card",
+  // "my daughter's wedding"). Until then they are hidden, not offered as a guess.
+  const hidden = (scheme.onlyIfKnown || []).some((f) => profile[f] === undefined || profile[f] === null || profile[f] === 'unknown');
+  if (hidden) result.status = 'no';
   if (scheme.capStatus && result.status === 'likely') result.status = scheme.capStatus;
 
   return {
@@ -75,7 +77,8 @@ function evaluateScheme(scheme, profile) {
     failed: result.checks.filter((c) => c.state === 'fail').map((c) => c.rule.why),
     missing: result.checks.filter((c) => c.state === 'unknown').map((c) => c.rule.why),
     assumed: result.checks.filter((c) => c.state === 'assumed').map((c) => c.rule.why),
-    unknownFields: result.unknownFields,
+    unknownFields: hidden ? [] : result.unknownFields,
+    hidden,
   };
 }
 
@@ -93,6 +96,8 @@ function nextQuestion(results, profile, alreadyAsked = []) {
   if (profile.rationCard === 'none') delete counts.bpl;
   // Occupation only matters if they own land.
   if (profile.ownsLand === false) delete counts.occupation;
+  // MGNREGA work only matters for landless families.
+  if (profile.ownsLand !== false) delete counts.mgnrega;
   const candidates = ASKABLE.filter((f) => counts[f] && !alreadyAsked.includes(f));
   if (!candidates.length) return null;
   candidates.sort((a, b) => counts[b] - counts[a] || ASKABLE.indexOf(a) - ASKABLE.indexOf(b));

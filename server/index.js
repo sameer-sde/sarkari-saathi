@@ -9,7 +9,7 @@ const path = require('node:path');
 const { extractProfile, answerFollowUp } = require('./extract');
 const { evaluate } = require('./rules');
 const { schemes, CHECKED_ON } = require('./schemes');
-const { QUESTIONS, STATUS, pick, phrase, readback, summarise, why, doc } = require('./i18n');
+const { QUESTIONS, STATUS, GRIEVANCE, pick, phrase, readback, summarise, why, doc } = require('./i18n');
 const { draftApplication } = require('./draft');
 const llm = require('./llm');
 
@@ -52,7 +52,7 @@ function readJson(req) {
 }
 
 // Only known profile fields are accepted from the client.
-const PROFILE_FIELDS = ['age', 'gender', 'maritalStatus', 'rationCard', 'bpl', 'ownsLand', 'occupation', 'disability', 'incomeTaxPayer', 'govtEmployee', 'state', 'name', 'village', 'district'];
+const PROFILE_FIELDS = ['age', 'gender', 'maritalStatus', 'rationCard', 'bpl', 'ownsLand', 'occupation', 'disability', 'incomeTaxPayer', 'govtEmployee', 'ownsHouse', 'daughterMarriage', 'community', 'mgnrega', 'state', 'name', 'village', 'district'];
 function cleanProfile(p) {
   const out = {};
   for (const f of PROFILE_FIELDS) if (p && p[f] !== undefined && p[f] !== null) out[f] = typeof p[f] === 'string' ? p[f].slice(0, 80) : p[f];
@@ -116,6 +116,7 @@ function evaluateHandler(body) {
   const maxQuestions = 3;
   const { results, nextQuestion } = evaluate(profile, asked);
   const byId = Object.fromEntries(schemes.map((s) => [s.id, s]));
+  const statusOf = Object.fromEntries(results.map((r) => [r.id, r.status]));
   const enriched = results.map((r) => {
     const s = byId[r.id];
     return {
@@ -135,6 +136,15 @@ function evaluateHandler(body) {
       checkedOn: s.checkedOn,
       level: s.level,
       letter: s.letter !== false,
+      hidden: !!r.hidden,
+      // Depth: what you get, how to apply, how to follow up.
+      amount: s.amount ? pick(s.amount, lang) : null,
+      steps: s.steps ? (s.steps[lang] || s.steps.en) : [],
+      statusCheck: s.status ? pick(s.status, lang) : null,
+      helplines: (s.helplines || []).map((h) => ({ number: h.n, label: pick(h.label, lang) })),
+      checks: s.checks ? (s.checks[lang] || s.checks.en) : [],
+      grievance: pick(GRIEVANCE[s.level === 'central' ? 'central' : 'state'], lang),
+      linked: (s.linked || []).filter((id) => byId[id]).map((id) => ({ id, name: pick(byId[id].name, lang), status: statusOf[id] })),
     };
   });
   const ask = asked.length < maxQuestions && nextQuestion ? { field: nextQuestion, text: pick(QUESTIONS[nextQuestion], lang) } : null;

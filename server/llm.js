@@ -5,7 +5,7 @@
 
 const ALLOWED = {
   age: (v) => Number.isInteger(v) && v > 0 && v <= 110,
-  gender: (v) => ['female', 'male'].includes(v),
+  gender: (v) => ['female', 'male', 'transgender'].includes(v),
   maritalStatus: (v) => ['widow', 'married', 'not-widow'].includes(v),
   rationCard: (v) => ['white', 'pink', 'none'].includes(v),
   bpl: (v) => typeof v === 'boolean',
@@ -14,15 +14,21 @@ const ALLOWED = {
   disability: (v) => typeof v === 'boolean',
   incomeTaxPayer: (v) => typeof v === 'boolean',
   govtEmployee: (v) => typeof v === 'boolean',
+  ownsHouse: (v) => typeof v === 'boolean',
+  daughterMarriage: (v) => v === true,
+  community: (v) => ['sc', 'st', 'bc', 'minority', 'oc'].includes(v),
+  mgnrega: (v) => typeof v === 'boolean',
 };
 
 const PROMPT = `You extract facts from a person's spoken description (Telugu, Hindi, English or mixed) for a welfare-scheme eligibility check in Telangana, India.
 Return ONLY a JSON object. Include a key only if the speaker clearly stated it. Never guess.
 Keys and allowed values:
-age (integer years), gender ("female"|"male"), maritalStatus ("widow"|"married"|"not-widow"),
+age (integer years), gender ("female"|"male"|"transgender"), maritalStatus ("widow"|"married"|"not-widow"),
 rationCard ("white"|"pink"|"none"), bpl (true if white/BPL/Antyodaya card or clearly below poverty line),
 ownsLand (boolean), occupation ("farmer"|"daily-wage"|"weaver"|"other"), disability (boolean),
-incomeTaxPayer (boolean), govtEmployee (boolean).
+incomeTaxPayer (boolean), govtEmployee (boolean), ownsHouse (true if the family owns a pucca house, false if renting or in a hut),
+daughterMarriage (true only if a daughter's marriage is mentioned), community ("sc"|"st"|"bc"|"minority"|"oc", only if stated),
+mgnrega (true if a family member works under MGNREGA / Upadhi Hami / has a job card).
 Transcript: `;
 
 const enabled = () => Boolean(process.env.GEMINI_API_KEY);

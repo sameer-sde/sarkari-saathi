@@ -6,7 +6,8 @@ const { extractProfile, answerFollowUp } = require('../server/extract');
 const { evaluate } = require('../server/rules');
 const { draftApplication, BLANK } = require('../server/draft');
 const { validate } = require('../server/llm');
-const { createServer } = require('../server/index');
+const { createServer, evaluateHandler } = require('../server/index');
+const { schemes } = require('../server/schemes');
 
 const statusOf = (profile, id) => evaluate(profile).results.find((r) => r.id === id).status;
 
@@ -68,23 +69,22 @@ test('gibberish extracts nothing', () => {
 
 // ---- rules engine ----
 
-test('52-year-old BPL widow: likely for NSAP and Cheyutha widow pensions', () => {
+test('52-year-old BPL widow: likely for the Cheyutha widow pension, not old age', () => {
   const p = { age: 52, maritalStatus: 'widow', gender: 'female', bpl: true };
-  assert.equal(statusOf(p, 'nsap-widow'), 'likely');
   assert.equal(statusOf(p, 'cheyutha-widow'), 'likely');
-  assert.equal(statusOf(p, 'nsap-oldage'), 'no');
+  assert.equal(statusOf(p, 'cheyutha-oldage'), 'no');
 });
 
-test('NSAP widow pension has an upper age limit of 79', () => {
-  assert.equal(statusOf({ age: 82, maritalStatus: 'widow', bpl: true }, 'nsap-widow'), 'no');
+test('NSAP pensions are not listed separately (they are paid inside Cheyutha in Telangana)', () => {
+  const ids = evaluate({ age: 52, maritalStatus: 'widow', bpl: true }).results.map((r) => r.id);
+  assert.ok(!ids.some((id) => id.startsWith('nsap-')));
 });
 
 test('Cheyutha old age is never more than "maybe" (enrolment caveat)', () => {
   assert.equal(statusOf({ age: 65, bpl: true }, 'cheyutha-oldage'), 'maybe');
 });
 
-test('NSAP disability pension is at most "maybe" (80% can\'t be confirmed by voice)', () => {
-  assert.equal(statusOf({ disability: true, age: 52, bpl: true }, 'nsap-disability'), 'maybe');
+test('Cheyutha disability pension: likely with a disability certificate, any age', () => {
   assert.equal(statusOf({ disability: true, age: 52, bpl: true }, 'cheyutha-disability'), 'likely');
 });
 
@@ -104,15 +104,15 @@ test('PM-KISAN: landless farmer is not eligible, income-tax payer excluded', () 
 });
 
 test('missing facts give "maybe", never "likely"', () => {
-  assert.equal(statusOf({ maritalStatus: 'widow' }, 'nsap-widow'), 'maybe');
+  assert.equal(statusOf({ maritalStatus: 'widow' }, 'cheyutha-widow'), 'maybe');
 });
 
 test('next question targets the fact that unblocks the most schemes', () => {
   // For a widow, age and BPL status each block several pension schemes.
   const { nextQuestion } = evaluate({ maritalStatus: 'widow', gender: 'female' });
   assert.ok(['age', 'bpl'].includes(nextQuestion));
-  // Once age and BPL are known, the remaining blocker is asked about.
-  assert.equal(evaluate({ maritalStatus: 'widow', age: 52, bpl: true }).nextQuestion, 'disability');
+  // Once age and BPL are known, land is asked next: it decides two farmer schemes.
+  assert.equal(evaluate({ maritalStatus: 'widow', age: 52, bpl: true }).nextQuestion, 'ownsLand');
 });
 
 test('already-asked fields are not asked again', () => {
@@ -130,7 +130,7 @@ test('no ration card: suggest applying for a food security card, and do not rule
   assert.equal(profile.rationCard, 'none');
   assert.equal(profile.bpl, undefined);
   assert.equal(statusOf(profile, 'ts-food-security-card'), 'maybe');
-  assert.equal(statusOf(profile, 'nsap-widow'), 'maybe'); // BPL still to confirm, not "no"
+  assert.equal(statusOf(profile, 'cheyutha-widow'), 'maybe'); // BPL still to confirm, not "no"
 });
 
 test('food security card suggestion is hidden when the card status is unknown', () => {
@@ -165,10 +165,78 @@ test('every rule reason and document has Telugu and Hindi translations', () => {
   }
 });
 
+// ---- new Telangana schemes and depth ----
+
+test('Rythu Bharosa: a landholding farmer in Telangana is likely eligible', () => {
+  assert.equal(statusOf({ ownsLand: true, occupation: 'farmer' }, 'rythu-bharosa'), 'likely');
+  assert.equal(statusOf({ ownsLand: false, occupation: 'farmer' }, 'rythu-bharosa'), 'no');
+});
+
+test('Atmiya Bharosa: only for landless families, never more than "maybe"', () => {
+  assert.equal(statusOf({ ownsLand: false, mgnrega: true }, 'atmiya-bharosa'), 'maybe');
+  assert.equal(statusOf({ ownsLand: true, mgnrega: true }, 'atmiya-bharosa'), 'no');
+  assert.equal(statusOf({ age: 40 }, 'atmiya-bharosa'), 'no'); // hidden until land is known
+});
+
+test('Aarogyasri: white card holders are likely covered', () => {
+  assert.equal(statusOf({ bpl: true }, 'aarogyasri'), 'likely');
+  assert.equal(statusOf({ bpl: false }, 'aarogyasri'), 'no');
+});
+
+test('Indiramma Indlu: needs a white card and no pucca house; selection keeps it at "maybe"', () => {
+  assert.equal(statusOf({ bpl: true, ownsHouse: false }, 'indiramma-indlu'), 'maybe');
+  assert.equal(statusOf({ bpl: true, ownsHouse: true }, 'indiramma-indlu'), 'no');
+});
+
+test('Kalyana Lakshmi is shown only when a daughter\'s marriage is mentioned, and checks community', () => {
+  assert.equal(statusOf({ bpl: true }, 'kalyana-lakshmi'), 'no');
+  const { profile } = extractProfile('meri beti ki shaadi hai, hum SC hain');
+  assert.equal(profile.daughterMarriage, true);
+  assert.equal(profile.maritalStatus, undefined); // the daughter is marrying, not the speaker
+  assert.equal(statusOf(profile, 'kalyana-lakshmi'), 'maybe');
+  assert.equal(statusOf({ daughterMarriage: true, community: 'oc' }, 'kalyana-lakshmi'), 'no');
+});
+
+test('Free bus travel: women and transgender people, hidden when gender is unknown', () => {
+  assert.equal(statusOf({ gender: 'female' }, 'free-bus-women'), 'likely');
+  assert.equal(statusOf({ gender: 'transgender' }, 'free-bus-women'), 'likely');
+  assert.equal(statusOf({ gender: 'male' }, 'free-bus-women'), 'no');
+  assert.equal(statusOf({ age: 40 }, 'free-bus-women'), 'no');
+});
+
+test('extractor: house, MGNREGA work and community', () => {
+  assert.equal(extractProfile('we live in a rented house').profile.ownsHouse, false);
+  assert.equal(extractProfile('మా ఇల్లు గుడిసె').profile.ownsHouse, false);
+  assert.equal(extractProfile('the shop was shut').profile.ownsHouse, undefined);
+  assert.equal(extractProfile('nenu upadhi hami pani chestanu').profile.mgnrega, true);
+  assert.equal(extractProfile('job card ledu').profile.mgnrega, false);
+  assert.equal(extractProfile('naa kuthuru pelli, memu BC').profile.community, 'bc');
+});
+
+test('every scheme has depth: amount, steps in all three languages, and a source', () => {
+  for (const s of schemes) {
+    assert.ok(s.amount && s.amount.en && s.amount.hi && s.amount.te, `${s.id} amount`);
+    for (const l of ['en', 'hi', 'te']) assert.ok(s.steps[l].length >= 3, `${s.id} steps ${l}`);
+    assert.equal(s.steps.hi.length, s.steps.en.length, `${s.id} hi steps`);
+    assert.equal(s.steps.te.length, s.steps.en.length, `${s.id} te steps`);
+    if (s.checks) for (const l of ['hi', 'te']) assert.equal(s.checks[l].length, s.checks.en.length, `${s.id} checks ${l}`);
+    for (const id of s.linked || []) assert.ok(schemes.some((x) => x.id === id), `${s.id} links unknown ${id}`);
+    assert.match(s.source, /^https:\/\//);
+  }
+});
+
+test('API returns depth for each scheme: steps, grievance route and linked schemes', () => {
+  const r = evaluateHandler({ lang: 'te', profile: { age: 52, maritalStatus: 'widow', bpl: true, rationCard: 'white' } });
+  const w = r.results.find((x) => x.id === 'cheyutha-widow');
+  assert.ok(w.steps.length >= 3);
+  assert.match(w.grievance, /ప్రజావాణి/);
+  assert.ok(w.linked.some((l) => l.id === 'aarogyasri' && l.status === 'likely'));
+});
+
 // ---- drafting and LLM validation ----
 
 test('draft leaves unknown details blank instead of inventing them', () => {
-  const text = draftApplication('nsap-widow', { age: 52, maritalStatus: 'widow' }, 'en');
+  const text = draftApplication('cheyutha-widow', { age: 52, maritalStatus: 'widow' }, 'en');
   assert.match(text, /aged 52/);
   assert.ok(text.includes(BLANK));
   assert.ok(text.includes("Husband's death certificate"));

@@ -8,13 +8,13 @@
 
   const UI = {
     te: {
-      statNum: '41 లక్షలు', statSource: 'మూలం: Telangana Today, ఆగస్టు 2026', coversLabel: 'నియమాలు నవంబర్ 2026లో తనిఖీ · 10 పథకాలు · మూలాలు చూపిస్తాం', independent: 'ఇది స్వతంత్ర సహాయకం, ప్రభుత్వ వెబ్‌సైట్ కాదు. తుది నిర్ణయం మీసేవ / గ్రామ పంచాయతీలో జరుగుతుంది.',
+      statNum: '41 లక్షలు', statSource: 'మూలం: Telangana Today, ఆగస్టు 2026', coversLabel: 'నియమాలు నవంబర్ 2026లో తనిఖీ · 15 పథకాలు · మూలాలు చూపిస్తాం', independent: 'ఇది స్వతంత్ర సహాయకం, ప్రభుత్వ వెబ్‌సైట్ కాదు. తుది నిర్ణయం మీసేవ / గ్రామ పంచాయతీలో జరుగుతుంది.',
       tryExample: 'ఉదాహరణ చూడండి', exampleText: 'నా భర్త గత సంవత్సరం చనిపోయారు, నా వయస్సు 52, తెల్ల రేషన్ కార్డు ఉంది, పొలం లేదు', statText: 'మంది తెలంగాణలో చేయూత పెన్షన్ పొందుతున్నారు. అవగాహన లేక అర్హత ఉన్న చాలా మంది ఇంకా దరఖాస్తు చేయడం లేదు.',
       introTitle: 'మీకు రావాల్సిన ప్రభుత్వ సహాయం, మాట్లాడితే చాలు.', introSub: 'తెలుగు, హిందీ లేదా ఇంగ్లీష్‌లో మీ పరిస్థితి చెప్పండి. సర్కారీ సాథి అధికారిక నియమాలు చూసి, మీరు దేనికి దరఖాస్తు చేయవచ్చో, ఏం తీసుకెళ్ళాలో గట్టిగా చెబుతుంది.',
       trust1: 'భాషలు కలిపి మాట్లాడినా అర్థం చేసుకుంటుంది', trust2: 'ప్రతి సమాధానం వెనుక అధికారిక నియమం చూపిస్తుంది', trust3: 'మీరు చెప్పినది ఏదీ సేవ్ కాదు', 
       tagline: 'ప్రభుత్వ పథకాలు, మీ మాటల్లో', stepSpeak: 'మాట్లాడండి', stepConfirm: 'నిర్ధారణ', stepQuestions: 'ప్రశ్నలు', stepResults: 'ఫలితం',
       welcome: 'మీ గురించి, మీ కుటుంబం గురించి చెప్పండి.',
-      tapToSpeak: 'నొక్కి మాట్లాడండి', listening: 'వింటున్నాను…', thinking: 'ఆలోచిస్తున్నాను…', speaking: 'చెబుతున్నాను – ఆపడానికి నొక్కండి',
+      tapToSpeak: 'నొక్కి మాట్లాడండి', listening: 'వింటున్నాను…', liveLabel: 'వింటున్నాను… మాట్లాడండి', stopSpeaking: 'ఆపండి', thinking: 'ఆలోచిస్తున్నాను…', speaking: 'చెబుతున్నాను – ఆపడానికి నొక్కండి',
       example: 'ఉదా: "నా భర్త చనిపోయారు, నా వయస్సు 52, తెల్ల రేషన్ కార్డు ఉంది"',
       privacyShort: 'మీరు చెప్పినది ఏదీ సేవ్ కాదు', typeInstead: 'టైప్ చేయండి', send: 'పంపండి',
       seeConversation: 'సంభాషణ చూడండి', confirmQ: 'నేను సరిగ్గా అర్థం చేసుకున్నానా?', chipHint: 'తప్పుగా ఉన్న వివరాన్ని నొక్కితే తీసివేయబడుతుంది.',
@@ -23,26 +23,26 @@
       because: 'ఎందుకంటే', hearAgain: '🔊 మళ్ళీ వినండి', hearAgainShort: '🔊 మళ్ళీ వినండి', share: '📤 కుటుంబానికి WhatsApp లో పంపండి',
       nextTitle: 'ఇప్పుడు ఏం చేయాలి', nextDocs: 'ఈ పత్రాలు తీసుకెళ్ళండి', nextGo: 'ఇక్కడికి వెళ్ళండి', nextLetter: 'ఈ లేఖ చూపించండి', openLetter: '📝 లేఖ తెరవండి', readSteps: '🔊 అడుగులు వినండి',
       likelyTitle: 'మీకు రావచ్చు', checkToo: (n) => `ఇవి కూడా అడగండి (${n})`, whyNot: (n) => `ఇతర పథకాలు ఎందుకు కాదు (${n})`,
-      moreDetails: 'పూర్తి వివరాలు', rule: 'అధికారిక నియమం', docs: 'పత్రాలు', where: 'ఎక్కడ', source: 'మూలం', checked: 'తనిఖీ', listen: '🔊 వినండి', draft: '📝 లేఖ',
+      howTo: (n) => `ఎలా పొందాలి · ${n} దశలు`, youGet: 'మీకు వచ్చేది', beforeYouGo: 'వెళ్ళే ముందు చూసుకోండి', checkStatus: 'స్థితి ఎలా తెలుసుకోవాలి', helpline: 'హెల్ప్‌లైన్', stuck: 'ఆగిపోతే', alsoCheck: 'దీనితో పాటు చూడండి', hearSteps: '🔊 దశలు వినండి', otherCovered: 'మీకు వర్తిస్తే, వీటినీ చూస్తాం:', whyThis: 'ఎందుకు, అధికారిక నియమం', moreDetails: 'పూర్తి వివరాలు', rule: 'అధికారిక నియమం', docs: 'పత్రాలు', where: 'ఎక్కడ', source: 'మూలం', checked: 'తనిఖీ', listen: '🔊 వినండి', draft: '📝 లేఖ',
       statusLikely: '✓ రావచ్చు', statusMaybe: '? అడగాలి', statusNo: '– సరిపోలదు', missing: 'ఇంకా తెలియాలి',
       youSaid: 'మీరు చెప్పింది', startOver: '🔁 మళ్ళీ మొదలు',
       disclaimer: 'ఇది ప్రచురించిన పథక నియమాల ఆధారంగా ప్రాథమిక సూచన మాత్రమే. అధికారిక అర్హత నిర్ణయం కాదు, మంజూరుకు హామీ కాదు.',
       howItWorks: 'ⓘ ఇది ఎలా పనిచేస్తుంది',
       privacy: 'మీరు చెప్పినది మేము ఏదీ నిల్వ చేయము. మాటను వచనంగా మార్చడానికి మీ బ్రౌజర్ స్పీచ్ సేవ (Chrome అయితే Google) వాడబడుతుంది.',
-      sample: 'నమూనా సమాచారం, 27 నవంబర్ 2026న తనిఖీ చేశాం. అధికారిక పోర్టల్‌లో నిర్ధారించుకోండి. తెలంగాణ ప్రభుత్వంతో సంబంధం లేదు.',
+      sample: 'నమూనా సమాచారం, 28 నవంబర్ 2026న తనిఖీ చేశాం. అధికారిక పోర్టల్‌లో నిర్ధారించుకోండి. తెలంగాణ ప్రభుత్వంతో సంబంధం లేదు.',
       draftTitle: 'దరఖాస్తు ముసాయిదా', draftHint: 'కార్యాలయానికి తీసుకెళ్ళే ముందు ఖాళీలు (____) నింపండి.', readAloud: '🔊 చదివి వినిపించు', copy: 'కాపీ', copied: 'కాపీ అయింది ✓', close: 'మూసివేయి',
       noSpeech: 'ఈ బ్రౌజర్‌లో మాట్లాడే సౌకర్యం లేదు. Chrome వాడండి లేదా టైప్ చేయండి.', micBlocked: 'మైక్రోఫోన్ అనుమతి ఇవ్వండి, లేదా టైప్ చేయండి.',
       you: 'మీరు', saathi: 'సాథి', replay: 'మళ్ళీ వినండి',
       nothingHeard: 'నాకు ఏమీ వినిపించలేదు. మళ్ళీ నొక్కి మాట్లాడండి.',
     },
     hi: {
-      statNum: '41 लाख', statSource: 'स्रोत: Telangana Today, अगस्त 2026', coversLabel: 'नियम नवंबर 2026 में जाँचे · 10 योजनाएँ · स्रोत दिखाए जाते हैं', independent: 'यह एक स्वतंत्र सहायक है, सरकारी वेबसाइट नहीं। अंतिम फ़ैसला MeeSeva / ग्राम पंचायत में होता है।',
+      statNum: '41 लाख', statSource: 'स्रोत: Telangana Today, अगस्त 2026', coversLabel: 'नियम नवंबर 2026 में जाँचे · 15 योजनाएँ · स्रोत दिखाए जाते हैं', independent: 'यह एक स्वतंत्र सहायक है, सरकारी वेबसाइट नहीं। अंतिम फ़ैसला MeeSeva / ग्राम पंचायत में होता है।',
       tryExample: 'उदाहरण देखें', exampleText: 'मेरे पति पिछले साल गुज़र गए, मेरी उम्र 52 साल है, सफेद राशन कार्ड है, ज़मीन नहीं है', statText: 'लोग तेलंगाना में चेयुता पेंशन पाते हैं। जानकारी की कमी से कई पात्र लोग अब भी आवेदन नहीं करते।',
       introTitle: 'आपको मिलने वाली सरकारी मदद, बस बोलकर जानिए।', introSub: 'तेलुगु, हिंदी या अंग्रेज़ी में अपनी स्थिति बताइए। सरकारी साथी आधिकारिक नियम देखकर बोलकर बताता है कि आप किसके लिए आवेदन कर सकते हैं और क्या साथ ले जाना है।',
       trust1: 'भाषाएँ मिलाकर बोलें, तब भी समझता है', trust2: 'हर जवाब के पीछे का आधिकारिक नियम दिखाता है', trust3: 'आपकी कोई बात सेव नहीं होती', 
       tagline: 'सरकारी योजनाएँ, आपकी बोली में', stepSpeak: 'बोलिए', stepConfirm: 'पुष्टि', stepQuestions: 'सवाल', stepResults: 'नतीजा',
       welcome: 'अपने और अपने परिवार के बारे में बताइए।',
-      tapToSpeak: 'दबाकर बोलिए', listening: 'सुन रहा हूँ…', thinking: 'सोच रहा हूँ…', speaking: 'बोल रहा हूँ – रोकने के लिए दबाएँ',
+      tapToSpeak: 'दबाकर बोलिए', listening: 'सुन रहा हूँ…', liveLabel: 'सुन रहा हूँ… बोलिए', stopSpeaking: 'बोलना रोकें', thinking: 'सोच रहा हूँ…', speaking: 'बोल रहा हूँ – रोकने के लिए दबाएँ',
       example: 'उदा: "मेरे पति गुज़र गए, मेरी उम्र 52 साल है, सफेद राशन कार्ड है"',
       privacyShort: 'आपकी कोई बात सेव नहीं होती', typeInstead: 'टाइप करें', send: 'भेजें',
       seeConversation: 'बातचीत देखें', confirmQ: 'क्या मैंने सही समझा?', chipHint: 'गलत जानकारी पर टैप करें, वह हट जाएगी।',
@@ -51,26 +51,26 @@
       because: 'क्योंकि', hearAgain: '🔊 फिर से सुनें', hearAgainShort: '🔊 फिर से सुनें', share: '📤 परिवार को WhatsApp पर भेजें',
       nextTitle: 'अब क्या करें', nextDocs: 'ये कागज़ साथ ले जाएँ', nextGo: 'यहाँ जाएँ', nextLetter: 'यह पत्र दिखाएँ', openLetter: '📝 पत्र खोलें', readSteps: '🔊 कदम सुनें',
       likelyTitle: 'आपको मिल सकता है', checkToo: (n) => `इनके बारे में भी पूछें (${n})`, whyNot: (n) => `बाकी योजनाएँ क्यों नहीं (${n})`,
-      moreDetails: 'पूरी जानकारी', rule: 'आधिकारिक नियम', docs: 'दस्तावेज़', where: 'कहाँ', source: 'स्रोत', checked: 'जाँच', listen: '🔊 सुनें', draft: '📝 पत्र',
+      howTo: (n) => `कैसे पाएँ · ${n} कदम`, youGet: 'आपको मिलेगा', beforeYouGo: 'जाने से पहले देख लें', checkStatus: 'स्थिति कैसे जानें', helpline: 'हेल्पलाइन', stuck: 'अटक जाए तो', alsoCheck: 'इसके साथ यह भी देखें', hearSteps: '🔊 कदम सुनें', otherCovered: 'अगर आप पर लागू हो, तो इन्हें भी देखते हैं:', whyThis: 'क्यों, आधिकारिक नियम', moreDetails: 'पूरी जानकारी', rule: 'आधिकारिक नियम', docs: 'दस्तावेज़', where: 'कहाँ', source: 'स्रोत', checked: 'जाँच', listen: '🔊 सुनें', draft: '📝 पत्र',
       statusLikely: '✓ मिल सकता है', statusMaybe: '? पूछें', statusNo: '– मेल नहीं', missing: 'अभी पता करना है',
       youSaid: 'आपने बताया', startOver: '🔁 फिर से शुरू',
       disclaimer: 'यह प्रकाशित योजना नियमों पर आधारित शुरुआती मार्गदर्शन है। यह आधिकारिक पात्रता निर्णय या मंज़ूरी की गारंटी नहीं है।',
       howItWorks: 'ⓘ यह कैसे काम करता है',
       privacy: 'आपकी कही कोई बात हम सेव नहीं करते। बोली को टेक्स्ट में बदलने के लिए आपके ब्राउज़र की स्पीच सेवा (Chrome में Google) इस्तेमाल होती है।',
-      sample: 'नमूना डेटा, 27 नवंबर 2026 को जाँचा गया। आधिकारिक पोर्टल पर पुष्टि करें। तेलंगाना सरकार से संबद्ध नहीं।',
+      sample: 'नमूना डेटा, 28 नवंबर 2026 को जाँचा गया। आधिकारिक पोर्टल पर पुष्टि करें। तेलंगाना सरकार से संबद्ध नहीं।',
       draftTitle: 'आवेदन का मसौदा', draftHint: 'कार्यालय ले जाने से पहले खाली जगहें (____) भरें।', readAloud: '🔊 पढ़कर सुनाएँ', copy: 'कॉपी', copied: 'कॉपी हो गया ✓', close: 'बंद करें',
       noSpeech: 'इस ब्राउज़र में बोलने की सुविधा नहीं है। Chrome इस्तेमाल करें या टाइप करें।', micBlocked: 'माइक्रोफ़ोन की अनुमति दें, या टाइप करें।',
       you: 'आप', saathi: 'साथी', replay: 'फिर से सुनें',
       nothingHeard: 'मुझे कुछ सुनाई नहीं दिया। कृपया फिर से दबाकर बोलिए।',
     },
     en: {
-      statNum: '41 lakh', statSource: 'Source: Telangana Today, Aug 2026', coversLabel: 'Rules checked Nov 2026 · 10 schemes · sources shown', independent: 'Independent helper, not a government website. The final decision is made at MeeSeva / Gram Panchayat.',
+      statNum: '41 lakh', statSource: 'Source: Telangana Today, Aug 2026', coversLabel: 'Rules checked Nov 2026 · 15 schemes · sources shown', independent: 'Independent helper, not a government website. The final decision is made at MeeSeva / Gram Panchayat.',
       tryExample: 'Try an example', exampleText: 'My husband died last year, I am 52, we have a white ration card and no land', statText: 'people in Telangana receive Cheyutha pensions. Low awareness still keeps many eligible people from applying.',
       introTitle: 'Find the government support you’re owed, just by speaking.', introSub: 'Describe your situation in Telugu, Hindi or English. Sarkari Saathi checks the official rules and tells you, out loud, what you can apply for and what to take with you.',
       trust1: 'Speak naturally, even mixing languages', trust2: 'Every answer shows the official rule behind it', trust3: 'Nothing you say is saved', 
       tagline: 'Government schemes, in your voice', stepSpeak: 'Speak', stepConfirm: 'Confirm', stepQuestions: 'Questions', stepResults: 'Result',
       welcome: 'Tell me about yourself and your family.',
-      tapToSpeak: 'Tap and speak', listening: 'Listening…', thinking: 'Thinking…', speaking: 'Speaking – tap to stop',
+      tapToSpeak: 'Tap and speak', listening: 'Listening…', liveLabel: 'Listening… speak now', stopSpeaking: 'Stop speaking', thinking: 'Thinking…', speaking: 'Speaking – tap to stop',
       example: 'e.g. "My husband died last year, I am 52, we have a white ration card"',
       privacyShort: 'Nothing you say is saved', typeInstead: 'Type instead', send: 'Send',
       seeConversation: 'See conversation', confirmQ: 'Did I get this right?', chipHint: 'Tap a wrong detail to remove it.',
@@ -79,13 +79,13 @@
       because: 'Because', hearAgain: '🔊 Hear again', hearAgainShort: '🔊 Hear again', share: '📤 Send to family on WhatsApp',
       nextTitle: 'What to do next', nextDocs: 'Take these papers', nextGo: 'Go to', nextLetter: 'Show this letter', openLetter: '📝 Open letter', readSteps: '🔊 Hear the steps',
       likelyTitle: 'You can likely get', checkToo: (n) => `Check these too (${n})`, whyNot: (n) => `Why not the others (${n})`,
-      moreDetails: 'Full details', rule: 'Official rule', docs: 'Documents', where: 'Where', source: 'Source', checked: 'Checked', listen: '🔊 Listen', draft: '📝 Letter',
+      howTo: (n) => `How to get it · ${n} steps`, youGet: 'You get', beforeYouGo: 'Before you go', checkStatus: 'Check your status', helpline: 'Helpline', stuck: 'If it gets stuck', alsoCheck: 'Also check', hearSteps: '🔊 Hear the steps', otherCovered: 'We also cover these, if they apply to you:', whyThis: 'Why, and the official rule', moreDetails: 'Full details', rule: 'Official rule', docs: 'Documents', where: 'Where', source: 'Source', checked: 'Checked', listen: '🔊 Listen', draft: '📝 Letter',
       statusLikely: '✓ Likely', statusMaybe: '? Check', statusNo: '– Not for you now', missing: 'Still to confirm',
       youSaid: 'You said', startOver: '🔁 Start over',
       disclaimer: 'This is preliminary guidance based on published scheme rules, not an official eligibility decision or a guarantee of approval.',
       howItWorks: 'ⓘ How this works',
       privacy: 'We store nothing you say. Speech-to-text is done by your browser’s speech service (Chrome uses Google), so audio leaves your device for that step.',
-      sample: 'Sample data, checked 27 Nov 2026. Verify on official portals. Not affiliated with the Government of Telangana.',
+      sample: 'Sample data, checked 28 Nov 2026. Verify on official portals. Not affiliated with the Government of Telangana.',
       draftTitle: 'Application draft', draftHint: 'Fill in the blanks (____) before you take it to the office.', readAloud: '🔊 Read aloud', copy: 'Copy', copied: 'Copied ✓', close: 'Close',
       noSpeech: 'Speech input is not supported in this browser. Use Chrome, or type instead.', micBlocked: 'Please allow microphone access, or type instead.',
       you: 'You', saathi: 'Saathi', replay: 'Replay',
@@ -108,6 +108,14 @@
     landNo: { te: 'పొలం లేదు', hi: 'ज़मीन नहीं', en: 'No land' },
     disYes: { te: 'వికలాంగుల సర్టిఫికెట్', hi: 'दिव्यांग प्रमाणपत्र', en: 'Disability certificate' },
     disNo: { te: 'వైకల్యం లేదు', hi: 'दिव्यांगता नहीं', en: 'No disability' },
+    houseYes: { te: 'సొంత ఇల్లు', hi: 'अपना घर', en: 'Own house' },
+    houseNo: { te: 'పక్కా ఇల్లు లేదు', hi: 'पक्का घर नहीं', en: 'No pucca house' },
+    mgnregaYes: { te: 'ఉపాధి హామీ పని', hi: 'मनरेगा काम', en: 'MGNREGA work' },
+    mgnregaNo: { te: 'ఉపాధి హామీ పని లేదు', hi: 'मनरेगा काम नहीं', en: 'No MGNREGA work' },
+    daughterMarriage: { te: 'కూతురి పెళ్లి', hi: 'बेटी की शादी', en: "Daughter's marriage" },
+    transgender: { te: 'ట్రాన్స్‌జెండర్', hi: 'ट्रांसजेंडर', en: 'Transgender' },
+    sc: { te: 'SC', hi: 'SC', en: 'SC' }, st: { te: 'ST', hi: 'ST', en: 'ST' }, bc: { te: 'BC', hi: 'BC', en: 'BC' },
+    minority: { te: 'మైనారిటీ', hi: 'अल्पसंख्यक', en: 'Minority' }, oc: { te: 'ఓసీ', hi: 'सामान्य', en: 'OC / General' },
     age: { te: (a) => `వయస్సు ${a}`, hi: (a) => `उम्र ${a}`, en: (a) => `Age ${a}` },
   };
 
@@ -126,7 +134,7 @@
     maybeBox: $('maybeBox'), maybeTitle: $('maybeTitle'), maybeCards: $('maybeCards'),
     notMatching: $('notMatching'), notMatchingTitle: $('notMatchingTitle'), noCards: $('noCards'), youSaidChips: $('youSaidChips'),
     bar: $('bar'), barHear: $('barHear'), restart: $('restart'), steps: $('steps'), strip: $('statusStrip'),
-    typeForm: $('typeForm'), typeText: $('typeText'), live: $('live'), liveText: $('liveText'), tryExample: $('tryExample'), typeToggle: $('typeToggle'),
+    typeForm: $('typeForm'), typeText: $('typeText'), live: $('live'), liveText: $('liveText'), tryExample: $('tryExample'), typeToggle: $('typeToggle'), stopSpeak: $('stopSpeak'), meter: $('meter'), micWrap: document.querySelector('.mic-wrap'),
     dialog: $('draftDialog'), draftText: $('draftText'), readDraft: $('readDraft'), copyDraft: $('copyDraft'), closeDraft: $('closeDraft'),
   };
 
@@ -192,14 +200,28 @@
     const v = pickVoice(state.lang);
     if (v) u.voice = v;
     u.rate = 0.9; // a little slower for older listeners
-    u.onstart = () => { speakingNow = true; if (!state.listening) micState('speaking'); };
-    u.onend = u.onerror = () => { speakingNow = false; if (!state.listening) micState('idle'); };
+    u.onstart = () => { speakingNow = true; showStop(true); if (!state.listening) micState('speaking'); };
+    u.onend = u.onerror = () => {
+      // cancel() of an earlier utterance also fires here; only reset if nothing else is playing.
+      if (speechSynthesis.speaking && u !== currentUtterance) return;
+      speakingNow = false; showStop(false); if (!state.listening) micState('idle');
+    };
+    currentUtterance = u;
     speechSynthesis.speak(u);
+  }
+  let currentUtterance = null;
+
+  // A Stop button floats on screen whenever the app is talking, wherever you have scrolled.
+  function showStop(on) {
+    els.stopSpeak.hidden = !on;
+    document.body.classList.toggle('speaking', on);
   }
 
   function stopSpeaking() {
+    currentUtterance = null;
     if (window.speechSynthesis) speechSynthesis.cancel();
     speakingNow = false;
+    showStop(false);
     micState('idle');
   }
 
@@ -209,6 +231,51 @@
   let silenceTimer = null;
 
   function openTyping() { document.querySelector('.typebox').open = true; els.typeToggle.setAttribute('aria-expanded', 'true'); els.typeText.focus(); }
+
+  // ---- live voice meter: the bars move with the person's actual voice ----
+  // Uses a second, local-only audio stream; nothing is recorded or sent anywhere.
+  const meter = { stream: null, ctx: null, raf: 0 };
+  async function startMeter() {
+    const bars = [...els.meter.children];
+    els.meter.classList.remove('fake');
+    try {
+      if (!navigator.mediaDevices || !window.AudioContext) throw new Error('no audio api');
+      meter.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (!state.listening) { stopMeter(); return; }
+      if (!meter.ctx) meter.ctx = new AudioContext();
+      if (meter.ctx.state === 'suspended') await meter.ctx.resume();
+      const analyser = meter.ctx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.7;
+      meter.ctx.createMediaStreamSource(meter.stream).connect(analyser);
+      const data = new Uint8Array(analyser.frequencyBinCount);
+      const mid = (bars.length - 1) / 2;
+      const tick = () => {
+        analyser.getByteFrequencyData(data);
+        // Voice sits roughly in the lower third of the bins; mirror it from the centre out.
+        let sum = 0;
+        bars.forEach((bar, i) => {
+          const d = Math.abs(i - mid);
+          const v = Math.min(1, (data[2 + Math.round(d * 1.6)] / 255) * 1.5);
+          sum += v;
+          bar.style.transform = `scaleY(${(0.12 + v * (1 - d / (mid * 1.6))).toFixed(3)})`;
+        });
+        els.micWrap.style.setProperty('--level', (sum / bars.length).toFixed(3));
+        meter.raf = requestAnimationFrame(tick);
+      };
+      tick();
+    } catch (_) {
+      els.meter.classList.add('fake'); // no mic access for the meter: fall back to a gentle animation
+    }
+  }
+  function stopMeter() {
+    cancelAnimationFrame(meter.raf);
+    if (meter.stream) meter.stream.getTracks().forEach((tr) => tr.stop());
+    if (meter.ctx) meter.ctx.close().catch(() => {});
+    Object.assign(meter, { stream: null, ctx: null, raf: 0 });
+    [...els.meter.children].forEach((bar) => { bar.style.transform = ''; });
+    els.micWrap.style.setProperty('--level', '0');
+  }
 
   function listen() {
     if (speakingNow) { stopSpeaking(); return; }
@@ -229,6 +296,7 @@
       micState('listening');
       els.liveText.textContent = '';
       show(els.live, true);
+      startMeter();
       silenceTimer = setTimeout(() => { if (!heardAnything) rec.stop(); }, SILENCE_MS);
     };
     rec.onresult = (e) => {
@@ -248,6 +316,7 @@
     rec.onend = () => {
       clearTimeout(silenceTimer);
       state.listening = false;
+      stopMeter();
       show(els.live, false);
       if (blocked) return;
       micState('idle');
@@ -255,6 +324,8 @@
       handleText(finalText.trim(), confidence);
     };
     if (window.speechSynthesis) speechSynthesis.cancel();
+    // Create the audio context inside the tap itself, so the browser allows it to run.
+    try { if (window.AudioContext && !meter.ctx) meter.ctx = new AudioContext(); } catch (_) { /* meter falls back */ }
     rec.start();
   }
 
@@ -363,6 +434,11 @@
     if (p.ownsLand !== undefined) out.push(['ownsLand', word(p.ownsLand ? 'landYes' : 'landNo')]);
     if (p.occupation && p.occupation !== 'other') out.push(['occupation', word(p.occupation)]);
     if (p.disability !== undefined) out.push(['disability', word(p.disability ? 'disYes' : 'disNo')]);
+    if (p.ownsHouse !== undefined) out.push(['ownsHouse', word(p.ownsHouse ? 'houseYes' : 'houseNo')]);
+    if (p.mgnrega !== undefined) out.push(['mgnrega', word(p.mgnrega ? 'mgnregaYes' : 'mgnregaNo')]);
+    if (p.daughterMarriage) out.push(['daughterMarriage', word('daughterMarriage')]);
+    if (p.community) out.push(['community', word(p.community)]);
+    if (p.gender === 'transgender') out.push(['gender', word('transgender')]);
     return out;
   }
 
@@ -438,7 +514,8 @@
     setStep(4);
     const likely = r.results.filter((x) => x.status === 'likely');
     const maybe = r.results.filter((x) => x.status === 'maybe');
-    const no = r.results.filter((x) => x.status === 'no');
+    const no = r.results.filter((x) => x.status === 'no' && !x.hidden);
+    const others = r.results.filter((x) => x.hidden);
 
     // One clear answer first.
     els.answer.classList.toggle('none', likely.length === 0);
@@ -468,9 +545,10 @@
     show(els.maybeBox, maybe.length > 0);
     els.maybeBox.open = likely.length === 0; // if nothing is likely, the maybes are the answer
 
-    els.notMatchingTitle.textContent = t('whyNot', no.length);
+    els.notMatchingTitle.textContent = t('whyNot', no.length + others.length);
     els.noCards.replaceChildren(...no.map(card));
-    show(els.notMatching, no.length > 0);
+    if (others.length) els.noCards.append(el('p', 'others', `${t('otherCovered')} ${others.map((x) => x.name).join(' · ')}`));
+    show(els.notMatching, no.length + others.length > 0);
 
     renderChips(els.youSaidChips, state.profile, false);
 
@@ -513,35 +591,96 @@
 
   function card(s) {
     const c = el('article', `card ${s.status}`);
+    c.id = `scheme-${s.id}`;
     const head = el('div', 'card-head');
     const pillText = { likely: t('statusLikely'), maybe: t('statusMaybe'), no: t('statusNo') }[s.status];
     head.append(el('h4', '', s.name), el('span', `pill ${s.status}`, pillText));
     c.append(head, el('p', 'benefit', s.benefit));
+    const open = s.status !== 'no';
+    if (open && s.amount) {
+      const amt = el('div', 'amount');
+      amt.append(el('span', 'amount-label', t('youGet')), el('strong', '', s.amount));
+      c.append(amt);
+    }
     if (s.note) c.append(el('p', 'note', s.note));
 
+    // Depth: the practical part, kept one tap away so the list stays scannable.
+    if (open && s.steps && s.steps.length) {
+      const how = el('details', 'howto');
+      how.append(el('summary', '', t('howTo', s.steps.length)));
+      const ol = el('ol', 'apply-steps');
+      s.steps.forEach((step) => ol.append(el('li', '', step)));
+      how.append(ol);
+      how.append(el('p', '', `📄 ${t('docs')}: ${s.documents.join(', ')}`));
+      how.append(el('p', '', `🏢 ${t('where')}: ${s.whereToApply}`));
+      if (s.checks && s.checks.length) {
+        const box = el('div', 'checks');
+        box.append(el('p', 'label', t('beforeYouGo')));
+        const ul = el('ul');
+        s.checks.forEach((x) => ul.append(el('li', '', x)));
+        box.append(ul);
+        how.append(box);
+      }
+      if (s.statusCheck) {
+        how.append(el('p', 'label', t('checkStatus')), el('p', '', s.statusCheck));
+      }
+      if (s.helplines && s.helplines.length) {
+        const row = el('div', 'helplines');
+        s.helplines.forEach((h) => {
+          const a = el('a', 'btn tel', `📞 ${h.number}`);
+          a.href = `tel:${h.number.replace(/[^0-9+]/g, '')}`;
+          a.title = h.label;
+          a.setAttribute('aria-label', `${t('helpline')}: ${h.label}, ${h.number}`);
+          row.append(a);
+        });
+        how.append(el('p', 'label', t('helpline')), row);
+      }
+      if (s.grievance) how.append(el('p', 'label', t('stuck')), el('p', 'grievance', s.grievance));
+      const linked = (s.linked || []).filter((l) => l.status !== 'no');
+      if (linked.length) {
+        const row = el('div', 'linked');
+        linked.forEach((l) => {
+          const b = el('button', 'chip link', l.name);
+          b.type = 'button';
+          b.onclick = () => {
+            const target = document.getElementById(`scheme-${l.id}`);
+            if (!target) return;
+            const fold = target.closest('details.fold');
+            if (fold) fold.open = true;
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          };
+          row.append(b);
+        });
+        how.append(el('p', 'label', t('alsoCheck')), row);
+      }
+      c.append(how);
+    }
+
     const details = el('details');
-    details.append(el('summary', '', t('moreDetails')));
+    details.append(el('summary', '', open ? t('whyThis') : t('moreDetails')));
     const facts = el('ul', 'facts');
     s.met.forEach((m) => facts.append(el('li', 'met', m)));
     s.failed.forEach((m) => facts.append(el('li', 'failed', m)));
-    s.missing.forEach((m) => facts.append(el('li', 'missing', `${t('missing')}: ${m}`)));
+    // On a "not for you" card, the failed rule is the answer; open questions are noise.
+    if (open) s.missing.forEach((m) => facts.append(el('li', 'missing', `${t('missing')}: ${m}`)));
     if (facts.children.length) details.append(facts);
     details.append(el('p', 'label', t('rule')), el('blockquote', '', s.ruleText));
-    if (s.status !== 'no') {
-      details.append(el('p', '', `📄 ${t('docs')}: ${s.documents.join(', ')}`));
-      details.append(el('p', '', `🏢 ${t('where')}: ${s.whereToApply}`));
-    }
     const src = el('p', 'source');
     const a = el('a', '', s.source); a.href = s.source; a.target = '_blank'; a.rel = 'noopener';
     src.append(`${t('source')}: `, a, ` (${t('checked')}: ${s.checkedOn})`);
     details.append(src);
     c.append(details);
 
-    if (s.status !== 'no') {
+    if (open) {
       const actions = el('div', 'card-actions');
       const listen = el('button', 'btn', t('listen'));
-      listen.onclick = () => speak(`${s.name}. ${pillText.replace(/^[✓?–]\s*/, '')}. ${s.benefit} ${s.note || ''}`);
+      listen.onclick = () => speak(`${s.name}. ${pillText.replace(/^[✓?–]\s*/, '')}. ${s.benefit} ${s.amount || ''} ${s.note || ''}`);
       actions.append(listen);
+      if (s.steps && s.steps.length) {
+        const hear = el('button', 'btn', t('hearSteps'));
+        hear.onclick = () => speak(s.steps.map((x, i) => `${i + 1}. ${x}`).join(' '));
+        actions.append(hear);
+      }
       if (s.letter !== false) {
         const draft = el('button', 'btn', t('draft'));
         draft.onclick = () => openDraft(s.id);
@@ -577,6 +716,7 @@
   function restart() {
     stopSpeaking();
     if (rec && state.listening) rec.abort();
+    stopMeter();
     Object.assign(state, { profile: {}, asked: [], field: null, fails: 0, pending: null, listening: false, lastSummary: '' });
     els.chat.replaceChildren();
     [els.cards, els.maybeCards, els.noCards, els.youSaidChips, els.nextSteps].forEach((n) => n.replaceChildren());
@@ -593,6 +733,8 @@
 
   // ---- wiring ----
   els.mic.addEventListener('click', listen);
+  els.stopSpeak.addEventListener('click', stopSpeaking);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && speakingNow) stopSpeaking(); });
   els.yes.addEventListener('click', () => state.pending && accept(state.pending.profile));
   els.no.addEventListener('click', () => { show(els.confirm, false); state.pending = null; setStep(state.field ? 3 : 1); listen(); });
   els.restart.addEventListener('click', restart);

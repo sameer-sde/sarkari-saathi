@@ -34,6 +34,16 @@ const QUESTIONS = {
     hi: 'क्या आपके पास दिव्यांगता प्रमाणपत्र है?',
     te: 'మీకు వికలాంగుల సర్టిఫికెట్ ఉందా?',
   },
+  ownsHouse: {
+    en: 'Does your family own a pucca house?',
+    hi: 'क्या आपके परिवार का अपना पक्का घर है?',
+    te: 'మీ కుటుంబానికి సొంత పక్కా ఇల్లు ఉందా?',
+  },
+  mgnrega: {
+    en: 'Does anyone in your family work under Upadhi Hami (MGNREGA)?',
+    hi: 'क्या परिवार में कोई मनरेगा में काम करता है?',
+    te: 'మీ కుటుంబంలో ఎవరైనా ఉపాధి హామీ పనికి వెళ్తారా?',
+  },
 };
 
 const STATUS = {
@@ -53,6 +63,10 @@ const FIELD_LABELS = {
   disability: { en: 'Disability', hi: 'दिव्यांगता', te: 'వైకల్యం' },
   incomeTaxPayer: { en: 'Pays income tax', hi: 'आयकर देते हैं', te: 'ఆదాయపు పన్ను కడతారు' },
   govtEmployee: { en: 'Government job in family', hi: 'परिवार में सरकारी नौकरी', te: 'కుటుంబంలో ప్రభుత్వ ఉద్యోగం' },
+  ownsHouse: { en: 'Owns a pucca house', hi: 'अपना पक्का घर', te: 'సొంత పక్కా ఇల్లు' },
+  daughterMarriage: { en: "Daughter's marriage", hi: 'बेटी की शादी', te: 'కూతురి పెళ్లి' },
+  community: { en: 'Community', hi: 'समुदाय', te: 'సామాజిక వర్గం' },
+  mgnrega: { en: 'MGNREGA work', hi: 'मनरेगा काम', te: 'ఉపాధి హామీ పని' },
   state: { en: 'State', hi: 'राज्य', te: 'రాష్ట్రం' },
 };
 
@@ -72,6 +86,26 @@ const VALUES = {
   weaver: { en: 'Weaver', hi: 'बुनकर', te: 'చేనేత' },
   other: { en: 'Other', hi: 'अन्य', te: 'ఇతర' },
   telangana: { en: 'Telangana', hi: 'तेलंगाना', te: 'తెలంగాణ' },
+  transgender: { en: 'Transgender', hi: 'ट्रांसजेंडर', te: 'ట్రాన్స్‌జెండర్' },
+  sc: { en: 'SC', hi: 'SC', te: 'SC' },
+  st: { en: 'ST', hi: 'ST', te: 'ST' },
+  bc: { en: 'BC', hi: 'BC', te: 'BC' },
+  minority: { en: 'Minority', hi: 'अल्पसंख्यक', te: 'మైనారిటీ' },
+  oc: { en: 'OC / General', hi: 'सामान्य', te: 'ఓసీ' },
+};
+
+// Where to go when an application is stuck or wrongly rejected.
+const GRIEVANCE = {
+  state: {
+    en: 'Stuck or rejected? Take your papers to Prajavani: Monday at the Collectorate or the Mandal office (10 am to 1 pm), or Tuesday and Friday at Praja Bhavan, Hyderabad. You can also file online at pgportal.gov.in.',
+    hi: 'आवेदन अटका या खारिज हुआ? कागज़ लेकर प्रजावाणी जाएँ: सोमवार को कलेक्टरेट या मंडल कार्यालय (सुबह 10 से 1 बजे), या मंगलवार और शुक्रवार को प्रजा भवन, हैदराबाद। pgportal.gov.in पर ऑनलाइन शिकायत भी कर सकते हैं।',
+    te: 'దరఖాస్తు ఆగిపోయిందా లేదా తిరస్కరించారా? పత్రాలతో ప్రజావాణికి వెళ్ళండి: సోమవారం కలెక్టరేట్ లేదా మండల కార్యాలయం (ఉదయం 10 నుండి 1 వరకు), లేదా మంగళ, శుక్రవారాల్లో ప్రజా భవన్, హైదరాబాద్. pgportal.gov.in లో ఆన్‌లైన్‌లో కూడా ఫిర్యాదు చేయవచ్చు.',
+  },
+  central: {
+    en: 'Stuck or rejected? File a complaint online at pgportal.gov.in (CPGRAMS), or take your papers to Prajavani on Monday at the Collectorate or Mandal office.',
+    hi: 'आवेदन अटका या खारिज हुआ? pgportal.gov.in (CPGRAMS) पर ऑनलाइन शिकायत करें, या सोमवार को कलेक्टरेट या मंडल कार्यालय में प्रजावाणी में कागज़ ले जाएँ।',
+    te: 'దరఖాస్తు ఆగిపోయిందా లేదా తిరస్కరించారా? pgportal.gov.in (CPGRAMS) లో ఆన్‌లైన్ ఫిర్యాదు చేయండి, లేదా సోమవారం కలెక్టరేట్ లేదా మండల కార్యాలయంలో ప్రజావాణికి పత్రాలు తీసుకెళ్ళండి.',
+  },
 };
 
 const PHRASES = {
@@ -137,6 +171,13 @@ const WHY = {
   'person with a disability (severe / multiple, 80% or more)': { hi: 'दिव्यांग व्यक्ति (गंभीर / बहु, 80% या अधिक)', te: 'వికలాంగులు (తీవ్ర / బహుళ, 80% లేదా అంతకంటే ఎక్కువ)' },
   'poor household – name must be on the official beneficiary list': { hi: 'गरीब परिवार – नाम आधिकारिक लाभार्थी सूची में होना चाहिए', te: 'పేద కుటుంబం – పేరు అధికారిక లబ్ధిదారుల జాబితాలో ఉండాలి' },
   'resident of Telangana': { hi: 'तेलंगाना के निवासी', te: 'తెలంగాణ నివాసి' },
+  'family holds a white ration card': { hi: 'परिवार के पास सफेद राशन कार्ड है', te: 'కుటుంబానికి తెల్ల రేషన్ కార్డు ఉంది' },
+  'family owns no farm land': { hi: 'परिवार के पास खेती की ज़मीन नहीं', te: 'కుటుంబానికి పొలం లేదు' },
+  'a family member worked under MGNREGA (job card)': { hi: 'परिवार के किसी सदस्य ने मनरेगा में काम किया (जॉब कार्ड)', te: 'కుటుంబంలో ఒకరు ఉపాధి హామీ పని చేశారు (జాబ్ కార్డు)' },
+  'family does not own a pucca house': { hi: 'परिवार का अपना पक्का घर नहीं', te: 'కుటుంబానికి సొంత పక్కా ఇల్లు లేదు' },
+  "a daughter's marriage in the family": { hi: 'परिवार में बेटी की शादी', te: 'కుటుంబంలో కూతురి పెళ్లి' },
+  'SC, ST, BC/EBC or minority family': { hi: 'SC, ST, BC/EBC या अल्पसंख्यक परिवार', te: 'SC, ST, BC/EBC లేదా మైనారిటీ కుటుంబం' },
+  'woman, girl or transgender person': { hi: 'महिला, लड़की या ट्रांसजेंडर व्यक्ति', te: 'మహిళ, బాలిక లేదా ట్రాన్స్‌జెండర్ వ్యక్తి' },
 };
 
 function why(text, lang) {
@@ -164,6 +205,20 @@ const DOCS = {
   'Aadhaar card of every family member': { hi: 'परिवार के हर सदस्य का आधार कार्ड', te: 'కుటుంబంలో ప్రతి ఒక్కరి ఆధార్ కార్డు' },
   'Address / residence proof': { hi: 'पता / निवास प्रमाण', te: 'చిరునామా / నివాస రుజువు' },
   'Income details (an income certificate may be asked)': { hi: 'आय की जानकारी (आय प्रमाणपत्र माँगा जा सकता है)', te: 'ఆదాయ వివరాలు (ఆదాయ ధృవీకరణ పత్రం అడగవచ్చు)' },
+  'MGNREGA job card': { hi: 'मनरेगा जॉब कार्ड', te: 'ఉపాధి హామీ జాబ్ కార్డు' },
+  'Praja Palana application receipt': { hi: 'प्रजा पालना आवेदन रसीद', te: 'ప్రజాపాలన దరఖాస్తు రసీదు' },
+  'Plot documents (if you have a plot)': { hi: 'प्लॉट के कागज़ (अगर प्लॉट है)', te: 'స్థలం పత్రాలు (స్థలం ఉంటే)' },
+  'Income certificate': { hi: 'आय प्रमाणपत्र', te: 'ఆదాయ ధృవీకరణ పత్రం' },
+  'Caste certificate': { hi: 'जाति प्रमाणपत्र', te: 'కుల ధృవీకరణ పత్రం' },
+  "Bride's Aadhaar card": { hi: 'दुल्हन का आधार कार्ड', te: 'వధువు ఆధార్ కార్డు' },
+  "Bride's mother's Aadhaar card": { hi: 'दुल्हन की माँ का आधार कार्ड', te: 'వధువు తల్లి ఆధార్ కార్డు' },
+  "Groom's Aadhaar card": { hi: 'दूल्हे का आधार कार्ड', te: 'వరుడి ఆధార్ కార్డు' },
+  "Bride's age proof": { hi: 'दुल्हन की उम्र का प्रमाण', te: 'వధువు వయస్సు రుజువు' },
+  "Mother's bank passbook": { hi: 'माँ की बैंक पासबुक', te: 'తల్లి బ్యాంక్ పాస్‌బుక్' },
+  'Wedding card (if available)': { hi: 'शादी का कार्ड (अगर हो)', te: 'పెళ్లి పత్రిక (ఉంటే)' },
+  'Electricity bill (service number)': { hi: 'बिजली बिल (सर्विस नंबर)', te: 'కరెంటు బిల్లు (సర్వీస్ నంబర్)' },
+  'LPG consumer number': { hi: 'LPG उपभोक्ता नंबर', te: 'LPG వినియోగదారు నంబర్' },
+  'Aadhaar card (Telangana address)': { hi: 'आधार कार्ड (तेलंगाना पता)', te: 'ఆధార్ కార్డు (తెలంగాణ చిరునామా)' },
 };
 
 function doc(text, lang) {
@@ -198,6 +253,11 @@ const FACT_WORDS = {
   weaver: { en: 'weaver', hi: 'बुनकर', te: 'చేనేత' },
   disYes: { en: 'disability certificate', hi: 'दिव्यांग प्रमाणपत्र', te: 'వికలాంగుల సర్టిఫికెట్' },
   disNo: { en: 'no disability', hi: 'दिव्यांगता नहीं', te: 'వైకల్యం లేదు' },
+  houseNo: { en: 'no pucca house', hi: 'पक्का घर नहीं', te: 'పక్కా ఇల్లు లేదు' },
+  houseYes: { en: 'own house', hi: 'अपना घर', te: 'సొంత ఇల్లు' },
+  daughterMarriage: { en: "daughter's marriage", hi: 'बेटी की शादी', te: 'కూతురి పెళ్లి' },
+  mgnregaYes: { en: 'MGNREGA work', hi: 'मनरेगा काम', te: 'ఉపాధి హామీ పని' },
+  transgender: { en: 'transgender', hi: 'ट्रांसजेंडर', te: 'ట్రాన్స్‌జెండర్' },
 };
 
 function readback(profile, lang) {
@@ -209,6 +269,11 @@ function readback(profile, lang) {
   if (profile.ownsLand !== undefined) parts.push(w(profile.ownsLand ? 'landYes' : 'landNo'));
   if (profile.occupation && FACT_WORDS[profile.occupation]) parts.push(w(profile.occupation));
   if (profile.disability !== undefined) parts.push(w(profile.disability ? 'disYes' : 'disNo'));
+  if (profile.ownsHouse !== undefined) parts.push(w(profile.ownsHouse ? 'houseYes' : 'houseNo'));
+  if (profile.mgnrega === true) parts.push(w('mgnregaYes'));
+  if (profile.daughterMarriage === true) parts.push(w('daughterMarriage'));
+  if (profile.community) parts.push(describeValue('community', profile.community, lang));
+  if (profile.gender === 'transgender') parts.push(w('transgender'));
   if (!parts.length) return '';
   return `${phrase('confirmPrefix', lang)} ${parts.join(', ')}. ${phrase('confirmSuffix', lang)}`;
 }
@@ -221,10 +286,11 @@ function summarise(results, lang) {
   if (!likely.length && !maybe.length) return phrase('noneLikely', lang);
   const out = [];
   if (likely.length) out.push(`${phrase('likelyIntro', lang)} ${likely.join('; ')}.`);
-  if (maybe.length) out.push(`${phrase('maybeIntro', lang)} ${maybe.join('; ')}.`);
+  // Keep the spoken summary short: name at most three schemes to check.
+  if (maybe.length) out.push(`${phrase('maybeIntro', lang)} ${maybe.slice(0, 3).join('; ')}${maybe.length > 3 ? ` (+${maybe.length - 3})` : ''}.`);
   if (maybe.length) out.push(phrase('notSure', lang));
   out.push(phrase('bring', lang));
   return out.join(' ');
 }
 
-module.exports = { QUESTIONS, STATUS, FIELD_LABELS, PHRASES, WHY, DOCS, pick, phrase, readback, summarise, describeValue, why, doc };
+module.exports = { QUESTIONS, STATUS, GRIEVANCE, FIELD_LABELS, PHRASES, WHY, DOCS, pick, phrase, readback, summarise, describeValue, why, doc };

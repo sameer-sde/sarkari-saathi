@@ -42,9 +42,9 @@
     </ul>
     <p class="stat"><strong data-i18n="statNum">41 lakh</strong> <span data-i18n="statText">people in Telangana receive Cheyutha pensions. Low awareness still keeps many eligible people from applying.</span></p>
     <p class="stat-src" data-i18n="statSource">Source: Telangana Today, Aug 2026</p>
-    <p class="covers-label" data-i18n="coversLabel">Rules checked Nov 2026 · 10 schemes · sources shown</p>
+    <p class="covers-label" data-i18n="coversLabel">Rules checked Nov 2026 · 15 schemes · sources shown</p>
     <ul class="covers">
-      <li>NSAP pensions</li><li>Cheyutha (Aasara)</li><li>PM-KISAN</li><li>Ayushman Bharat</li><li>Free ration (NFSA)</li><li>Food security card</li>
+      <li>Cheyutha pensions</li><li>Rythu Bharosa</li><li>PM-KISAN</li><li>Aarogyasri</li><li>Ayushman Bharat</li><li>Free ration</li><li>Indiramma Indlu</li><li>Kalyana Lakshmi</li><li>Gruha Jyothi</li><li>₹500 gas</li><li>Free bus for women</li>
     </ul>
   </aside>
 
@@ -68,9 +68,10 @@
         </button>
       </div>
       <p id="status" class="status" aria-live="polite" data-i18n="tapToSpeak">Tap and speak</p>
-      <div id="live" class="live hidden" aria-live="polite">
-        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <p id="liveText" class="live-text"></p>
+      <div id="live" class="live hidden">
+        <p class="live-head"><span class="rec-dot" aria-hidden="true"></span><span id="liveLabel" data-i18n="liveLabel">Listening… speak now</span></p>
+        <div id="meter" class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p id="liveText" class="live-text" aria-live="polite"></p>
       </div>
       <p id="example" class="example" data-i18n="example"></p>
       <p class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-i18n="privacyShort">Nothing you say is saved</span></p>
@@ -136,6 +137,7 @@
   </div>
   </div>
 
+  <button id="stopSpeak" class="stop-speak" type="button" hidden><span class="stop-icon" aria-hidden="true"></span><span data-i18n="stopSpeaking">Stop speaking</span></button>
   <div id="bar" class="bar hidden">
     <button id="barHear" class="btn" data-i18n="hearAgainShort">🔊 Hear again</button>
     <button id="restart" class="btn" data-i18n="startOver">🔁 Start over</button>

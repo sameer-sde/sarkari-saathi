@@ -97,6 +97,35 @@ const DISABILITY_NO = [
   /(viklang|divyang|विकलांग|दिव्यांग)\s*(nahi|नहीं)/,
 ];
 
+// Housing: a family that rents or lives in a hut does not own a pucca house.
+const HOUSE_NO = [
+  'rented house', 'rent house', 'on rent', 'live on rent', 'rented', 'tenant', 'no house', "don't have a house", 'do not have a house', 'no own house', /\bhut\b/,
+  'kiraya', 'kiraye', 'किराये', 'किराए', 'किरायेदार', 'ghar nahi', 'घर नहीं', 'jhopdi', 'झोपडी', 'kachcha ghar', 'कच्चा घर',
+  'అద్దె ఇల్లు', 'అద్దెకు', 'adde illu', 'addeku', 'ఇల్లు లేదు', 'illu ledu', 'sontha illu ledu', 'సొంత ఇల్లు లేదు', 'గుడిసె', 'gudise', 'పూరి గుడిసె',
+];
+const HOUSE_YES = ['own house', 'my own house', 'pucca house', 'apna ghar', 'अपना घर', 'pakka ghar', 'पक्का घर', 'సొంత ఇల్లు', 'sontha illu', 'pakka illu', 'పక్కా ఇల్లు'];
+
+// A daughter's marriage, said in any of the three languages.
+const DAUGHTER_MARRIAGE = [
+  'kalyana lakshmi', 'kalyana laxmi', 'shaadi mubarak', 'shadi mubarak', 'కళ్యాణ లక్ష్మి', 'షాదీ ముబారక్', 'कल्याण लक्ष्मी', 'शादी मुबारक',
+  /(daughter|beti|बेटी|ladki|लडकी|కూతురు|కూతురి|kuthuru|kuturu|ammayi|అమ్మాయి).{0,30}(marriage|wedding|shaadi|shadi|शादी|vivah|विवाह|pelli|పెళ్లి|పెళ్ళి)/,
+];
+
+// Community, only ever used for the scheme it decides (Kalyana Lakshmi / Shaadi Mubarak).
+const COMMUNITY = [
+  ['minority', ['muslim', 'christian', 'minority', 'मुस्लिम', 'मुसलमान', 'ईसाई', 'अल्पसंख्यक', 'ముస్లిం', 'క్రైస్తవ', 'మైనారిటీ']],
+  ['st', [/\bst\b/, 'scheduled tribe', 'tribal', 'adivasi', 'lambada', 'banjara', 'koya', 'gond', 'आदिवासी', 'अनुसूचित जनजाति', 'గిరిజన', 'లంబాడ', 'బంజారా', 'కోయ']],
+  ['sc', [/\bsc\b/, 'scheduled caste', 'dalit', 'madiga', 'दलित', 'अनुसूचित जाति', 'ఎస్సీ', 'మాదిగ', 'దళిత']],
+  ['bc', [/\b(bc|obc|ebc)\b/, 'backward class', 'pichda', 'पिछड', 'బీసీ', 'వెనుకబడిన']],
+  ['oc', [/\boc\b/, 'general category', 'forward caste', 'ఓసీ']],
+];
+
+// MGNREGA (Upadhi Hami) work.
+const MGNREGA_NO = [/(job card|जॉब कार्ड|జాబ్ కార్డు?).{0,10}(nahi|नहीं|ledu|లేదు)/, /\bno job card\b/];
+const MGNREGA_YES = ['nrega', 'mgnrega', 'manrega', 'narega', 'job card', 'upadhi hami', 'upadi hami', 'ఉపాధి హామీ', 'ఉపాధి పని', 'मनरेगा', 'नरेगा', 'जॉब कार्ड', '100 days work'];
+
+const TRANSGENDER = ['transgender', 'third gender', 'kinnar', 'किन्नर', 'hijra', 'ట్రాన్స్‌జెండర్', 'హిజ్రా'];
+
 const INCOME_TAX_YES = ['pay income tax', 'paid income tax', 'income tax payer', 'file itr', 'आयकर देते', 'ఇన్‌కమ్ ట్యాక్స్ కడతాం'];
 const GOVT_JOB_YES = ['government job', 'govt job', 'government employee', 'govt employee', 'sarkari naukri', 'सरकारी नौकरी', 'ప్రభుత్వ ఉద్యోగం'];
 const GOVT_JOB_NO = ['no government job', 'no govt job', 'not a government employee', 'sarkari naukri nahi', 'सरकारी नौकरी नहीं', 'ప్రభుత్వ ఉద్యోగం లేదు'];
@@ -151,14 +180,19 @@ function extractProfile(text) {
   const age = extractAge(t);
   if (age !== undefined) set('age', age, 'low'); // numbers are always confirmed
 
+  // "My daughter's marriage" is about the daughter, not the speaker's own marital status.
+  const daughterWedding = any(t, DAUGHTER_MARRIAGE);
+  if (daughterWedding) set('daughterMarriage', true);
+
   if (any(t, WIDOW)) {
     set('maritalStatus', 'widow');
     set('gender', 'female');
-  } else if (any(t, MARRIED)) {
+  } else if (!daughterWedding && any(t, MARRIED)) {
     set('maritalStatus', 'married', 'low');
   }
   if (profile.gender === undefined) {
-    if (any(t, FEMALE)) set('gender', 'female', 'low');
+    if (any(t, TRANSGENDER)) set('gender', 'transgender');
+    else if (any(t, FEMALE)) set('gender', 'female', 'low');
     else if (any(t, MALE)) set('gender', 'male', 'low');
   }
 
@@ -186,6 +220,16 @@ function extractProfile(text) {
   if (any(t, INCOME_TAX_YES)) set('incomeTaxPayer', true);
   if (any(t, GOVT_JOB_NO)) set('govtEmployee', false);
   else if (any(t, GOVT_JOB_YES)) set('govtEmployee', true);
+
+  if (any(t, HOUSE_NO)) set('ownsHouse', false);
+  else if (any(t, HOUSE_YES)) set('ownsHouse', true);
+
+  for (const [value, words] of COMMUNITY) {
+    if (any(t, words)) { set('community', value); break; }
+  }
+
+  if (any(t, MGNREGA_NO)) set('mgnrega', false);
+  else if (any(t, MGNREGA_YES)) set('mgnrega', true);
 
   if (any(t, TELANGANA)) set('state', 'telangana');
 
