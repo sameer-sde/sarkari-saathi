@@ -63,6 +63,9 @@ function evaluateScheme(scheme, profile) {
     const r = checkAll(scheme.rules, profile);
     result = { status: r.status, checks: r.checks, unknownFields: r.checks.filter((c) => c.state === 'unknown').map((c) => c.rule.field) };
   }
+  // Some entries only make sense when a fact is explicitly known (e.g. "no ration card").
+  if (scheme.unknownMeansNo && result.status === 'maybe' && result.checks.every((c) => c.state !== 'fail')
+      && result.checks.some((c) => c.state === 'unknown')) result.status = 'no';
   if (scheme.capStatus && result.status === 'likely') result.status = scheme.capStatus;
 
   return {
@@ -86,6 +89,8 @@ function nextQuestion(results, profile, alreadyAsked = []) {
   }
   // Marital status only matters for widow schemes; skip if clearly male.
   if (profile.gender === 'male') delete counts.maritalStatus;
+  // Don't ask about a white card right after they said they have no card.
+  if (profile.rationCard === 'none') delete counts.bpl;
   // Occupation only matters if they own land.
   if (profile.ownsLand === false) delete counts.occupation;
   const candidates = ASKABLE.filter((f) => counts[f] && !alreadyAsked.includes(f));

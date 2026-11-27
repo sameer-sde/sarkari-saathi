@@ -1,116 +1,247 @@
-# Sarkari Saathi 🎙️
+<div align="center">
 
-**Ask about government welfare schemes by speaking, in Telugu, Hindi or English.**
+# Sarkari Saathi
 
-A widow in rural Telangana taps one button and says, in her own words:
+**Find the government support you're owed, just by speaking.**
 
-> "naa husband last year chanipoyaru, naaku 52 yellu, tella ration card undi"
-> (My husband died last year, I'm 52, I have a white ration card.)
+A voice-first assistant that helps people in Telangana discover which welfare schemes they likely qualify for, in **Telugu, Hindi or English**, and tells them out loud what to do next.
 
-Sarkari Saathi reads back what it understood ("Did you say you are 52?"), asks at most three short follow-up questions, then **tells her out loud, in her language** which schemes she likely qualifies for, **quotes the official rule behind each answer**, lists the documents to bring and where to apply, and drafts a short application letter.
+![Docker](https://img.shields.io/badge/run-docker%20compose%20up-1E2A5A?logo=docker&logoColor=white)
+![Node](https://img.shields.io/badge/node-%E2%89%A520-2F7D4E?logo=node.js&logoColor=white)
+![Dependencies](https://img.shields.io/badge/npm%20dependencies-0-F2A81D)
+![Tests](https://img.shields.io/badge/tests-30%20passing-2F7D4E)
+![API keys](https://img.shields.io/badge/API%20keys-not%20required-1E2A5A)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-Built for the Scaler × Wispr Flow hackathon "India Runs on Voice", theme: **Public infrastructure and civic services**.
+Built for the **Scaler × Wispr Flow hackathon, "India Runs on Voice"** · Theme: *Public infrastructure and civic services*
+
+<img src="docs/screenshots/results-desktop.png" alt="Sarkari Saathi results screen: You can likely get 3 schemes, with next steps" width="860" />
+
+</div>
 
 ---
 
-## Run it (one command, no keys needed)
+## Contents
+
+- [The problem](#the-problem)
+- [What it does](#what-it-does)
+- [Quick start](#quick-start)
+- [How it works](#how-it-works)
+- [Schemes covered](#schemes-covered)
+- [Built for real Indian speech](#built-for-real-indian-speech)
+- [Trust, safety and privacy](#trust-safety-and-privacy)
+- [Testing](#testing)
+- [API](#api)
+- [Project structure](#project-structure)
+- [Limitations and roadmap](#limitations-and-roadmap)
+
+---
+
+## The problem
+
+Nearly **41 lakh people** in Telangana receive Cheyutha (formerly Aasara) social security pensions ([Telangana Today, Aug 2026](https://telanganatoday.com/telangana-leaves-four-categories-out-of-new-cheyutha-pension-enrolment)), yet low awareness still keeps many eligible people from applying.
+
+The people who most need welfare schemes (widows, older adults, small farmers, people with disabilities) are the least able to navigate them:
+
+- Eligibility rules are spread across portals and PDFs, mostly in English or formal Telugu.
+- Rules and names keep changing (Aasara became Cheyutha; the 2026 enrolment drive excluded new senior citizens).
+- Many people can't read the rules or fill in online forms, so they pay middlemen or make repeated trips to offices, often losing a day's wages each time.
+
+They can, however, **explain their situation perfectly well by speaking.** Sarkari Saathi is built around that.
+
+## What it does
+
+| | Step | What the person does | What Sarkari Saathi does |
+|:-:|---|---|---|
+| 🎙️ | **Speak** | Taps one button and describes their life, in any mix of Telugu, Hindi and English | Shows live captions as they talk |
+| ✅ | **Confirm** | Taps **Yes**, or taps a wrong detail to remove it | Reads back what it understood; **numbers are always confirmed** ("Did you say 52?") |
+| ❓ | **Questions** | Answers by voice or with big Yes / No / Don't know buttons | Asks **at most 3** questions, choosing the one that unblocks the most schemes |
+| 📋 | **Result** | Listens, or sends the result to a family member on WhatsApp | Says which schemes they likely qualify for and why, quotes the official rule, lists documents and where to go, and drafts an application letter |
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/home-desktop.png" alt="Home screen" /></td>
+<td width="50%"><img src="docs/screenshots/confirm-desktop.png" alt="Confirm screen with editable chips" /></td>
+</tr>
+<tr>
+<td align="center"><sub>Home: one big button, live captions, typing fallback</sub></td>
+<td align="center"><sub>Confirm: every fact can be corrected before it's used</sub></td>
+</tr>
+</table>
+
+<p align="center">
+<img src="docs/screenshots/home-mobile.png" alt="Mobile home" width="240" />&nbsp;&nbsp;
+<img src="docs/screenshots/results-mobile.png" alt="Mobile results" width="240" />
+</p>
+
+## Quick start
+
+**Requirements:** Docker with Docker Compose. That's all: no API keys, no `.env` file, no `npm install`.
 
 ```bash
+git clone https://github.com/sameer-sde/sarkari-saathi.git
+cd sarkari-saathi
 docker compose up --build
 ```
 
-Open **http://localhost:3000** in **Google Chrome** (Chrome provides speech recognition for Telugu, Hindi and English). Allow microphone access and tap the mic.
+Open **http://localhost:3000** in **Google Chrome** and allow microphone access.
 
-- No API keys and no `.env` file are needed. The full core flow works in **rule-based mode**.
-- No other browser? Use **"Type instead"** under the mic button. Everything else works the same.
+- **Try it by voice** (Telugu): *"నా భర్త గత సంవత్సరం చనిపోయారు, నా వయస్సు 52, తెల్ల రేషన్ కార్డు ఉంది"*
+- **Or in Hinglish:** *"mere pati pichle saal guzar gaye, meri umar 52 saal hai, safed ration card hai"*
+- **No microphone?** Click **Try an example** or **Type instead**. The rest of the flow is identical.
 
-### Optional environment variables
+> Chrome provides the speech recognition for `te-IN`, `hi-IN` and `en-IN`. The microphone works on `localhost` or HTTPS.
 
-Copy `.env.example` to `.env` to enable them. The app starts and works without them.
-
-| Variable | Required | What it does |
-|---|---|---|
-| `GEMINI_API_KEY` | No | Enables an LLM to help extract facts from messy speech. Eligibility is still decided by the rules engine. |
-| `GEMINI_MODEL` | No | Model name, default `gemini-2.5-flash`. |
-| `PORT` | No | Port inside the container, default `3000`. |
-
-### Run tests
+### Run without Docker
 
 ```bash
-npm test        # Node's built-in test runner, no dependencies
+node server/index.js      # Node 20+, no dependencies to install
 ```
 
-24 tests cover extraction in five language styles (Telugu script, Hindi script, English, Telugu-English mix, Hinglish), native digits, negation, the eligibility rules, follow-up question selection, letter drafting, LLM output validation, and the HTTP API.
+### Optional configuration
 
----
+Copy `.env.example` to `.env`. **Everything is optional**; the full core flow works without it.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | *(unset)* | Lets an LLM help extract facts from messy speech. Eligibility is still decided by the rules engine. |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Model used when the key is set |
+| `PORT` | `3000` | HTTP port |
 
 ## How it works
 
-```
- Voice (Chrome speech recognition: te-IN / hi-IN / en-IN)
-        │  transcript
-        ▼
- /api/understand ── rule-based extractor (Telugu / Hindi / English / code-mixed)
-        │            + optional LLM, validated against an allow-list
-        ▼
- Confirm screen ── every number is read back; wrong chips can be tapped away
-        ▼
- /api/evaluate ─── deterministic rules engine over 8 schemes
-        │            → likely / maybe / no, with the reason for each
-        │            → picks the ONE question that unblocks the most schemes (max 3)
-        ▼
- Results ───────── spoken summary + cards: reason, quoted rule, documents,
-                   where to apply, source link, date checked
-        ▼
- /api/draft ────── application letter in the user's language, unknowns left blank
+```mermaid
+flowchart LR
+    A["🎙️ Speech<br/>Chrome Web Speech API<br/>te-IN · hi-IN · en-IN"] --> B["Fact extraction<br/>rule-based, multilingual<br/>+ optional Gemini, validated"]
+    B --> C["✅ Confirm<br/>read back, numbers checked,<br/>wrong facts removable"]
+    C --> D["Rules engine<br/>deterministic, 10 schemes<br/>likely / maybe / no"]
+    D -->|missing fact| E["❓ One follow-up question<br/>max 3"]
+    E --> C
+    D --> F["📋 Answer<br/>spoken + cards + quoted rule<br/>+ documents + letter draft"]
 ```
 
-**Design decisions**
+### Key design decisions
 
-- **The AI never decides eligibility.** Facts are extracted (by rules, optionally helped by an LLM); eligibility comes from explicit rules in `server/schemes.js`, each with the rule text it is based on. Every answer can be traced to a rule and a source.
-- **"Likely", never "guaranteed".** Missing facts produce "maybe", and borderline cases are sent to MeeSeva instead of guessed.
-- **Known policy caveats are encoded.** Example: Cheyutha old-age pension enrolment did not include new senior citizens in the 2026 drive, so that scheme is capped at "maybe" with an explanation.
-- **Works with zero keys and zero npm dependencies.** Only Node.js built-ins are used, so `docker compose up` cannot fail on a package install.
-- **Handles real-world speech.** It accepts code-mixed sentences, native-script digits (५२, ౫౨) and number words, and distinguishes "3 acres" or "8000 rupees" from an age. It also handles negation ("polam ledu", "zameen nahi"), silence (8-second timeout), low recognition confidence (asks to confirm), repeated mishearing (switches to big Yes/No/age-range buttons), and spoken language switching ("Telugu lo cheppandi", "Hindi mein bolo").
-- **Privacy.** We store nothing: no database, no transcript logs. State lives in the browser tab and is cleared on "Start over". Note: speech-to-text is done by the browser's speech service (Chrome uses Google's servers), so audio leaves the device for that step. If `GEMINI_API_KEY` is set, the transcript is also sent to Google's Gemini API for extraction.
-- **No silent failures.** A status strip shows whether speech input, voice output for the chosen language and AI extraction are available, and what the fallback is (typing, on-screen text, rule-based mode).
+**1. The AI never decides eligibility.** Facts are extracted from speech (by rules, optionally helped by an LLM); **eligibility comes only from explicit rules** in [`server/schemes.js`](server/schemes.js), each stored with the rule text it is based on, a source URL and the date it was checked. Every answer can be traced to a rule.
 
-## Schemes covered (prototype data, checked 27 Nov 2026)
+**2. "Likely", never "guaranteed".** Missing facts produce **maybe**, never **no**. Borderline cases are sent to MeeSeva instead of guessed. Known policy caveats are encoded. For example, Cheyutha old-age pension is capped at "maybe" because the 2026 enrolment drive excluded new senior citizens, and PM-JAY via a ration card alone is "maybe" because the family must be on the official beneficiary list.
 
-| Scheme | Level |
+**3. Works with zero keys and zero dependencies.** The server uses only Node.js built-ins, so `docker compose up` can't fail on a package install, and the whole flow (speech → understanding → eligibility → spoken answer) runs without any API key.
+
+**4. Ask the right question, not every question.** For each unknown fact, the engine counts how many still-possible schemes it blocks, and asks about the one that unblocks the most. It never asks more than three.
+
+**5. Designed for older, low-literacy users.** One big button, 56–64 px tap targets, every answer spoken aloud, status shown with icon **and** word (never colour alone), extra line spacing for Telugu, and a typing fallback that is always visible.
+
+## Schemes covered
+
+Prototype data compiled from public sources and checked on **27 Nov 2026**. Each result in the app links to its source.
+
+| Scheme | Level | Key rule encoded |
+|---|---|---|
+| Indira Gandhi National Widow Pension (NSAP) | Central | Widow, age 40–79, BPL |
+| Indira Gandhi National Old Age Pension (NSAP) | Central | Age 60+, BPL |
+| Indira Gandhi National Disability Pension (NSAP) | Central | Disability 80%+, age 18–79, BPL |
+| Cheyutha Widow Pension (formerly Aasara) | Telangana | Widow, 18+, BPL |
+| Cheyutha Old Age Pension | Telangana | 57+, BPL; capped at *maybe* (enrolment caveat) |
+| Cheyutha Disability Pension | Telangana | SADAREM 40%+, any age |
+| PM-KISAN | Central | Landholding farmer family; income-tax payers and government employees excluded |
+| Ayushman Bharat PM-JAY | Central | Age 70+ → *likely*; poor household → *maybe* (beneficiary list check) |
+| Free monthly ration (PMGKAY / NFSA) | Central | Food security card holder: 5 kg/person (+1 kg in Telangana) or 35 kg/AAY family |
+| Telangana Food Security Card (apply) | Telangana | Shown to people with **no ration card**: income ≤ ₹1.5 L rural / ₹2 L urban, land limits |
+
+> ⚠️ Scheme rules change by government order. Verify on the official portals before relying on any result.
+
+## Built for real Indian speech
+
+The rule-based extractor ([`server/extract.js`](server/extract.js)) understands how people actually talk:
+
+| Input | Understood as |
 |---|---|
-| Indira Gandhi National Widow Pension (NSAP) | Central |
-| Indira Gandhi National Old Age Pension (NSAP) | Central |
-| Indira Gandhi National Disability Pension (NSAP) | Central |
-| Cheyutha Widow Pension (formerly Aasara) | Telangana |
-| Cheyutha Old Age Pension (formerly Aasara) | Telangana |
-| Cheyutha Disability Pension (formerly Aasara) | Telangana |
-| PM-KISAN | Central |
-| Ayushman Bharat PM-JAY | Central (age 70+ → likely; poor household → maybe, must be on beneficiary list) |
+| `naa husband last year chanipoyaru, naaku 52 yellu, tella ration card undi` | Widow · Age 52 · White ration card |
+| `मेरी उम्र ५२ साल है` (Devanagari digits) | Age 52 |
+| `I am sixty seven years old` | Age 67 |
+| `I own 3 acres and earn 8000 rupees` | Owns land · **no age** (3 and 8000 aren't ages) |
+| `మాకు పొలం లేదు` / `zameen nahi hai` | No land |
+| `white ration card and no land` | White card · No land (the "no" isn't applied to the card) |
+| `naaku ration card ledu` | No ration card → suggests applying for one, **without** ruling out pensions |
+| `Telugu lo cheppandi` | Switches the conversation to Telugu |
+| `कैसे हो` | A friendly prompt to describe their situation |
 
-⚠️ Scheme rules change by government order. This is prototype data compiled from public sources; verify on the official portals linked in each result before relying on it.
+It also handles silence (8-second timeout), low recognition confidence (asks to confirm), and repeated mishearing (switches to large tap buttons).
+
+## Trust, safety and privacy
+
+- **Nothing is stored.** No database, no accounts, no transcript logs. State lives in the browser tab and is cleared on *Start over*.
+- **Honest about speech processing.** Speech-to-text is done by the browser's speech service (Chrome uses Google's servers), so audio leaves the device for that step. If `GEMINI_API_KEY` is set, the transcript is also sent to Gemini for extraction. The app says this in plain language.
+- **No silent failures.** *How this works* shows whether speech input, voice output for the chosen language and AI extraction are available, and what the fallback is.
+- **LLM output is never trusted blindly.** Every value Gemini returns is checked against an allow-list (types, enums, ranges). Anything else is discarded, and any failure falls back to the rule-based extractor.
+- **Clearly independent.** The app states it is not a government website and that the final decision is made at MeeSeva / Gram Panchayat.
+
+## Testing
+
+```bash
+npm test     # Node's built-in test runner, no dependencies
+```
+
+**30 tests** cover:
+
+- extraction in five language styles (Telugu script, Hindi script, English, Telugu-English mix, Hinglish)
+- native digits, number words and number traps
+- negation, and the regression case "white ration card and no land"
+- every scheme's rules and caveats
+- follow-up question selection
+- letter drafting with blanks instead of invented details
+- LLM output validation
+- the HTTP API, including path-traversal protection
+
+## API
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/api/health` | Status, AI mode, scheme count, data date |
+| `GET` | `/api/schemes` | Scheme catalogue (names, sources, dates) |
+| `POST` | `/api/understand` | `{ text, lang, profile?, field? }` → extracted facts + read-back sentence |
+| `POST` | `/api/evaluate` | `{ profile, lang, asked? }` → results per scheme + next question or spoken summary |
+| `POST` | `/api/draft` | `{ schemeId, profile, lang }` → application letter text |
 
 ## Project structure
 
 ```
 server/
-  index.js     HTTP server + API (Node built-ins only)
-  extract.js   rule-based multilingual fact extractor
+  index.js     HTTP server and JSON API (Node built-ins only)
+  extract.js   multilingual rule-based fact extractor
   rules.js     deterministic eligibility engine + next-question selection
-  schemes.js   scheme catalogue: rules, quoted rule text, documents, sources
+  schemes.js   scheme catalogue: rules, quoted rule text, documents, sources, dates
   i18n.js      Telugu / Hindi / English phrases
   draft.js     application letter templates
   llm.js       optional Gemini extraction with strict validation and fallback
-public/        web app (HTML, CSS, JS; no build step)
+public/        web app: HTML, CSS, JS (no framework, no build step)
 test/          node:test suite
+docs/          screenshots
 ```
 
-## Known limitations
+## Limitations and roadmap
 
-- Speech recognition uses the browser's engine. Accuracy for rural accents varies, which is why numbers and key facts are always confirmed.
-- Text-to-speech depends on the voices installed on the device. If no Telugu voice exists, the answer is shown as text.
-- Scheme data covers 8 schemes and is scoped to Telangana.
+**Known limitations**
+- Speech recognition uses the browser's engine. Accuracy for rural accents varies, which is why key facts are always confirmed.
+- Spoken output depends on the voices installed on the device. If no Telugu voice exists, answers are shown as text.
+- 10 schemes, scoped to Telangana. Data is compiled from public sources, not an official API.
+- Not yet validated with rural users at scale.
 
-## License
+**Next steps**
+- Pilot with 10–20 beneficiaries in one Telangana mandal, with a local self-help group or NGO.
+- Indian-language speech models (e.g. Bhashini or Sarvam) for better accuracy and natural Telugu voices.
+- WhatsApp and phone-call (IVR) access for people without smartphones.
+- More schemes, added only after their rules are verified against government orders.
 
-MIT
+---
+
+<div align="center">
+
+Built by **[Sameer Ahmed](https://github.com/sameer-sde)** during the Scaler × Wispr Flow hackathon, by voice with Wispr Flow and AI coding tools.
+
+**Sarkari Saathi is an independent project, not affiliated with or endorsed by the Government of Telangana or the Government of India.** Results are preliminary guidance, not an official eligibility decision.
+
+MIT License
+
+</div>

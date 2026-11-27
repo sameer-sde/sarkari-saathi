@@ -221,6 +221,63 @@ const schemes = [
     source: 'https://pmjay.gov.in/',
     checkedOn: CHECKED_ON,
   },
+  {
+    id: 'nfsa-ration',
+    level: 'central',
+    name: {
+      en: 'Free monthly ration (PMGKAY / National Food Security Act)',
+      hi: 'मुफ़्त मासिक राशन (पीएमजीकेएवाई / राष्ट्रीय खाद्य सुरक्षा अधिनियम)',
+      te: 'ఉచిత నెలవారీ రేషన్ (పీఎంజీకేఏవై / జాతీయ ఆహార భద్రత చట్టం)',
+    },
+    benefit: {
+      en: 'Free rice every month at your ration shop: 5 kg per person (Telangana adds 1 kg), or 35 kg per family on an Antyodaya card.',
+      hi: 'राशन दुकान पर हर महीने मुफ़्त चावल: प्रति व्यक्ति 5 किलो (तेलंगाना 1 किलो और देता है), अंत्योदय कार्ड पर प्रति परिवार 35 किलो।',
+      te: 'రేషన్ షాపులో ప్రతి నెలా ఉచిత బియ్యం: ఒక్కొక్కరికి 5 కిలోలు (తెలంగాణ 1 కిలో అదనం), అంత్యోదయ కార్డుకు కుటుంబానికి 35 కిలోలు.',
+    },
+    rules: [
+      { field: 'bpl', op: 'eq', value: true, why: 'family holds a food security (white / Antyodaya) ration card' },
+    ],
+    note: {
+      en: 'If you already have the card, collect your ration every month at your fair price shop with fingerprint (Aadhaar) verification.',
+      hi: 'अगर कार्ड है, तो हर महीने उचित मूल्य की दुकान पर अंगूठा (आधार) लगाकर राशन लें।',
+      te: 'కార్డు ఉంటే, ప్రతి నెలా రేషన్ షాపులో వేలిముద్ర (ఆధార్) వేసి రేషన్ తీసుకోండి.',
+    },
+    ruleText: 'Under the National Food Security Act, Antyodaya (AAY) households receive 35 kg of foodgrains per month and priority households 5 kg per person per month, free of cost since January 2023 under PMGKAY. In Telangana, priority households receive 5 kg rice from the Centre plus 1 kg from the State.',
+    documents: ['Food security (ration) card', 'Aadhaar card (for fingerprint verification)'],
+    whereToApply: { en: 'Your fair price (ration) shop', hi: 'आपकी उचित मूल्य (राशन) दुकान', te: 'మీ రేషన్ (చౌక ధరల) దుకాణం' },
+    source: 'https://dfpd.gov.in/',
+    checkedOn: CHECKED_ON,
+  },
+  {
+    id: 'ts-food-security-card',
+    level: 'telangana',
+    name: {
+      en: 'Apply for a Telangana Food Security (ration) Card',
+      hi: 'तेलंगाना खाद्य सुरक्षा (राशन) कार्ड के लिए आवेदन',
+      te: 'తెలంగాణ ఆహార భద్రత (రేషన్) కార్డుకు దరఖాస్తు',
+    },
+    benefit: {
+      en: 'Gives your family free monthly ration, and is the proof most pensions and welfare schemes ask for.',
+      hi: 'इससे परिवार को हर महीने मुफ़्त राशन मिलता है, और ज़्यादातर पेंशन व योजनाओं में यही प्रमाण माँगा जाता है।',
+      te: 'దీనితో కుటుంబానికి ప్రతి నెలా ఉచిత రేషన్ వస్తుంది, చాలా పెన్షన్లు, పథకాలకు ఇదే రుజువుగా అడుగుతారు.',
+    },
+    rules: [
+      { field: 'rationCard', op: 'eq', value: 'none', why: 'family has no ration card yet' },
+    ],
+    // Only relevant to people who said they have no card; never shown as a guess.
+    unknownMeansNo: true,
+    capStatus: 'maybe', // income and land limits are checked at the office
+    note: {
+      en: 'Limits: family income up to ₹1.5 lakh a year in villages or ₹2 lakh in towns; in villages, land below 3.5 acres irrigated or 7.5 acres unirrigated.',
+      hi: 'सीमा: गाँव में सालाना आय ₹1.5 लाख तक, शहर में ₹2 लाख तक; गाँव में ज़मीन 3.5 एकड़ सिंचित या 7.5 एकड़ असिंचित से कम।',
+      te: 'పరిమితి: గ్రామాల్లో కుటుంబ ఆదాయం సంవత్సరానికి ₹1.5 లక్షల వరకు, పట్టణాల్లో ₹2 లక్షల వరకు; గ్రామాల్లో భూమి 3.5 ఎకరాల తరి లేదా 7.5 ఎకరాల మెట్ట కంటే తక్కువ.',
+    },
+    ruleText: 'Telangana food security card eligibility: annual family income up to Rs 1.5 lakh in rural areas and Rs 2 lakh in urban areas; in rural areas, land below 3.5 acres irrigated or 7.5 acres unirrigated. Applicants must not already hold a food security card. Aadhaar e-KYC is required for all family members.',
+    documents: ['Aadhaar card of every family member', 'Address / residence proof', 'Bank passbook', 'Income details (an income certificate may be asked)'],
+    whereToApply: { en: 'MeeSeva centre or epds.telangana.gov.in', hi: 'MeeSeva केंद्र या epds.telangana.gov.in', te: 'మీసేవ కేంద్రం లేదా epds.telangana.gov.in' },
+    source: 'https://epds.telangana.gov.in/FoodSecurityAct/',
+    checkedOn: CHECKED_ON,
+  },
 ];
 
 module.exports = { schemes, CHECKED_ON };

@@ -53,7 +53,12 @@ const WHITE_CARD = [
   'తెల్ల రేషన్', 'తెల్ల కార్డు', 'తెల్ల కార్డ్', 'tella ration', 'tella card', 'ఆహార భద్రత కార్డు', 'అంత్యోదయ',
 ];
 const NOT_BPL = ['pink ration', 'pink card', 'apl', 'above poverty', 'गुलाबी कार्ड', 'పింక్ కార్డు', 'గులాబీ కార్డు'];
-const NO_RATION = ['no ration card', "don't have ration card", 'do not have a ration card', 'ration card nahi', 'राशन कार्ड नहीं', 'రేషన్ కార్డు లేదు', 'ration card ledu'];
+const NO_RATION = [
+  'no ration card', "don't have ration card", "don't have a ration card", 'do not have a ration card', 'without ration card',
+  'ration card nahi', 'ration card nahin', 'राशन कार्ड नहीं', 'రేషన్ కార్డు లేదు', 'రేషన్ కార్డ్ లేదు', 'ration card ledu', 'ration card ledhu',
+  // Negation must follow the card directly ("ration card ledu"), so "white ration card and no land" is not misread.
+  /(ration card|राशन कार्ड|రేషన్ కార్డు?)\s*(hi |bhi )?(nahi|nahin|नहीं|ledu|ledhu|లేదు)/,
+];
 
 const LAND_NO = [
   'no land', "don't own land", 'do not own land', 'landless', 'no farm', 'not own any land', "don't have land", 'do not have land', 'no own land',
@@ -131,12 +136,15 @@ function extractProfile(text) {
     else if (any(t, MALE)) set('gender', 'male', 'low');
   }
 
-  if (any(t, NO_RATION)) {
-    set('rationCard', 'none'); set('bpl', false, 'low');
-  } else if (any(t, WHITE_CARD)) {
+  // Having no card does not mean the family is not poor, so BPL stays unknown.
+  // Card colours are used inconsistently, so a "pink" card is recorded but BPL is asked.
+  // An explicit white/BPL card wins over any negation elsewhere in the sentence.
+  if (any(t, WHITE_CARD)) {
     set('rationCard', 'white'); set('bpl', true);
+  } else if (any(t, NO_RATION)) {
+    set('rationCard', 'none');
   } else if (any(t, NOT_BPL)) {
-    set('rationCard', 'pink'); set('bpl', false);
+    set('rationCard', 'pink', 'low');
   }
 
   if (any(t, LAND_NO)) set('ownsLand', false);

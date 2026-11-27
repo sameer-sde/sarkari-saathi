@@ -65,7 +65,7 @@ const VALUES = {
   female: { en: 'Female', hi: 'महिला', te: 'స్త్రీ' },
   male: { en: 'Male', hi: 'पुरुष', te: 'పురుషుడు' },
   white: { en: 'White (BPL)', hi: 'सफेद (BPL)', te: 'తెల్ల కార్డు (BPL)' },
-  pink: { en: 'Pink (not BPL)', hi: 'गुलाबी (BPL नहीं)', te: 'పింక్ (BPL కాదు)' },
+  pink: { en: 'Pink card', hi: 'गुलाबी कार्ड', te: 'పింక్ కార్డు' },
   none: { en: 'No card', hi: 'कार्ड नहीं', te: 'కార్డు లేదు' },
   farmer: { en: 'Farmer', hi: 'किसान', te: 'రైతు' },
   'daily-wage': { en: 'Daily-wage work', hi: 'दिहाड़ी मज़दूरी', te: 'కూలి పని' },

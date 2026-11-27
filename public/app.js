@@ -8,7 +8,7 @@
 
   const UI = {
     te: {
-      statNum: '41 లక్షలు', statSource: 'మూలం: Telangana Today, ఆగస్టు 2026', coversLabel: 'నియమాలు నవంబర్ 2026లో తనిఖీ · 8 పథకాలు · మూలాలు చూపిస్తాం', independent: 'ఇది స్వతంత్ర సహాయకం, ప్రభుత్వ వెబ్‌సైట్ కాదు. తుది నిర్ణయం మీసేవ / గ్రామ పంచాయతీలో జరుగుతుంది.',
+      statNum: '41 లక్షలు', statSource: 'మూలం: Telangana Today, ఆగస్టు 2026', coversLabel: 'నియమాలు నవంబర్ 2026లో తనిఖీ · 10 పథకాలు · మూలాలు చూపిస్తాం', independent: 'ఇది స్వతంత్ర సహాయకం, ప్రభుత్వ వెబ్‌సైట్ కాదు. తుది నిర్ణయం మీసేవ / గ్రామ పంచాయతీలో జరుగుతుంది.',
       tryExample: 'ఉదాహరణ చూడండి', exampleText: 'నా భర్త గత సంవత్సరం చనిపోయారు, నా వయస్సు 52, తెల్ల రేషన్ కార్డు ఉంది, పొలం లేదు', statText: 'మంది తెలంగాణలో చేయూత పెన్షన్ పొందుతున్నారు. అవగాహన లేక అర్హత ఉన్న చాలా మంది ఇంకా దరఖాస్తు చేయడం లేదు.',
       introTitle: 'మీకు రావాల్సిన ప్రభుత్వ సహాయం, మాట్లాడితే చాలు.', introSub: 'తెలుగు, హిందీ లేదా ఇంగ్లీష్‌లో మీ పరిస్థితి చెప్పండి. సర్కారీ సాథి అధికారిక నియమాలు చూసి, మీరు దేనికి దరఖాస్తు చేయవచ్చో, ఏం తీసుకెళ్ళాలో గట్టిగా చెబుతుంది.',
       trust1: 'భాషలు కలిపి మాట్లాడినా అర్థం చేసుకుంటుంది', trust2: 'ప్రతి సమాధానం వెనుక అధికారిక నియమం చూపిస్తుంది', trust3: 'మీరు చెప్పినది ఏదీ సేవ్ కాదు', 
@@ -36,7 +36,7 @@
       nothingHeard: 'నాకు ఏమీ వినిపించలేదు. మళ్ళీ నొక్కి మాట్లాడండి.',
     },
     hi: {
-      statNum: '41 लाख', statSource: 'स्रोत: Telangana Today, अगस्त 2026', coversLabel: 'नियम नवंबर 2026 में जाँचे · 8 योजनाएँ · स्रोत दिखाए जाते हैं', independent: 'यह एक स्वतंत्र सहायक है, सरकारी वेबसाइट नहीं। अंतिम फ़ैसला MeeSeva / ग्राम पंचायत में होता है।',
+      statNum: '41 लाख', statSource: 'स्रोत: Telangana Today, अगस्त 2026', coversLabel: 'नियम नवंबर 2026 में जाँचे · 10 योजनाएँ · स्रोत दिखाए जाते हैं', independent: 'यह एक स्वतंत्र सहायक है, सरकारी वेबसाइट नहीं। अंतिम फ़ैसला MeeSeva / ग्राम पंचायत में होता है।',
       tryExample: 'उदाहरण देखें', exampleText: 'मेरे पति पिछले साल गुज़र गए, मेरी उम्र 52 साल है, सफेद राशन कार्ड है, ज़मीन नहीं है', statText: 'लोग तेलंगाना में चेयुता पेंशन पाते हैं। जानकारी की कमी से कई पात्र लोग अब भी आवेदन नहीं करते।',
       introTitle: 'आपको मिलने वाली सरकारी मदद, बस बोलकर जानिए।', introSub: 'तेलुगु, हिंदी या अंग्रेज़ी में अपनी स्थिति बताइए। सरकारी साथी आधिकारिक नियम देखकर बोलकर बताता है कि आप किसके लिए आवेदन कर सकते हैं और क्या साथ ले जाना है।',
       trust1: 'भाषाएँ मिलाकर बोलें, तब भी समझता है', trust2: 'हर जवाब के पीछे का आधिकारिक नियम दिखाता है', trust3: 'आपकी कोई बात सेव नहीं होती', 
@@ -64,7 +64,7 @@
       nothingHeard: 'मुझे कुछ सुनाई नहीं दिया। कृपया फिर से दबाकर बोलिए।',
     },
     en: {
-      statNum: '41 lakh', statSource: 'Source: Telangana Today, Aug 2026', coversLabel: 'Rules checked Nov 2026 · 8 schemes · sources shown', independent: 'Independent helper, not a government website. The final decision is made at MeeSeva / Gram Panchayat.',
+      statNum: '41 lakh', statSource: 'Source: Telangana Today, Aug 2026', coversLabel: 'Rules checked Nov 2026 · 10 schemes · sources shown', independent: 'Independent helper, not a government website. The final decision is made at MeeSeva / Gram Panchayat.',
       tryExample: 'Try an example', exampleText: 'My husband died last year, I am 52, we have a white ration card and no land', statText: 'people in Telangana receive Cheyutha pensions. Low awareness still keeps many eligible people from applying.',
       introTitle: 'Find the government support you’re owed, just by speaking.', introSub: 'Describe your situation in Telugu, Hindi or English. Sarkari Saathi checks the official rules and tells you, out loud, what you can apply for and what to take with you.',
       trust1: 'Speak naturally, even mixing languages', trust2: 'Every answer shows the official rule behind it', trust3: 'Nothing you say is saved', 

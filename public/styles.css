@@ -488,3 +488,5 @@ body.listening .app::before { animation: weave 1.2s linear infinite; }
 :focus-visible { outline: 3px solid var(--marigold-deep); outline-offset: 3px; }
 .example { color: var(--ink-2); font-size: 17px; }
 @media (prefers-reduced-motion: reduce) { body.listening .app::before { animation: none; } }
+
+@media (max-width: 600px) { .stat-src { display: none; } }

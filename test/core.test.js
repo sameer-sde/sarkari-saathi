@@ -116,6 +116,40 @@ test('already-asked fields are not asked again', () => {
   assert.notEqual(nextQuestion, 'bpl');
 });
 
+test('white ration card: likely entitled to free monthly ration', () => {
+  assert.equal(statusOf({ bpl: true, rationCard: 'white' }, 'nfsa-ration'), 'likely');
+});
+
+test('no ration card: suggest applying for a food security card, and do not rule out pensions', () => {
+  const { profile } = extractProfile('naaku ration card ledu, I am 65, my husband died');
+  assert.equal(profile.rationCard, 'none');
+  assert.equal(profile.bpl, undefined);
+  assert.equal(statusOf(profile, 'ts-food-security-card'), 'maybe');
+  assert.equal(statusOf(profile, 'nsap-widow'), 'maybe'); // BPL still to confirm, not "no"
+});
+
+test('food security card suggestion is hidden when the card status is unknown', () => {
+  assert.equal(statusOf({ age: 52 }, 'ts-food-security-card'), 'no');
+  assert.equal(statusOf({ rationCard: 'white', bpl: true }, 'ts-food-security-card'), 'no');
+});
+
+test('no white-card question after "I have no ration card"', () => {
+  assert.notEqual(evaluate({ rationCard: 'none', maritalStatus: 'widow' }).nextQuestion, 'bpl');
+});
+
+test('"white ration card and no land" is a white card, not "no card"', () => {
+  const { profile } = extractProfile('My husband died last year, I am 52, we have a white ration card and no land');
+  assert.equal(profile.rationCard, 'white');
+  assert.equal(profile.bpl, true);
+  assert.equal(profile.ownsLand, false);
+});
+
+test('a pink card is recorded but BPL is asked, not assumed', () => {
+  const { profile } = extractProfile('we have a pink card');
+  assert.equal(profile.rationCard, 'pink');
+  assert.equal(profile.bpl, undefined);
+});
+
 // ---- drafting and LLM validation ----
 
 test('draft leaves unknown details blank instead of inventing them', () => {
