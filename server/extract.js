@@ -14,8 +14,17 @@ const EN_UNITS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7,
 const EN_TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
 const EN_TEENS = { ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
 
+const TE_TENS = { 'ఇరవై': 20, 'ముప్పై': 30, 'నలభై': 40, 'యాభై': 50, 'అరవై': 60, 'డెబ్బై': 70, 'ఎనభై': 80, 'తొంభై': 90 };
+const TE_UNITS = { 'ఒకటి': 1, 'రెండు': 2, 'మూడు': 3, 'నాలుగు': 4, 'ఐదు': 5, 'ఆరు': 6, 'ఏడు': 7, 'ఎనిమిది': 8, 'తొమ్మిది': 9 };
+const TE_TENS_RE = Object.keys(TE_TENS).join('|');
+const TE_UNITS_RE = Object.keys(TE_UNITS).join('|');
+
 function normalise(text) {
-  let t = String(text || '').toLowerCase();
+  // Drop the Devanagari nukta so "गुज़र" and "गुजर", "ज़मीन" and "जमीन" match the same patterns.
+  let t = String(text || '').normalize('NFC').replace(/\u093C/g, '').toLowerCase();
+  // Telugu number words -> digits ("అరవై ఐదు" -> "65", "అరవై" -> "60").
+  t = t.replace(new RegExp(`(${TE_TENS_RE})\\s*(${TE_UNITS_RE})`, 'g'), (_, a, b) => String(TE_TENS[a] + TE_UNITS[b]));
+  t = t.replace(new RegExp(`(${TE_TENS_RE})`, 'g'), (w) => String(TE_TENS[w]));
   t = t.replace(/[०-९౦-౯]/g, (d) => NATIVE_DIGITS[d] || d);
   // English number words -> digits ("fifty two" -> "52", "fifty-two" -> "52")
   t = t.replace(/\b(twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-]+(one|two|three|four|five|six|seven|eight|nine)\b/g,
@@ -41,9 +50,9 @@ const WIDOW = [
   'vidhwa', 'vidhva', 'विधवा', 'pati ki maut', 'pati guzar', 'pati gujar', 'पति गुजर', 'पति की मौत', 'पति का देहांत', 'pati nahi rahe', 'पति नहीं रहे',
   'వితంతువు', 'భర్త చనిపోయారు', 'భర్త చనిపోయాడు', 'భర్త మరణించారు', 'భర్త లేరు', 'bharta chanipoyaru', 'bharta chanipoyadu', 'husband chanipoyaru', 'husband chanipoyadu', 'aayana chanipoyaru',
   // Code-mixed: "naa husband last year chanipoyaru", "mere pati pichle saal guzar gaye"
-  /(husband|bharta|భర్త|aayana|ఆయన|pati|पति).{0,40}(chanipoy|చనిపోయ|died|passed away|expired|guzar|gujar|गुजर|मौत|maut|nahi rahe|नहीं रहे|మరణ|no more)/,
+  /(husband|bharta|భర్త|aayana|ayana|ఆయన|maa vaaru|maa varu|మా వారు|pati|पति).{0,40}(chanipoy|చనిపోయ|పోయారు|poyaru|died|passed away|expired|guzar|gujar|गुजर|मौत|मृत्यु|देहांत|maut|mrityu|dehant|nahi rahe|नहीं रहे|మరణ|no more)/,
 ];
-const MARRIED = ['married', 'my husband is', 'my wife', 'shaadi', 'शादीशुदा', 'పెళ్లి అయింది', 'pelli ayindi'];
+const MARRIED = ['married', 'my husband is alive', 'husband is alive', 'shaadi', 'शादीशुदा', 'పెళ్లి అయింది', 'pelli ayindi'];
 const FEMALE = ['woman', 'female', 'lady', 'mahila', 'महिला', 'aurat', 'stree', 'మహిళ', 'ఆడ', 'my husband', 'mera pati', 'mere pati', 'మా ఆయన', 'naa bharta', 'నా భర్త'];
 const MALE = ['i am a man', 'male', 'purush', 'पुरुष', 'my wife', 'meri patni', 'मेरी पत्नी', 'నా భార్య', 'naa bharya', 'magavadu'];
 
@@ -80,9 +89,13 @@ const WEAVER = ['weaver', 'handloom', 'bunkar', 'बुनकर', 'చేనే
 const DISABILITY_YES = [
   'disabled', 'disability', 'handicap', 'differently abled', 'blind', 'deaf', 'cannot walk', "can't walk", 'sadarem',
   'viklang', 'divyang', 'विकलांग', 'दिव्यांग', 'अंधा', 'नेत्रहीन',
-  'వికలాంగ', 'దివ్యాంగ', 'అంధ', 'vikalanga', 'sadaram', 'సదరం',
+  'వికలాంగ', 'దివ్యాంగ', 'అంధ', 'గుడ్డి', 'vikalanga', 'guddi', 'sadaram', 'సదరం', 'చెవిటి', 'కుంటి',
 ];
-const DISABILITY_NO = ['no disability', 'not disabled', 'विकलांग नहीं', 'వైకల్యం లేదు'];
+const DISABILITY_NO = [
+  'no disability', 'not disabled', 'विकलांग नहीं', 'వైకల్యం లేదు',
+  /\b(don't|do not|dont|doesn't|does not)\s+have\s+(a\s+|any\s+)?(disability|handicap)/,
+  /(viklang|divyang|विकलांग|दिव्यांग)\s*(nahi|नहीं)/,
+];
 
 const INCOME_TAX_YES = ['pay income tax', 'paid income tax', 'income tax payer', 'file itr', 'आयकर देते', 'ఇన్‌కమ్ ట్యాక్స్ కడతాం'];
 const GOVT_JOB_YES = ['government job', 'govt job', 'government employee', 'govt employee', 'sarkari naukri', 'सरकारी नौकरी', 'ప్రభుత్వ ఉద్యోగం'];
@@ -100,18 +113,31 @@ const NO = /^(no|nope|nahi|nahin|na|नहीं|nahi hai|ledu|ledhu|లేద�
 
 // --- field extractors --------------------------------------------------------
 
+// Words that mark a number as someone else's age ("mera beta 25 saal ka").
+const OTHER_PERSON = /(son|daughter|child|children|kid|grandson|granddaughter|beta|beti|bachcha|bachche|बेटा|बेटी|बच्चा|బాబు|పాప|కొడుకు|కూతురు|koduku|kuthuru|pillalu|పిల్లలు)\s*(is|ki|ka|ke|की|का|के|ki umar|ku|కి)?\s*$/;
+// Words after a number that make it a duration, not an age ("2 years ago", "2 years ayindi").
+const DURATION_AFTER = /^\s*(years?|yrs?|saal|sal|yellu|endlu|ఏళ్ళు|ఏళ్లు|సంవత్సరాలు|साल|वर्ष)?\s*(ago|back|before|ayindi|aindi|అయింది|pehle|पहले|se|से|kritam|క్రితం)/;
+
 function extractAge(t) {
   const nums = [...t.matchAll(/\d{1,3}/g)].map((m) => ({ value: Number(m[0]), index: m.index, end: m.index + m[0].length }));
-  const plausible = nums.filter((n) => n.value >= 1 && n.value <= 110 && !NON_AGE_UNITS.test(t.slice(n.end, n.end + 12)));
-  // Prefer a number sitting next to an age word.
+  const plausible = nums.filter((n) => {
+    if (n.value < 1 || n.value > 110) return false;
+    const after = t.slice(n.end, n.end + 16);
+    const before = t.slice(Math.max(0, n.index - 18), n.index);
+    if (NON_AGE_UNITS.test(after)) return false;     // 3 acres, 8000 rupees
+    if (DURATION_AFTER.test(after)) return false;    // 2 years ago
+    if (OTHER_PERSON.test(before)) return false;     // my son 25
+    return true;
+  });
+  // 1. The speaker's own age: "I am 52", "main 59 ki hoon", "naaku 52", "meri umar 52", "naa vayasu 52".
+  const own = t.match(/(?:^|[\s,.;:!?])(?:i am|i'm|im|i’m|main|मैं|naaku|నాకు|nenu|నేను|meri umar|meri umr|मेरी उम्र|naa vayasu|నా వయస్సు|నా వయసు|vayasu|వయస్సు|age|umar|उम्र)\s*(?:is\s*|hai\s*|:\s*)?(\d{1,3})\b/);
+  if (own && Number(own[1]) >= 1 && Number(own[1]) <= 110 && plausible.some((n) => n.value === Number(own[1]))) return Number(own[1]);
+  // 2. A number sitting next to an age word.
   for (const n of plausible) {
     const window = t.slice(Math.max(0, n.index - 25), n.end + 25);
     if (any(window, AGE_WORDS)) return n.value;
   }
-  // "I am 52" / "main 52 ki hoon" / "naaku 52"
-  const iam = t.match(/\b(?:i am|i'm|im|main|मैं|naaku|నాకు|nenu|నేను)\s+(\d{1,3})\b/);
-  if (iam && Number(iam[1]) <= 110) return Number(iam[1]);
-  // A lone plausible number is probably the age, but stays low-confidence.
+  // 3. A lone plausible number is probably the age, but stays low-confidence.
   if (plausible.length === 1 && plausible[0].value >= 15) return plausible[0].value;
   return undefined;
 }

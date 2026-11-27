@@ -6,7 +6,8 @@
   "private": true,
   "scripts": {
     "start": "node server/index.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "accuracy": "node scripts/accuracy.js && node scripts/accuracy.js --heldout"
   },
   "engines": {
     "node": ">=20"

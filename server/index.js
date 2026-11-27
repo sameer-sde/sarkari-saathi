@@ -9,7 +9,7 @@ const path = require('node:path');
 const { extractProfile, answerFollowUp } = require('./extract');
 const { evaluate } = require('./rules');
 const { schemes, CHECKED_ON } = require('./schemes');
-const { QUESTIONS, STATUS, pick, phrase, readback, summarise } = require('./i18n');
+const { QUESTIONS, STATUS, pick, phrase, readback, summarise, why, doc } = require('./i18n');
 const { draftApplication } = require('./draft');
 const llm = require('./llm');
 
@@ -120,12 +120,16 @@ function evaluateHandler(body) {
     const s = byId[r.id];
     return {
       ...r,
+      met: r.met.map((w) => why(w, lang)),
+      failed: r.failed.map((w) => why(w, lang)),
+      missing: r.missing.map((w) => why(w, lang)),
+      assumed: r.assumed.map((w) => why(w, lang)),
       statusLabel: pick(STATUS[r.status], lang),
       name: pick(s.name, lang),
       benefit: pick(s.benefit, lang),
       note: s.note ? pick(s.note, lang) : null,
       ruleText: s.ruleText,
-      documents: s.documents,
+      documents: s.documents.map((d) => doc(d, lang)),
       whereToApply: pick(s.whereToApply, lang),
       source: s.source,
       checkedOn: s.checkedOn,

@@ -2,7 +2,7 @@
 // Unknown details are left as clear blanks ("________") instead of being invented.
 
 const { schemes } = require('./schemes');
-const { pick, describeValue } = require('./i18n');
+const { pick, describeValue, doc } = require('./i18n');
 
 const BLANK = '________';
 
@@ -94,7 +94,7 @@ function draftApplication(schemeId, profile = {}, lang = 'en') {
     scheme: pick(scheme.name, l),
     p: profile,
     date,
-    docs: scheme.documents.join(', '),
+    docs: scheme.documents.map((d) => doc(d, l)).join(', '),
     where: pick(scheme.whereToApply, l),
   });
 }

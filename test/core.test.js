@@ -150,6 +150,16 @@ test('a pink card is recorded but BPL is asked, not assumed', () => {
   assert.equal(profile.bpl, undefined);
 });
 
+test('every rule reason and document has Telugu and Hindi translations', () => {
+  const { schemes } = require('../server/schemes');
+  const { WHY, DOCS } = require('../server/i18n');
+  for (const sc of schemes) {
+    const rules = sc.rules || sc.anyOf.flatMap((b) => b.rules);
+    for (const r of rules) assert.ok(WHY[r.why]?.te && WHY[r.why]?.hi, `missing translation: ${r.why}`);
+    for (const d of sc.documents) assert.ok(DOCS[d]?.te && DOCS[d]?.hi, `missing translation: ${d}`);
+  }
+});
+
 // ---- drafting and LLM validation ----
 
 test('draft leaves unknown details blank instead of inventing them', () => {
@@ -205,5 +215,14 @@ test('API: health, understand and evaluate work without any keys', async () => {
     assert.notEqual(traversal.status, 200);
   } finally {
     server.close();
+  }
+});
+
+test('regression guard: every development-set utterance is extracted correctly', () => {
+  const cases = require('./utterances.json');
+  const SCORED = ['age', 'maritalStatus', 'rationCard', 'bpl', 'ownsLand', 'occupation', 'disability'];
+  for (const c of cases) {
+    const got = extractProfile(c.text).profile;
+    for (const f of SCORED) assert.equal(got[f], c.expect[f], `#${c.id} ${f}: "${c.text}"`);
   }
 });

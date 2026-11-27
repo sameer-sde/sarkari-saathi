@@ -1,0 +1,22 @@
+[
+  {"id": 101, "style": "Telugu script", "text": "మా వారు రెండేళ్ల క్రితం చనిపోయారు, నాకు యాభై ఏడు ఏళ్ళు", "expect": {"maritalStatus": "widow", "age": 57}},
+  {"id": 102, "style": "Telugu script", "text": "నేను వ్యవసాయం చేస్తాను, మాకు ఐదు ఎకరాల భూమి ఉంది", "expect": {"occupation": "farmer", "ownsLand": true}},
+  {"id": 103, "style": "Telugu script", "text": "నాకు తెల్ల రేషన్ కార్డ్ ఉంది, నా వయసు 63", "expect": {"rationCard": "white", "bpl": true, "age": 63}},
+  {"id": 104, "style": "Telugu script", "text": "నేను గుడ్డివాడిని, నా వయస్సు 41", "expect": {"disability": true, "age": 41}},
+  {"id": 105, "style": "Telugu-English mix", "text": "naa age 69, white card undi, polam ledu", "expect": {"age": 69, "rationCard": "white", "bpl": true, "ownsLand": false}},
+  {"id": 106, "style": "Telugu-English mix", "text": "maa ayana 5 years back chanipoyaru, naaku 54", "expect": {"maritalStatus": "widow", "age": 54}},
+  {"id": 107, "style": "Telugu-English mix", "text": "nenu daily coolie work chestha, naaku ration card ledhu", "expect": {"occupation": "daily-wage", "rationCard": "none"}},
+  {"id": 108, "style": "Telugu-English mix", "text": "maa koduku 30 yellu, naaku 64 yellu, husband ledu", "expect": {"age": 64}},
+  {"id": 109, "style": "Hindi script", "text": "पति की मृत्यु हो गई है, मेरी उम्र 47 वर्ष है", "expect": {"maritalStatus": "widow", "age": 47}},
+  {"id": 110, "style": "Hindi script", "text": "मेरे पास अंत्योदय कार्ड है, मैं 70 साल की हूँ", "expect": {"rationCard": "white", "bpl": true, "age": 70}},
+  {"id": 111, "style": "Hindi script", "text": "मैं खेती करता हूँ लेकिन ज़मीन अपनी नहीं है", "expect": {"occupation": "farmer", "ownsLand": false}},
+  {"id": 112, "style": "Hinglish", "text": "meri age 66 hai, pati 3 saal pehle guzar gaye", "expect": {"age": 66, "maritalStatus": "widow"}},
+  {"id": 113, "style": "Hinglish", "text": "humare paas safed card hai, main 58 saal ka hoon, kisan hoon", "expect": {"rationCard": "white", "bpl": true, "age": 58, "occupation": "farmer"}},
+  {"id": 114, "style": "Hinglish", "text": "main divyang hoon, certificate hai, umar 29", "expect": {"disability": true, "age": 29}},
+  {"id": 115, "style": "English", "text": "I'm a 61 year old widow with a BPL card", "expect": {"age": 61, "maritalStatus": "widow", "rationCard": "white", "bpl": true}},
+  {"id": 116, "style": "English", "text": "my husband passed away in 2019, I am 55", "expect": {"maritalStatus": "widow", "age": 55}},
+  {"id": 117, "style": "English", "text": "I work as a labourer and have no land of my own", "expect": {"occupation": "daily-wage", "ownsLand": false}},
+  {"id": 118, "style": "English", "text": "I have two kids aged 10 and 12, I am 38", "expect": {"age": 38}},
+  {"id": 119, "style": "English", "text": "I'm 74 years old and I don't have a ration card", "expect": {"age": 74, "rationCard": "none"}},
+  {"id": 120, "style": "English", "text": "we cultivate 1 acre, I'm 46", "expect": {"ownsLand": true, "occupation": "farmer", "age": 46}}
+]

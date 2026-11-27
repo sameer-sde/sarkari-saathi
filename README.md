@@ -9,7 +9,8 @@ A voice-first assistant that helps people in Telangana discover which welfare sc
 ![Docker](https://img.shields.io/badge/run-docker%20compose%20up-1E2A5A?logo=docker&logoColor=white)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520-2F7D4E?logo=node.js&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/npm%20dependencies-0-F2A81D)
-![Tests](https://img.shields.io/badge/tests-30%20passing-2F7D4E)
+![Tests](https://img.shields.io/badge/tests-32%20passing-2F7D4E)
+![Accuracy](https://img.shields.io/badge/held--out%20field%20accuracy-91.5%25%20·%200%20wrong%20values-2F7D4E)
 ![API keys](https://img.shields.io/badge/API%20keys-not%20required-1E2A5A)
 ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
@@ -179,11 +180,25 @@ It also handles silence (8-second timeout), low recognition confidence (asks to 
 
 ## Testing
 
+### Accuracy on realistic speech
+
+| Set | Field accuracy | Wrong values | False positives |
+|---|---|---|---|
+| **Held-out: 20 unseen utterances** (5 language styles) | **91.5%** | **0** | **0** |
+
+On sentences it had never seen, every error was a **missed** fact, never a wrong or invented one, and a missed fact just leads to a follow-up question. Method, raw results and fixes: [docs/ACCURACY.md](docs/ACCURACY.md).
+
+```bash
+npm run accuracy
+```
+
+### Unit and API tests
+
 ```bash
 npm test     # Node's built-in test runner, no dependencies
 ```
 
-**30 tests** cover:
+**32 tests** cover:
 
 - extraction in five language styles (Telugu script, Hindi script, English, Telugu-English mix, Hinglish)
 - native digits, number words and number traps
@@ -193,6 +208,8 @@ npm test     # Node's built-in test runner, no dependencies
 - letter drafting with blanks instead of invented details
 - LLM output validation
 - the HTTP API, including path-traversal protection
+- a regression guard that keeps all 52 development utterances correct
+- a translation check: every rule reason and document exists in Telugu and Hindi
 
 ## API
 
@@ -216,8 +233,9 @@ server/
   draft.js     application letter templates
   llm.js       optional Gemini extraction with strict validation and fallback
 public/        web app: HTML, CSS, JS (no framework, no build step)
-test/          node:test suite
-docs/          screenshots
+scripts/       accuracy.js: scores the extractor on labelled utterances
+test/          node:test suite + labelled utterance sets (dev and held-out)
+docs/          screenshots, ACCURACY.md
 ```
 
 ## Limitations and roadmap
