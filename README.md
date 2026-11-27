@@ -59,6 +59,7 @@ They can, however, **explain their situation perfectly well by speaking.** Sarka
 | ❓ | **Questions** | Answers by voice or with big Yes / No / Don't know buttons | Asks **at most 3** questions, choosing the one that unblocks the most schemes |
 | 📋 | **Result** | Listens, taps a helpline to call, or sends the result to a family member on WhatsApp | Says which schemes they likely qualify for and why, quotes the official rule, and drafts an application letter |
 | 🧭 | **How to get it** | Opens a scheme, or taps **Hear the steps** | Shows the amount, step-by-step applying, documents, what to check before going, how to check status, tap-to-call helplines, where to complain if it gets stuck, and related schemes |
+| 📋 | **Track** | Taps **I applied**, optionally adds the application number | Keeps a list of applications on the phone only (never sent): days since applying, Waiting / Approved / Rejected, how to check status, helplines, and where to complain after 30 days or a rejection |
 
 <table>
 <tr>
@@ -252,6 +253,7 @@ docs/          screenshots, ACCURACY.md
 
 **Known limitations**
 - Speech recognition uses the browser's engine. Accuracy for rural accents varies, which is why key facts are always confirmed.
+- The application tracker cannot fetch live status: government portals offer no public status API. It remembers what was applied for and points to the official status page.
 - Spoken output depends on the voices installed on the device. If no Telugu voice exists, answers are shown as text.
 - 15 schemes, scoped to Telangana. Data is compiled from public sources, not an official API.
 - Not yet validated with rural users at scale.

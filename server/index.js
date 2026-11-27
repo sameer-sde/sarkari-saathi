@@ -159,7 +159,20 @@ async function route(req, res) {
     return send(res, 200, { ok: true, llm: llm.enabled() ? 'enabled' : 'key not set (rule-based mode)', schemes: schemes.length, dataCheckedOn: CHECKED_ON });
   }
   if (req.method === 'GET' && p === '/api/schemes') {
-    return send(res, 200, schemes.map((s) => ({ id: s.id, name: s.name, level: s.level, source: s.source, checkedOn: s.checkedOn })));
+    // With ?lang=, also return what the application tracker shows: how to check status,
+    // helplines and where to complain, in that language.
+    const lang = url.searchParams.get('lang');
+    return send(res, 200, schemes.map((s) => ({
+      id: s.id, name: s.name, level: s.level, source: s.source, checkedOn: s.checkedOn,
+      ...(lang ? {
+        local: {
+          name: pick(s.name, langOf(lang)),
+          statusCheck: s.status ? pick(s.status, langOf(lang)) : null,
+          helplines: (s.helplines || []).map((h) => ({ number: h.n, label: pick(h.label, langOf(lang)) })),
+          grievance: pick(GRIEVANCE[s.level === 'central' ? 'central' : 'state'], langOf(lang)),
+        },
+      } : {}),
+    })));
   }
   if (req.method === 'POST' && p.startsWith('/api/')) {
     const body = await readJson(req);

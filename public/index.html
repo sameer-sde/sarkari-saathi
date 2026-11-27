@@ -58,6 +58,11 @@
   </ol>
 
   <main class="wrap">
+    <details id="tracker" class="tracker hidden">
+      <summary id="trackerTitle"></summary>
+      <div id="trackerList"></div>
+      <p class="tracker-note" data-i18n="trackNote">This list stays only on this phone. Nothing is sent anywhere.</p>
+    </details>
     <section id="home" class="stage">
       <h1 id="prompt" class="prompt" data-i18n="welcome">Tell me about yourself and your family.</h1>
       <div class="mic-wrap">
@@ -137,7 +142,6 @@
   </div>
   </div>
 
-  <button id="stopSpeak" class="stop-speak" type="button" hidden><span class="stop-icon" aria-hidden="true"></span><span data-i18n="stopSpeaking">Stop speaking</span></button>
   <div id="bar" class="bar hidden">
     <button id="barHear" class="btn" data-i18n="hearAgainShort">🔊 Hear again</button>
     <button id="restart" class="btn" data-i18n="startOver">🔁 Start over</button>

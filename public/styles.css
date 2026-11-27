@@ -535,15 +535,30 @@ button.chip.link::after { content: none; }
 body.listening #status { display: none; }
 
 /* ---------------------------------------------------------------
-   Stop speaking: always reachable while the app talks
+   Stop: the button that started speech becomes its own Stop button
    --------------------------------------------------------------- */
-.stop-speak {
-  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 20;
-  display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px;
-  border: 3px solid #fff; border-radius: 999px; background: var(--chilli); color: #fff;
-  font: 700 18px var(--body); cursor: pointer; box-shadow: 0 6px 20px rgba(20, 28, 60, 0.35);
-}
-.stop-speak[hidden] { display: none; }
-body:has(#bar:not(.hidden)) .stop-speak { bottom: 96px; }
-.stop-speak:focus-visible { outline: 3px solid var(--marigold, #F2A81D); outline-offset: 3px; }
-.stop-icon { width: 14px; height: 14px; border-radius: 3px; background: #fff; }
+.btn.stopping, button.stopping { background: var(--chilli) !important; border-color: var(--chilli) !important; color: #fff !important; }
+
+/* ---------------------------------------------------------------
+   My applications (tracker), stored on the device only
+   --------------------------------------------------------------- */
+.tracker { margin: 0 0 14px; border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 0 16px; }
+.tracker[open] { padding-bottom: 14px; }
+.tracker > summary { font-weight: 700; font-size: 18px; color: var(--ink); min-height: 52px; display: flex; align-items: center; cursor: pointer; }
+.track-item { border-top: 1px solid var(--line); padding: 12px 0; }
+.track-item h4 { margin: 0 0 4px; font-size: 17px; }
+.track-item .meta { margin: 2px 0; color: var(--ink-2); font-size: 15px; }
+.track-item .label { margin: 10px 0 4px; font-weight: 700; font-size: 15px; color: var(--ink-2); }
+.status-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+button.chip.st { min-height: 44px; font-size: 16px; padding: 0 14px; }
+button.chip.st::after { content: none; }
+button.chip.st.on { background: var(--ink); color: #fff; }
+.track-item.approved button.chip.st.on { background: var(--leaf); border-color: var(--leaf); }
+.track-item.rejected button.chip.st.on { background: var(--chilli); border-color: var(--chilli); }
+.nudge { margin-top: 10px; padding: 10px 12px; border-left: 4px solid var(--chilli); background: var(--bg); border-radius: 0 12px 12px 0; }
+.nudge p { margin: 0; }
+.btn.small { min-height: 40px; font-size: 15px; margin-top: 10px; }
+.tracker-note { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+.track-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; }
+.track-form label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; flex: 1 1 220px; }
+.track-form input { min-height: 48px; font: 400 18px var(--body); padding: 0 12px; border: 1px solid var(--ink); border-radius: 12px; }

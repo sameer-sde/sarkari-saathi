@@ -280,6 +280,12 @@ test('API: health, understand and evaluate work without any keys', async () => {
     assert.equal(hello.understood, false);
     assert.match(hello.message, /मदद/);
 
+    // The application tracker gets status-check help, helplines and the complaint route per language.
+    const info = await (await fetch(`${base}/api/schemes?lang=te`)).json();
+    const kl = info.find((x) => x.id === 'indiramma-indlu');
+    assert.match(kl.local.name, /ఇందిరమ్మ/);
+    assert.ok(kl.local.statusCheck && kl.local.helplines.length && kl.local.grievance);
+
     const home = await fetch(`${base}/`);
     assert.equal(home.status, 200);
     assert.match(await home.text(), /Sarkari Saathi/);
