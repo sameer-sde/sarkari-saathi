@@ -16,7 +16,7 @@ A voice-first assistant that helps people in Telangana discover which welfare sc
 
 Built for the **Scaler × Wispr Flow hackathon, "India Runs on Voice"** · Theme: *Public infrastructure and civic services*
 
-<img src="docs/screenshots/results-desktop.png" alt="Sarkari Saathi results screen: You can likely get 3 schemes, with next steps" width="860" />
+<img src="docs/screenshots/results-desktop.png" alt="Sarkari Saathi results screen: You can likely get 4 schemes, with next steps" width="860" />
 
 </div>
 
@@ -57,7 +57,8 @@ They can, however, **explain their situation perfectly well by speaking.** Sarka
 | 🎙️ | **Speak** | Taps one button and describes their life, in any mix of Telugu, Hindi and English | Shows live captions as they talk |
 | ✅ | **Confirm** | Taps **Yes**, or taps a wrong detail to remove it | Reads back what it understood; **numbers are always confirmed** ("Did you say 52?") |
 | ❓ | **Questions** | Answers by voice or with big Yes / No / Don't know buttons | Asks **at most 3** questions, choosing the one that unblocks the most schemes |
-| 📋 | **Result** | Listens, or sends the result to a family member on WhatsApp | Says which schemes they likely qualify for and why, quotes the official rule, lists documents and where to go, and drafts an application letter |
+| 📋 | **Result** | Listens, taps a helpline to call, or sends the result to a family member on WhatsApp | Says which schemes they likely qualify for and why, quotes the official rule, and drafts an application letter |
+| 🧭 | **How to get it** | Opens a scheme, or taps **Hear the steps** | Shows the amount, step-by-step applying, documents, what to check before going, how to check status, tap-to-call helplines, where to complain if it gets stuck, and related schemes |
 
 <table>
 <tr>
@@ -72,7 +73,8 @@ They can, however, **explain their situation perfectly well by speaking.** Sarka
 
 <p align="center">
 <img src="docs/screenshots/home-mobile.png" alt="Mobile home" width="240" />&nbsp;&nbsp;
-<img src="docs/screenshots/results-mobile.png" alt="Mobile results" width="240" />
+<img src="docs/screenshots/results-mobile.png" alt="Mobile results" width="240" />&nbsp;&nbsp;
+<img src="docs/screenshots/scheme-depth-mobile.png" alt="A scheme card opened: what you get, and how to get it step by step" width="240" />
 </p>
 
 ## Quick start
@@ -115,7 +117,7 @@ Copy `.env.example` to `.env`. **Everything is optional**; the full core flow wo
 flowchart LR
     A["🎙️ Speech<br/>Chrome Web Speech API<br/>te-IN · hi-IN · en-IN"] --> B["Fact extraction<br/>rule-based, multilingual<br/>+ optional Gemini, validated"]
     B --> C["✅ Confirm<br/>read back, numbers checked,<br/>wrong facts removable"]
-    C --> D["Rules engine<br/>deterministic, 10 schemes<br/>likely / maybe / no"]
+    C --> D["Rules engine<br/>deterministic, 15 schemes<br/>likely / maybe / no"]
     D -->|missing fact| E["❓ One follow-up question<br/>max 3"]
     E --> C
     D --> F["📋 Answer<br/>spoken + cards + quoted rule<br/>+ documents + letter draft"]
@@ -135,20 +137,27 @@ flowchart LR
 
 ## Schemes covered
 
-Prototype data compiled from public sources and checked on **27 Nov 2026**. Each result in the app links to its source.
+Prototype data compiled from public sources and checked on **28 Nov 2026**. Each result in the app links to its source.
 
-| Scheme | Level | Key rule encoded |
-|---|---|---|
-| Indira Gandhi National Widow Pension (NSAP) | Central | Widow, age 40–79, BPL |
-| Indira Gandhi National Old Age Pension (NSAP) | Central | Age 60+, BPL |
-| Indira Gandhi National Disability Pension (NSAP) | Central | Disability 80%+, age 18–79, BPL |
-| Cheyutha Widow Pension (formerly Aasara) | Telangana | Widow, 18+, BPL |
-| Cheyutha Old Age Pension | Telangana | 57+, BPL; capped at *maybe* (enrolment caveat) |
-| Cheyutha Disability Pension | Telangana | SADAREM 40%+, any age |
-| PM-KISAN | Central | Landholding farmer family; income-tax payers and government employees excluded |
-| Ayushman Bharat PM-JAY | Central | Age 70+ → *likely*; poor household → *maybe* (beneficiary list check) |
-| Free monthly ration (PMGKAY / NFSA) | Central | Food security card holder: 5 kg/person (+1 kg in Telangana) or 35 kg/AAY family |
-| Telangana Food Security Card (apply) | Telangana | Shown to people with **no ration card**: income ≤ ₹1.5 L rural / ₹2 L urban, land limits |
+| Scheme | Level | Key rule encoded | What the person gets |
+|---|---|---|---|
+| Cheyutha Widow Pension (formerly Aasara) | Telangana | Widow, 18+, BPL | Monthly pension (amount not shown: public sources disagree) |
+| Cheyutha Old Age Pension | Telangana | 57+, BPL; capped at *maybe* (enrolment caveat) | Monthly pension |
+| Cheyutha Disability Pension | Telangana | SADAREM 40%+, any age | Monthly pension |
+| PM-KISAN | Central | Landholding farmer family; income-tax payers and government employees excluded | ₹6,000/year in 3 instalments |
+| Rythu Bharosa | Telangana | Landholding farmer, cultivable land | ₹12,000/acre/year |
+| Indiramma Atmiya Bharosa | Telangana | Landless, MGNREGA work; *maybe* (20-day record check) | ₹12,000/year |
+| Rajiv Aarogyasri | Telangana | White ration card | Treatment up to ₹10 lakh/family/year |
+| Ayushman Bharat PM-JAY | Central | Age 70+ → *likely*; poor household → *maybe* (beneficiary list check) | Treatment up to ₹5 lakh/family/year |
+| Free monthly ration (PMGKAY / NFSA) | Central | Food security card holder | 6 kg rice/person in Telangana, or 35 kg/AAY family |
+| Telangana Food Security Card (apply) | Telangana | Shown only to people with **no ration card**; income and land limits | Access to ration and card-linked schemes |
+| Indiramma Indlu | Telangana | White card, no pucca house; *maybe* (survey lists) | ₹5 lakh in 4 instalments |
+| Kalyana Lakshmi / Shaadi Mubarak | Telangana | Shown only when a daughter's marriage is mentioned; SC/ST/BC/minority; *maybe* (income, bride 18+) | ₹1,00,116 one time |
+| Gruha Jyothi | Telangana | White card; *maybe* (Praja Palana application) | Zero bill up to 200 units/month |
+| Mahalakshmi ₹500 gas | Telangana | White card; *maybe* (Praja Palana application) | LPG refill at ₹500 (refund to bank) |
+| Mahalakshmi free bus | Telangana | Women, girls and transgender people | Free TGSRTC Palle Velugu / Express travel |
+
+**Why no separate NSAP pensions?** In Telangana, the central NSAP old age, widow and disability pensions are paid *inside* the Cheyutha pension (CAG audit: the central amount is dovetailed into it). Listing both would double-count, so each Cheyutha card says "you apply only once".
 
 > ⚠️ Scheme rules change by government order. Verify on the official portals before relying on any result.
 
@@ -198,12 +207,13 @@ npm run accuracy
 npm test     # Node's built-in test runner, no dependencies
 ```
 
-**32 tests** cover:
+**42 tests** cover:
 
 - extraction in five language styles (Telugu script, Hindi script, English, Telugu-English mix, Hinglish)
 - native digits, number words and number traps
 - negation, and the regression case "white ration card and no land"
-- every scheme's rules and caveats
+- every scheme's rules and caveats, including the 8 Telangana schemes added later
+- every scheme has an amount, steps in all three languages, and a source
 - follow-up question selection
 - letter drafting with blanks instead of invented details
 - LLM output validation
@@ -243,7 +253,7 @@ docs/          screenshots, ACCURACY.md
 **Known limitations**
 - Speech recognition uses the browser's engine. Accuracy for rural accents varies, which is why key facts are always confirmed.
 - Spoken output depends on the voices installed on the device. If no Telugu voice exists, answers are shown as text.
-- 10 schemes, scoped to Telangana. Data is compiled from public sources, not an official API.
+- 15 schemes, scoped to Telangana. Data is compiled from public sources, not an official API.
 - Not yet validated with rural users at scale.
 
 **Next steps**
